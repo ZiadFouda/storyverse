@@ -104,7 +104,7 @@ export default function World2() {
           {step === 0 && (
             <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="text-center py-6 sm:py-12">
               <motion.div className="text-6xl sm:text-8xl mb-4 sm:mb-6" animate={{ y: [0, -10, 0] }} transition={{ duration: 2, repeat: Infinity }}>🏝️</motion.div>
-              <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white mb-3 tracking-tight">Welcome to the<br /><span className="text-[#F5C94A]">Force Islands!</span></h1>
+              <h1 className="text-2xl sm:text-4xl md:text-3xl sm:text-5xl font-black text-white mb-3 tracking-tight">Welcome to the<br /><span className="text-[#F5C94A]">Force Islands!</span></h1>
               <div className="max-w-lg mx-auto mb-5 sm:mb-6">
                 <DialogBubble character={alex} text="Whoa! These islands are full of moving things — carts rolling, bridges swinging, balls bouncing. Something is making everything move!" />
               </div>
@@ -239,7 +239,7 @@ export default function World2() {
               <p className="text-[#54C6A3] text-lg sm:text-xl font-bold mb-5 sm:mb-6">Force Islands</p>
               <div className="bg-white/10 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-white/20 max-w-sm mx-auto mb-5 sm:mb-6 shadow-xl">
                 <p className="text-white/60 text-xs sm:text-sm mb-1.5">Your Score</p>
-                <p className="text-4xl sm:text-5xl font-black text-white mb-2">{score}/{QUESTIONS.length}</p>
+                <p className="text-4xl sm:text-3xl sm:text-5xl font-black text-white mb-2">{score}/{QUESTIONS.length}</p>
                 <StarDisplay count={calcStars()} size="lg" />
               </div>
               <div className="bg-[#54C6A3]/20 rounded-2xl p-3.5 sm:p-4 border border-[#54C6A3]/30 max-w-sm mx-auto mb-6 sm:mb-8">

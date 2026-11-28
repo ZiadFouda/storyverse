@@ -52,7 +52,7 @@ export default function World5() {
             ⚙️
           </motion.div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-3xl sm:text-5xl font-black text-white mb-2 tracking-tight">
             Mechanics Workshop
           </h1>
           <p className="text-[#54C6A3] text-sm sm:text-base font-bold mb-5 sm:mb-6">

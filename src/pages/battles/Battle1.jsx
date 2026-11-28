@@ -199,7 +199,7 @@ export default function Battle1() {
                 transition={{ duration: 2, repeat: Infinity }}>
                 {BOSS.emoji}
               </motion.div>
-              <h1 className="text-5xl font-black mb-2" style={{ color: BOSS.color, textShadow: `0 0 30px ${BOSS.color}` }}>
+              <h1 className="text-3xl sm:text-5xl font-black mb-2" style={{ color: BOSS.color, textShadow: `0 0 30px ${BOSS.color}` }}>
                 {BOSS.name}
               </h1>
               <p className="text-purple-300 text-lg mb-2 italic font-bold">The Matter Destroyer</p>
@@ -221,7 +221,7 @@ export default function Battle1() {
 
       {/* BATTLE PHASE */}
       {phase === 'battle' && (
-        <div className="relative z-10 p-4 max-w-2xl mx-auto pt-6">
+        <div className="relative z-10 p-3 sm:p-4 max-w-2xl mx-auto pt-4 sm:pt-6">
           {/* Round indicator */}
           <div className="text-center mb-4">
             <span className="text-purple-400 font-bold text-sm">⚗️ CHEMISTRY BATTLE • ROUND {round + 1}/{ROUNDS.length}</span>
@@ -235,7 +235,7 @@ export default function Battle1() {
           </div>
 
           {/* Battle Arena */}
-          <div className="relative h-48 sm:h-56 rounded-2xl overflow-hidden mb-6"
+          <div className="relative h-36 sm:h-48 md:h-56 rounded-2xl overflow-hidden mb-6"
             style={{ background: 'linear-gradient(180deg, #1a0533 0%, #0d001a 100%)', border: '2px solid #9B59B633' }}>
             {/* Damage numbers */}
             {damageNumbers.map(d => (

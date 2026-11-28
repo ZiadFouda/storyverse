@@ -21,7 +21,7 @@ export default function JournalPage() {
     <div className="min-h-screen bg-gradient-to-b from-[#0a1628] via-[#173D72] to-[#0f2850] pt-16 sm:pt-20 relative px-3 sm:px-6">
       <div className="max-w-4xl mx-auto pb-20">
         <motion.div initial={{ opacity: 0, y: -15 }} animate={{ opacity: 1, y: 0 }} className="text-center py-6 sm:py-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-2">
+          <h1 className="text-3xl sm:text-4xl md:text-3xl sm:text-5xl font-black text-white mb-2">
             📓 Explorer's Journal
           </h1>
           <p className="text-white/70 text-xs sm:text-base max-w-md mx-auto">

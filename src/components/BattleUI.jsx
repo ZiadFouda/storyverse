@@ -7,12 +7,12 @@ export function HPBar({ current, max, color = '#54C6A3', label, side = 'left' })
   const barColor = pct > 50 ? color : pct > 25 ? '#F5C94A' : '#FF4444';
 
   return (
-    <div className={`flex flex-col gap-1 ${side === 'right' ? 'items-end' : 'items-start'} w-full`}>
-      <div className={`flex items-center gap-2 ${side === 'right' ? 'flex-row-reverse' : ''}`}>
-        <span className="text-white font-bold text-sm drop-shadow">{label}</span>
-        <span className="text-white text-xs opacity-80">{current}/{max} HP</span>
+    <div className={`flex flex-col gap-0.5 sm:gap-1 ${side === 'right' ? 'items-end' : 'items-start'} w-full`}>
+      <div className={`flex items-center gap-1 sm:gap-2 ${side === 'right' ? 'flex-row-reverse' : ''}`}>
+        <span className="text-white font-bold text-xs sm:text-sm drop-shadow">{label}</span>
+        <span className="text-white text-xs opacity-80">{current}/{max}</span>
       </div>
-      <div className="w-full h-4 bg-black/50 rounded-full border border-white/20 overflow-hidden">
+      <div className="w-full h-3 sm:h-4 bg-black/50 rounded-full border border-white/20 overflow-hidden">
         <motion.div
           className="h-full rounded-full"
           style={{ background: `linear-gradient(90deg, ${barColor}, ${barColor}cc)`, boxShadow: `0 0 10px ${barColor}88` }}
@@ -49,7 +49,7 @@ export function BossCharacter({ emoji, name, isHurt, isDefeated, color }) {
       transition={isDefeated ? { duration: 1 } : {}}
     >
       <motion.div
-        className="text-7xl sm:text-9xl filter drop-shadow-2xl cursor-default"
+        className="text-5xl sm:text-7xl md:text-9xl filter drop-shadow-2xl cursor-default"
         style={{ textShadow: `0 0 40px ${color}88` }}
         animate={isHurt ? { x: [-12, 12, -8, 8, 0], filter: ['brightness(3)', 'brightness(1)'] } : { y: [0, -10, 0] }}
         transition={isHurt ? { duration: 0.4 } : { duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -57,7 +57,7 @@ export function BossCharacter({ emoji, name, isHurt, isDefeated, color }) {
         {emoji}
       </motion.div>
       <motion.div
-        className="mt-2 px-3 py-1 rounded-full text-white font-bold text-sm"
+        className="mt-1 sm:mt-2 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-white font-bold text-xs sm:text-sm"
         style={{ background: `${color}44`, border: `2px solid ${color}`, boxShadow: `0 0 15px ${color}66` }}
       >
         {name}
@@ -71,7 +71,7 @@ export function PlayerCharacter({ isAttacking, isHurt, hp, maxHp }) {
   return (
     <motion.div className="flex flex-col items-center select-none">
       <motion.div
-        className="text-6xl sm:text-8xl"
+        className="text-4xl sm:text-6xl md:text-8xl"
         animate={
           isAttacking ? { x: [0, 60, 0], rotate: [0, 15, 0] } :
           isHurt ? { x: [-10, 10, -5, 5, 0] } :
@@ -85,7 +85,7 @@ export function PlayerCharacter({ isAttacking, isHurt, hp, maxHp }) {
       >
         🧭
       </motion.div>
-      <div className="mt-2 text-white font-bold text-sm drop-shadow">Alex the Explorer</div>
+      <div className="mt-1 sm:mt-2 text-white font-bold text-xs sm:text-sm drop-shadow">Alex</div>
     </motion.div>
   );
 }
@@ -96,20 +96,21 @@ export function AttackOption({ option, onSelect, disabled, index }) {
     <motion.button
       onClick={() => !disabled && onSelect(option)}
       disabled={disabled}
-      className="w-full text-left p-3 sm:p-4 rounded-xl border-2 font-semibold text-white transition-all"
+      className="w-full text-left p-3 sm:p-4 rounded-xl border-2 font-semibold text-white transition-all min-h-[52px]"
       style={{
         background: 'rgba(0,0,0,0.4)',
         borderColor: disabled ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.3)',
         opacity: disabled ? 0.5 : 1,
+        WebkitTapHighlightColor: 'transparent',
       }}
       whileHover={!disabled ? { scale: 1.02, borderColor: '#F5C94A', background: 'rgba(245,201,74,0.15)' } : {}}
-      whileTap={!disabled ? { scale: 0.98 } : {}}
+      whileTap={!disabled ? { scale: 0.97 } : {}}
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.1 }}
     >
-      <span className="text-discoveryYellow font-bold mr-2">{String.fromCharCode(65 + index)}.</span>
-      {option.text}
+      <span className="text-discoveryYellow font-bold mr-2 text-sm">{String.fromCharCode(65 + index)}.</span>
+      <span className="text-sm sm:text-base">{option.text}</span>
     </motion.button>
   );
 }
@@ -120,7 +121,7 @@ export function BattleDialogue({ text, speaker = 'boss', color = '#FF6B6B' }) {
     <AnimatePresence mode="wait">
       <motion.div
         key={text}
-        className="relative px-4 py-3 rounded-2xl text-white font-semibold text-sm sm:text-base max-w-xs sm:max-w-md"
+        className="relative px-3 sm:px-4 py-2 sm:py-3 rounded-2xl text-white font-semibold text-xs sm:text-sm md:text-base max-w-xs sm:max-w-md"
         style={{ background: `${color}22`, border: `2px solid ${color}66`, boxShadow: `0 0 20px ${color}22` }}
         initial={{ opacity: 0, scale: 0.8, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}

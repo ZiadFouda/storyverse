@@ -21,7 +21,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-gradient-to-b from-[#0a1628] via-[#173D72] to-[#0f2850] pt-16 sm:pt-20 relative px-3 sm:px-6">
       <div className="max-w-4xl mx-auto pb-20">
         <motion.div initial={{ opacity: 0, y: -15 }} animate={{ opacity: 1, y: 0 }} className="text-center py-6 sm:py-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-2">📚 About the Book</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-3xl sm:text-5xl font-black text-white mb-2">📚 About the Book</h1>
           <p className="text-white/70 text-xs sm:text-base max-w-md mx-auto">Project background, team members, and reference credits</p>
         </motion.div>
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
           className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 mb-6">
           <h2 className="text-xl font-bold text-white mb-4">📋 Project Details</h2>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-1 xs:grid-cols-2 gap-3 sm:gap-4">
             <div className="bg-white/5 rounded-xl p-4 border border-white/10">
               <p className="text-white/50 text-sm">Project Type</p>
               <p className="text-white font-medium">Grade 12 Integrated Semester 1</p>

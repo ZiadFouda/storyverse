@@ -102,7 +102,7 @@ export default function RewardsPage() {
     <div className="min-h-screen bg-gradient-to-b from-[#0a1628] via-[#173D72] to-[#0f2850] pt-16 sm:pt-20 relative px-3 sm:px-6">
       <div className="max-w-4xl mx-auto pb-20">
         <motion.div initial={{ opacity: 0, y: -15 }} animate={{ opacity: 1, y: 0 }} className="text-center py-6 sm:py-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-2">
+          <h1 className="text-3xl sm:text-4xl md:text-3xl sm:text-5xl font-black text-white mb-2">
             🏆 Rewards & Achievements
           </h1>
           <p className="text-white/70 text-xs sm:text-base max-w-md mx-auto">
@@ -125,7 +125,7 @@ export default function RewardsPage() {
               transition={{ delay: i * 0.08 }}
               className="bg-white/10 rounded-2xl p-3.5 sm:p-5 text-center border border-white/10 shadow-md"
             >
-              <p className="text-2xl sm:text-4xl font-black" style={{ color: stat.color }}>{stat.value}</p>
+              <p className="text-2xl sm:text-2xl sm:text-4xl font-black" style={{ color: stat.color }}>{stat.value}</p>
               <p className="text-white/60 text-[11px] sm:text-sm mt-0.5">{stat.label}</p>
             </motion.div>
           ))}

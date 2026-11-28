@@ -111,7 +111,7 @@ export default function CharacterWorld() {
 
       {/* Character Cards Grid */}
       <div className="max-w-6xl mx-auto px-4 pb-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 sm:grid-cols-3 gap-6 lg:gap-8">
           {characters.map((character, i) => {
             const isActive = activeCharacter === character.id;
 

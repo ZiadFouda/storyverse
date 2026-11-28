@@ -183,7 +183,7 @@ export default function Battle4() {
                 transition={{ duration: 1.5, repeat: Infinity }}>
                 {BOSS.emoji}
               </motion.div>
-              <h1 className="text-5xl font-black mb-2" style={{ color: BOSS.color, textShadow: `0 0 30px ${BOSS.color}` }}>
+              <h1 className="text-3xl sm:text-5xl font-black mb-2" style={{ color: BOSS.color, textShadow: `0 0 30px ${BOSS.color}` }}>
                 {BOSS.name}
               </h1>
               <p className="text-yellow-300 text-lg mb-2 italic font-bold">The Market Corruptor</p>
@@ -203,7 +203,7 @@ export default function Battle4() {
       </AnimatePresence>
 
       {phase === 'battle' && (
-        <div className="relative z-10 p-4 max-w-2xl mx-auto pt-6">
+        <div className="relative z-10 p-3 sm:p-4 max-w-2xl mx-auto pt-4 sm:pt-6">
           <div className="text-center mb-4">
             <span className="font-bold text-sm" style={{ color: BOSS.color }}>💰 ECONOMICS BATTLE • ROUND {round + 1}/{ROUNDS.length}</span>
             {combo >= 2 && <span className="ml-3 text-yellow-400 font-black animate-pulse">🔥 COMBO x{combo}!</span>}
@@ -212,7 +212,7 @@ export default function Battle4() {
             <div className="flex-1"><HPBar current={playerHp} max={100} color="#54C6A3" label="🧭 Alex" /></div>
             <div className="flex-1"><HPBar current={bossHp} max={BOSS.maxHp} color={BOSS.color} label={`${BOSS.emoji} Ivan`} side="right" /></div>
           </div>
-          <div className="relative h-48 sm:h-56 rounded-2xl overflow-hidden mb-6"
+          <div className="relative h-36 sm:h-48 md:h-56 rounded-2xl overflow-hidden mb-6"
             style={{ background: 'linear-gradient(180deg, #1a1200 0%, #0d0a00 100%)', border: `2px solid ${BOSS.color}33` }}>
             {damageNumbers.map(d => (
               <DamageNumber key={d.id} value={d.value} x={d.x} color={d.color}

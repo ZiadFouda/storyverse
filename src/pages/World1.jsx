@@ -104,7 +104,7 @@ export default function World1() {
           {step === 0 && (
             <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="text-center py-6 sm:py-12">
               <motion.div className="text-6xl sm:text-8xl mb-4 sm:mb-6" animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }} transition={{ duration: 3, repeat: Infinity }}>⚛️</motion.div>
-              <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white mb-3 tracking-tight">Welcome to the<br /><span className="text-[#F5C94A]">Atomic Energy Kingdom!</span></h1>
+              <h1 className="text-2xl sm:text-4xl md:text-3xl sm:text-5xl font-black text-white mb-3 tracking-tight">Welcome to the<br /><span className="text-[#F5C94A]">Atomic Energy Kingdom!</span></h1>
               <div className="max-w-lg mx-auto mb-5 sm:mb-6">
                 <DialogBubble character={nova} text="Welcome, young scientist! In this magical kingdom, the energy crystals have stopped glowing. We need to understand atoms and energy to restore them!" />
               </div>
@@ -237,7 +237,7 @@ export default function World1() {
               <p className="text-[#F5C94A] text-lg sm:text-xl font-bold mb-5 sm:mb-6">Atomic Energy Kingdom</p>
               <div className="bg-white/10 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-white/20 max-w-sm mx-auto mb-5 sm:mb-6 shadow-xl">
                 <p className="text-white/60 text-xs sm:text-sm mb-1.5">Your Score</p>
-                <p className="text-4xl sm:text-5xl font-black text-white mb-2">{score}/{QUESTIONS.length}</p>
+                <p className="text-4xl sm:text-3xl sm:text-5xl font-black text-white mb-2">{score}/{QUESTIONS.length}</p>
                 <StarDisplay count={calcStars()} size="lg" />
                 <p className="text-white/70 mt-3 text-xs sm:text-sm leading-relaxed">
                   {calcStars() === 3 ? "Perfect! You're a true Atom Explorer!" : calcStars() === 2 ? 'Great job! Almost perfect!' : calcStars() === 1 ? 'Good effort! Try again for more stars!' : 'Keep learning and try again!'}

@@ -35,7 +35,7 @@ export default function Battle5() {
           style={{ background: '#54C6A333', border: '2px solid #54C6A3', color: '#54C6A3' }}>
           ⚙️ COMING SOON
         </div>
-        <h1 className="text-5xl font-black mb-2" style={{ color: '#54C6A3', textShadow: '0 0 30px #54C6A388' }}>
+        <h1 className="text-3xl sm:text-5xl font-black mb-2" style={{ color: '#54C6A3', textShadow: '0 0 30px #54C6A388' }}>
           The Gear Golem
         </h1>
         <p className="text-green-300 text-lg mb-4 italic font-bold">The Broken Machine</p>

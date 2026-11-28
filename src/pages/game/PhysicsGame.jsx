@@ -106,12 +106,13 @@ function QuizOverlay({ question, onAnswer, questionNum, total }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
       style={{ background: 'rgba(0,0,0,0.78)', backdropFilter: 'blur(6px)' }}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }}
     >
       <motion.div
-        className="w-full max-w-lg"
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        style={{ WebkitOverflowScrolling: 'touch' }}
         initial={{ scale: 0.75, y: 50 }} animate={{ scale: 1, y: 0 }}
         transition={{ type: 'spring', damping: 18 }}
       >
@@ -278,8 +279,13 @@ function MobileJoystick({ onMove }) {
   return (
     <div
       ref={baseRef}
-      className="w-24 h-24 rounded-full relative select-none touch-none"
-      style={{ background: 'rgba(255,255,255,0.1)', border: '2px solid rgba(255,255,255,0.25)' }}
+      className="relative select-none touch-none"
+      style={{
+        width: 120, height: 120, borderRadius: '50%',
+        background: 'rgba(255,255,255,0.12)',
+        border: '2.5px solid rgba(255,255,255,0.3)',
+        boxShadow: '0 0 20px rgba(84,198,163,0.2)',
+      }}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -287,12 +293,14 @@ function MobileJoystick({ onMove }) {
     >
       <div
         ref={stickRef}
-        className="absolute w-10 h-10 rounded-full pointer-events-none"
+        className="absolute rounded-full pointer-events-none"
         style={{
+          width: 52, height: 52,
           top: '50%', left: '50%',
           transform: 'translate(-50%, -50%)',
-          background: 'rgba(84,198,163,0.75)',
-          border: '2px solid #54C6A3',
+          background: 'radial-gradient(circle at 35% 35%, #7de8cc, #54C6A3)',
+          border: '2.5px solid #fff',
+          boxShadow: '0 2px 12px rgba(84,198,163,0.5)',
         }}
       />
     </div>
@@ -499,8 +507,10 @@ export default function PhysicsGame() {
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(W, H);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
+    // Limit pixel ratio on mobile for smooth 60fps
+    const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, 1.5) : Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = !isMobile; // Disable shadows on mobile for perf
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.setClearColor(0x87CEEB);
 
@@ -786,11 +796,16 @@ export default function PhysicsGame() {
       camera.updateProjectionMatrix();
     };
 
+    // Prevent default scroll/zoom on canvas touch
+    const preventScroll = (e) => { if (e.target === canvasRef.current) e.preventDefault(); };
+    document.addEventListener('touchmove', preventScroll, { passive: false });
+
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('mousemove', onMouseMove);
     document.addEventListener('pointerlockchange', onPointerLockChange);
     window.addEventListener('resize', onResize);
+    document.addEventListener('touchmove', preventScroll, { passive: false });
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
@@ -798,6 +813,7 @@ export default function PhysicsGame() {
       window.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('pointerlockchange', onPointerLockChange);
       window.removeEventListener('resize', onResize);
+      document.removeEventListener('touchmove', preventScroll);
     };
   }, [phase]);
 
@@ -1043,9 +1059,23 @@ export default function PhysicsGame() {
           </div>
 
           {/* Mobile controls overlay */}
-          <div className="absolute bottom-6 left-6 z-30 sm:hidden pointer-events-auto">
-            <MobileJoystick onMove={(x, y) => { joystickRef.current = { x, y }; }} />
+          <div className="absolute bottom-6 left-4 z-30 md:hidden pointer-events-auto"
+            style={{ bottom: 'max(24px, env(safe-area-inset-bottom, 24px))' }}>
+            <div className="flex flex-col items-center gap-1">
+              <div className="text-white/50 text-xs font-bold mb-1">MOVE</div>
+              <MobileJoystick onMove={(x, y) => { joystickRef.current = { x, y }; }} />
+            </div>
           </div>
+
+          {/* Mobile look hint (only shows once) */}
+          {phase === 'playing' && gameInited && (
+            <div className="absolute top-20 left-1/2 -translate-x-1/2 md:hidden pointer-events-none z-30">
+              <div className="px-3 py-1 rounded-full text-white/60 text-xs font-semibold"
+                style={{ background: 'rgba(0,0,0,0.5)' }}>
+                👆 Swipe right side to look around
+              </div>
+            </div>
+          )}
 
           {/* Hint button */}
           <div className="absolute bottom-6 right-6 z-30 pointer-events-auto">
