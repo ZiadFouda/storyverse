@@ -102,28 +102,28 @@ const Section = ({ children, className = '' }) => (
 /* ──────────────── Characters data ──────────────── */
 const characters = [
   {
-    name: 'Alex',
-    emoji: '🧭',
-    initial: 'A',
-    role: 'The Explorer',
+    name: 'Sophia',
+    emoji: '👧',
+    initial: 'S',
+    role: 'The Birthday Explorer',
     color: '#FF9478',
-    description: 'A brave young adventurer ready to uncover the secrets of science!',
+    description: 'Trapped inside her brand-new VR headset, Sophia must solve 6 quests to collect 6 crystals and get home!',
   },
   {
-    name: 'Pixel',
-    emoji: '🤖',
-    initial: 'P',
-    role: 'The Robot Companion',
+    name: 'Milo',
+    emoji: '🐱',
+    initial: 'M',
+    role: 'Flying Cat Guide',
     color: '#54C6A3',
-    description: 'A clever robot sidekick with a database full of fun facts!',
+    description: 'A fluffy grey flying cat who guides Sophia and calls her teachers on his glowing phone!',
   },
   {
-    name: 'Professor Nova',
-    emoji: '🔬',
-    initial: 'N',
-    role: 'The Mentor',
+    name: 'Andreia & Teachers',
+    emoji: '👩‍🏫',
+    initial: '6',
+    role: 'Mom & 6 Subject Teachers',
     color: '#F5C94A',
-    description: 'A brilliant scientist who guides every expedition with wisdom!',
+    description: 'Andreia, Miss Sheeren, Mr. Mahmoud, Mr. El Helw, Ms. Mariam, Mr. Sobhy, and Mr. Ramy!',
   },
 ];
 
@@ -131,46 +131,55 @@ const characters = [
 const worlds = [
   {
     id: 1,
-    name: 'Atomic Energy Kingdom',
-    emoji: '⚛️',
-    subject: 'Chemistry & Energy',
-    teaser: 'Dive deep into atoms and discover the building blocks of everything around you!',
-    gradient: 'from-purple-600 to-blue-600',
-    icon: Atom,
-  },
-  {
-    id: 2,
-    name: 'Force Islands',
-    emoji: '🏝️',
-    subject: 'Physics & Forces',
-    teaser: 'Explore gravity, friction, and the invisible forces that shape our world!',
-    gradient: 'from-blue-500 to-cyan-500',
+    name: 'The Physics Quest',
+    emoji: '⚡',
+    subject: 'Physics • Miss Sheeren',
+    teaser: "Use balanced & unbalanced forces and Newton's 3rd Law to build a glowing portal door!",
+    gradient: 'from-sky-500 to-blue-600',
     icon: Zap,
   },
   {
+    id: 2,
+    name: 'The Chemistry Quest',
+    emoji: '⚛️',
+    subject: 'Chemistry • Mr. Mahmoud',
+    teaser: 'Build an atom with protons, neutrons, and electrons to bring light back to the lab!',
+    gradient: 'from-purple-600 to-indigo-600',
+    icon: Atom,
+  },
+  {
     id: 3,
-    name: 'Geometry Heights',
-    emoji: '⛰️',
-    subject: 'Math & Geometry',
-    teaser: 'Climb mountains of knowledge and master slopes, angles, and shapes!',
+    name: 'The Calculus Quest',
+    emoji: '📐',
+    subject: 'Calculus • Mr. Mohamed El Helw',
+    teaser: 'Find the derivative and tangent slope of y = x² so the cart reaches the glowing gate!',
     gradient: 'from-emerald-500 to-teal-500',
     icon: Mountain,
   },
   {
     id: 4,
-    name: 'Market Mystery',
-    emoji: '🏪',
-    subject: 'Economics & Business',
-    teaser: 'Solve the mysteries of supply, demand, and how markets really work!',
+    name: 'The Economics Quest',
+    emoji: '🍓',
+    subject: 'Economics • Ms. Mariam',
+    teaser: 'Fix the Strawberry Smoothie stand by solving surplus, shortage, and equilibrium!',
     gradient: 'from-amber-500 to-orange-500',
     icon: Store,
   },
   {
     id: 5,
-    name: 'Mechanics Workshop',
-    emoji: '🔧',
-    subject: 'Engineering & Machines',
-    teaser: 'Build, tinker, and learn how simple machines create amazing inventions!',
+    name: 'The ICT Quest',
+    emoji: '🌐',
+    subject: 'ICT • Mr. Mohamed Sobhy',
+    teaser: 'Compare wired Ethernet & Fiber Optic cables with wireless Wi-Fi & radio waves!',
+    gradient: 'from-cyan-500 to-blue-500',
+    icon: Globe,
+  },
+  {
+    id: 6,
+    name: 'The Mechanics Quest',
+    emoji: '🧱',
+    subject: 'Mechanics • Mr. Ramy',
+    teaser: 'Use friction on a rough carpet path to stop the sliding wooden box before the gate!',
     gradient: 'from-rose-500 to-pink-500',
     icon: Wrench,
   },
@@ -181,7 +190,7 @@ const steps = [
   {
     step: 1,
     title: 'Explore the Map',
-    description: 'Navigate through five incredible worlds on your interactive adventure map.',
+    description: 'Navigate through six incredible worlds on your interactive adventure map.',
     icon: Map,
     color: '#54C6A3',
   },
@@ -275,7 +284,7 @@ export default function Home() {
           transition={{ delay: 1, duration: 0.6 }}
         >
           <Sparkles className="inline w-5 h-5 mr-1 -mt-1" />
-          The Great Science Expedition: Five Worlds of Discovery
+          Sophia’s Virtual Quest: Six Worlds of Discovery
           <Sparkles className="inline w-5 h-5 ml-1 -mt-1" />
         </motion.p>
 
@@ -286,11 +295,10 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.3, duration: 0.6 }}
         >
-          Join <span className="text-[#FF9478] font-semibold">Alex</span>,{' '}
-          <span className="text-[#54C6A3] font-semibold">Pixel</span>, and{' '}
-          <span className="text-[#F5C94A] font-semibold">Professor Nova</span> on an incredible
-          journey through five magical worlds! Discover the secrets of atoms, forces, slopes,
-          markets, and more!
+          Join <span className="text-[#FF9478] font-semibold">Sophia</span> and{' '}
+          <span className="text-[#54C6A3] font-semibold">Milo</span> the flying cat as they learn
+          from <span className="text-[#F5C94A] font-semibold">six amazing teachers</span> across
+          Physics, Chemistry, Calculus, Economics, ICT, and Mechanics to collect all 6 crystals!
         </motion.p>
 
         {/* CTA */}
@@ -405,10 +413,10 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            Five <span className="text-[#54C6A3]">Worlds</span> Await
+            Six <span className="text-[#54C6A3]">Worlds</span> Await
           </motion.h2>
           <p className="text-blue-200/60 text-center mb-12 max-w-lg mx-auto">
-            Each world is packed with lessons, quizzes, and mini-games.
+            Each level has its own 3D quest, teacher, crystal, and boss challenge!
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -530,8 +538,8 @@ export default function Home() {
             Ready to Explore?
           </h2>
           <p className="text-blue-200/60 mb-8 max-w-md mx-auto">
-            Five worlds of discovery are waiting for you. Start your adventure now and become the
-            ultimate science explorer!
+            Six worlds and six crystals are waiting for you. Help Sophia unlock the Final Door and
+            return home!
           </p>
           <motion.button
             onClick={() => { playClickSound(); navigate('/map'); }}

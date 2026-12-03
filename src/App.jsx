@@ -9,6 +9,7 @@ import World2 from './pages/World2';
 import World3 from './pages/World3';
 import World4 from './pages/World4';
 import World5 from './pages/World5';
+import World6 from './pages/World6';
 import JournalPage from './pages/JournalPage';
 import RewardsPage from './pages/RewardsPage';
 import AboutPage from './pages/AboutPage';
@@ -29,6 +30,7 @@ function App() {
           <Route path="/world/3" element={<World3 />} />
           <Route path="/world/4" element={<World4 />} />
           <Route path="/world/5" element={<World5 />} />
+          <Route path="/world/6" element={<World6 />} />
           <Route path="/battle/:worldId" element={<BattlePage />} />
           <Route path="/game/:worldId" element={<GamePage />} />
           <Route path="/journal" element={<JournalPage />} />

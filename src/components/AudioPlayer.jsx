@@ -21,12 +21,14 @@ export default function AudioPlayer({ label, caption, characterName }) {
 
   const getVoiceSettings = () => {
     const name = (characterName || '').toLowerCase();
-    if (name.includes('pixel')) {
-      return { pitch: 1.5, rate: 1.15 };
-    } else if (name.includes('nova') || name.includes('professor')) {
-      return { pitch: 0.9, rate: 0.95 };
+    if (name.includes('milo')) {
+      return { pitch: 1.4, rate: 1.12 };
+    } else if (name.includes('mr.')) {
+      return { pitch: 0.9, rate: 0.98 };
+    } else if (name.includes('miss') || name.includes('ms.') || name.includes('andreia')) {
+      return { pitch: 1.1, rate: 1.0 };
     } else {
-      // Alex / Explorer
+      // Sophia
       return { pitch: 1.25, rate: 1.05 };
     }
   };

@@ -9,6 +9,7 @@ const DEFAULT_PROGRESS = {
     3: { completed: false, stars: 0, score: 0, unlocked: true },
     4: { completed: false, stars: 0, score: 0, unlocked: true },
     5: { completed: false, stars: 0, score: 0, unlocked: true },
+    6: { completed: false, stars: 0, score: 0, unlocked: true },
   },
   totalStars: 0,
   badges: [],
@@ -27,7 +28,11 @@ export function GameProvider({ children }) {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        return { ...DEFAULT_PROGRESS, ...parsed };
+        return {
+          ...DEFAULT_PROGRESS,
+          ...parsed,
+          worlds: { ...DEFAULT_PROGRESS.worlds, ...(parsed.worlds || {}) },
+        };
       }
     } catch (e) {
       console.warn('Failed to load progress:', e);

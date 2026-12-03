@@ -1,69 +1,77 @@
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-
-// ═══════════════════════════════════════════════════════════════════════════
-// BATTLE 5 — MECHANICS: The Gear Golem (COMING SOON)
-// ═══════════════════════════════════════════════════════════════════════════
+import StoryBattleTemplate from '../../components/StoryBattleTemplate';
 
 export default function Battle5() {
-  const navigate = useNavigate();
-
   return (
-    <div className="min-h-screen relative overflow-hidden flex items-center justify-center"
-      style={{ background: 'radial-gradient(ellipse at top, #0a1a0a 0%, #050d05 50%, #000 100%)' }}>
-      {/* Animated gears */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(8)].map((_, i) => (
-          <motion.div key={i} className="absolute text-6xl opacity-10 select-none"
-            style={{ left: `${10 + i * 12}%`, top: `${20 + (i % 3) * 25}%` }}
-            animate={{ rotate: i % 2 === 0 ? [0, 360] : [0, -360] }}
-            transition={{ duration: 4 + i, repeat: Infinity, ease: 'linear' }}>
-            ⚙️
-          </motion.div>
-        ))}
-      </div>
-
-      <motion.div className="text-center px-6 max-w-lg relative z-10"
-        initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-        {/* Boss preview */}
-        <motion.div className="text-9xl mb-6"
-          animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.05, 1] }}
-          transition={{ duration: 3, repeat: Infinity }}>
-          🤖
-        </motion.div>
-        <div className="inline-block px-4 py-1 rounded-full text-sm font-black mb-4 animate-pulse"
-          style={{ background: '#54C6A333', border: '2px solid #54C6A3', color: '#54C6A3' }}>
-          ⚙️ COMING SOON
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-black mb-2" style={{ color: '#54C6A3', textShadow: '0 0 30px #54C6A388' }}>
-          The Gear Golem
-        </h1>
-        <p className="text-green-300 text-lg mb-4 italic font-bold">The Broken Machine</p>
-        <div className="p-5 rounded-2xl mb-6 text-left"
-          style={{ background: 'rgba(84,198,163,0.1)', border: '2px solid rgba(84,198,163,0.3)' }}>
-          <p className="text-white mb-3 font-semibold">🔮 Coming in the next update:</p>
-          <ul className="text-green-200 space-y-2 text-sm">
-            <li>⚙️ Fight the Gear Golem using Mechanics formulas</li>
-            <li>🔧 Gear ratio puzzles to damage his armor</li>
-            <li>🏭 Workshop battlefield with moving machines</li>
-            <li>🏆 Earn the "Master Mechanic" badge</li>
-          </ul>
-        </div>
-        <div className="flex gap-3 justify-center flex-wrap">
-          <motion.button onClick={() => navigate('/world/5')}
-            className="px-6 py-3 rounded-xl font-bold text-white"
-            style={{ background: '#54C6A3', color: '#000' }}
-            whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            🏭 Visit Workshop
-          </motion.button>
-          <motion.button onClick={() => navigate('/map')}
-            className="px-6 py-3 rounded-xl font-bold text-white"
-            style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.3)' }}
-            whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            🗺️ Back to Map
-          </motion.button>
-        </div>
-      </motion.div>
-    </div>
+    <StoryBattleTemplate
+      worldId={5}
+      subjectLabel="🌐 LEVEL 5 • ICT (MR. MOHAMED SOBHY)"
+      bgStyle="radial-gradient(ellipse at top, #083344 0%, #0c4a6e 50%, #000 100%)"
+      boss={{
+        name: 'The Signal Jammer',
+        shortName: 'Jammer',
+        emoji: '📡',
+        color: '#06B6D4',
+        maxHp: 100,
+        subtitle: 'Network Door Trial',
+        teacherHint: 'Mr. Mohamed Sobhy says: Master wired and wireless networks to unlock the terminal!',
+        intro: 'Two giant doors block your path! Which network uses cables and which uses radio waves?',
+        attackLines: [
+          'Walls and distance can weaken wireless signals!',
+          'Ethernet and Fiber Optic carry data fast!',
+          'Can you solve the terminal challenge?',
+        ],
+      }}
+      rounds={[
+        {
+          question: '🌐 What is a computer network?',
+          options: [
+            { text: 'Two or more devices connected to communicate and share data', correct: true, damage: 25 },
+            { text: 'A single mouse with no computer', correct: false },
+            { text: 'A smoothie stand', correct: false },
+            { text: 'A wooden box', correct: false },
+          ],
+          correctMsg: 'Correct! Networks let devices share files, videos, and printers!',
+          wrongMsg: 'A network connects two or more devices to share data!',
+          projectile: '🌐',
+        },
+        {
+          question: '🔌 Which network uses physical cables like Ethernet or Fiber Optic?',
+          options: [
+            { text: 'Wireless network', correct: false },
+            { text: 'Wired network', correct: true, damage: 25 },
+            { text: 'Radio wave network', correct: false },
+            { text: 'Friction network', correct: false },
+          ],
+          correctMsg: 'Right! Wired networks give a fast, stable connection!',
+          wrongMsg: 'Physical cables belong to a wired network!',
+          projectile: '🔌',
+        },
+        {
+          question: '📶 How does a WIRELESS network (Wi-Fi) send data?',
+          options: [
+            { text: 'Through Ethernet cords', correct: false },
+            { text: 'Through wooden blocks', correct: false },
+            { text: 'Through invisible radio waves', correct: true, damage: 25 },
+            { text: 'Through protons', correct: false },
+          ],
+          correctMsg: 'Wi-Fi signal boosted! Radio waves connect laptops and phones freely!',
+          wrongMsg: 'Wireless networks use invisible radio waves!',
+          projectile: '📶',
+        },
+        {
+          question: '🧱 What can weaken a wireless (Wi-Fi) signal?',
+          options: [
+            { text: 'Walls, distance, and interference', correct: true, damage: 25 },
+            { text: 'Using a router', correct: false },
+            { text: 'Sharing a printer', correct: false },
+            { text: 'Having a wired desktop', correct: false },
+          ],
+          correctMsg: 'TERMINAL UNLOCKED! Both network doors glow into a portal!',
+          wrongMsg: 'Walls, distance, and interference weaken wireless signals!',
+          projectile: '💻',
+        },
+      ]}
+      badge={{ id: 'ict_crystal', name: 'Network Crystal', icon: '🌐' }}
+    />
   );
 }

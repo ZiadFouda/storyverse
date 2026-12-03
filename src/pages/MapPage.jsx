@@ -15,11 +15,12 @@ export default function MapPage() {
   const completedCount = getCompletedCount();
 
   const mapPositions = [
-    { top: '16%', left: '10%' },
-    { top: '30%', left: '50%' },
-    { top: '56%', left: '18%' },
-    { top: '64%', left: '64%' },
-    { top: '36%', left: '82%' },
+    { top: '14%', left: '8%' },
+    { top: '26%', left: '38%' },
+    { top: '56%', left: '14%' },
+    { top: '62%', left: '48%' },
+    { top: '18%', left: '72%' },
+    { top: '56%', left: '80%' },
   ];
 
   const stars = useMemo(() =>
@@ -61,17 +62,17 @@ export default function MapPage() {
         {/* Title & Progress Bar */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center pt-4 mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1 text-xs text-[#F5C94A] font-medium mb-2 border border-white/10">
-            <Sparkles size={13} /> Five Worlds of Discovery
+            <Sparkles size={13} /> Six Quests • Six Crystals • The Final Door
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">
-            🗺️ Adventure Map
+            🗺️ Sophia’s Quest Map
           </h1>
           <p className="text-white/70 text-xs sm:text-base max-w-md mx-auto">
-            Choose your next destination to learn and solve science mysteries!
+            Choose a level, meet the teacher, and earn all 6 crystals to unlock the Final Door!
           </p>
 
           <div className="mt-4 max-w-xs sm:max-w-sm mx-auto bg-white/5 p-3 rounded-2xl border border-white/10">
-            <ProgressBar value={completedCount} max={5} color="#F5C94A" label={`${completedCount} of 5 Worlds Explored`} />
+            <ProgressBar value={completedCount} max={6} color="#F5C94A" label={`${completedCount} of 6 Crystals Collected`} />
           </div>
 
           {/* Mobile View Toggle */}
@@ -107,7 +108,7 @@ export default function MapPage() {
           {worlds.map((world, idx) => {
             const wp = getWorldProgress(world.id);
             const pos = mapPositions[idx];
-            const isComingSoon = world.id === 5;
+            const isComingSoon = false;
             return (
               <motion.div
                 key={world.id}
@@ -171,7 +172,7 @@ export default function MapPage() {
             <div className="space-y-6 relative z-10">
               {worlds.map((world, idx) => {
                 const wp = getWorldProgress(world.id);
-                const isComingSoon = world.id === 5;
+                const isComingSoon = false;
                 return (
                   <motion.div
                     key={world.id}
@@ -247,7 +248,7 @@ export default function MapPage() {
           <div className="md:hidden space-y-3.5 mt-4">
             {worlds.map((world, idx) => {
               const wp = getWorldProgress(world.id);
-              const isComingSoon = world.id === 5;
+              const isComingSoon = false;
               return (
                 <motion.div
                   key={world.id}
@@ -316,7 +317,7 @@ export default function MapPage() {
 
                   {(() => {
                     const wp = getWorldProgress(selectedWorld.id);
-                    const isComingSoon = selectedWorld.id === 5;
+                    const isComingSoon = false;
                     return (
                       <div className="mt-5 space-y-3">
                         {wp.completed && (
@@ -395,8 +396,8 @@ export default function MapPage() {
           className="mt-6 sm:mt-8 bg-white/5 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 text-center shadow-lg"
         >
           <div className="p-2 rounded-xl bg-white/5">
-            <div className="text-2xl sm:text-3xl font-black text-[#F5C94A]">{completedCount}/5</div>
-            <div className="text-white/60 text-xs mt-0.5">Worlds Done</div>
+            <div className="text-2xl sm:text-3xl font-black text-[#F5C94A]">{completedCount}/6</div>
+            <div className="text-white/60 text-xs mt-0.5">Crystals Earned</div>
           </div>
           <div className="p-2 rounded-xl bg-white/5">
             <div className="text-2xl sm:text-3xl font-black text-[#FF9478]">⭐ {progress.totalStars}</div>

@@ -85,7 +85,7 @@ export function PlayerCharacter({ isAttacking, isHurt, hp, maxHp }) {
       >
         🧭
       </motion.div>
-      <div className="mt-1 sm:mt-2 text-white font-bold text-xs sm:text-sm drop-shadow">Alex</div>
+      <div className="mt-1 sm:mt-2 text-white font-bold text-xs sm:text-sm drop-shadow">Sophia</div>
     </motion.div>
   );
 }

@@ -142,14 +142,14 @@ export default function RewardsPage() {
             <span>⭐</span> Star Collection
           </h2>
           <div className="space-y-3">
-            {worlds.filter(w => w.id !== 5).map(world => {
+            {worlds.map(world => {
               const wp = getWorldProgress(world.id);
               return (
                 <div key={world.id} className="flex items-center gap-3 p-2.5 rounded-xl bg-white/5">
                   <span className="text-2xl flex-shrink-0">{world.icon}</span>
                   <div className="flex-1 min-w-0">
                     <p className="text-white text-xs sm:text-sm font-bold truncate">{world.name}</p>
-                    <p className="text-white/50 text-[10px] sm:text-xs">{world.subject}</p>
+                    <p className="text-white/50 text-[10px] sm:text-xs">{world.subject} • {world.teacher}</p>
                   </div>
                   <StarDisplay count={wp.stars} max={3} size="sm" />
                 </div>
@@ -157,7 +157,7 @@ export default function RewardsPage() {
             })}
             <div className="border-t border-white/10 pt-3 mt-2 flex items-center justify-between">
               <p className="text-white font-bold text-xs sm:text-sm">Total Stars</p>
-              <p className="text-[#F5C94A] font-black text-base sm:text-xl">⭐ {progress.totalStars} / 12</p>
+              <p className="text-[#F5C94A] font-black text-base sm:text-xl">⭐ {progress.totalStars} / 18</p>
             </div>
           </div>
         </motion.div>

@@ -31,22 +31,22 @@ export default function AboutPage() {
           <div className="text-center mb-6">
             <motion.div className="text-6xl mb-4" animate={{ rotate: [0, 5, -5, 0] }} transition={{ duration: 4, repeat: Infinity }}>🌟</motion.div>
             <h2 className="text-3xl font-bold text-white mb-1">STORYVERSE</h2>
-            <p className="text-[#F5C94A] text-lg font-medium">The Great Science Expedition: Five Worlds of Discovery</p>
+            <p className="text-[#F5C94A] text-lg font-medium">Sophia’s Virtual Quest: Six Worlds of Discovery</p>
           </div>
           <div className="bg-white/5 rounded-xl p-5 border border-white/10">
             <h3 className="text-lg font-bold text-[#F5C94A] mb-3">Project Description</h3>
             <p className="text-white/70 text-sm leading-relaxed mb-3">
-              STORYVERSE is an interactive educational adventure designed for Grade 6 students. It combines storytelling, 
-              colorful illustrations, and educational mini-games to teach fundamental concepts across five subjects: 
-              Chemistry, Physics, Calculus, Economics, and Mechanics.
+              STORYVERSE is an interactive Grade 6 educational adventure based on the storybook{' '}
+              <em>Sophia’s Virtual Quest</em>. When Sophia puts on her birthday VR headset from her mom Andreia before studying,
+              she gets trapped inside a virtual world and must earn six crystals to unlock the Final Door.
             </p>
             <p className="text-white/70 text-sm leading-relaxed mb-3">
-              Three characters — Alex the Explorer, Pixel the Robot, and Professor Nova — guide students through 
-              five magical worlds, each focused on a different subject. Students learn through stories, interactive 
-              explanations, and fun challenges.
+              With Milo the flying cat by her side, Sophia learns from six teachers — Miss Sheeren (Physics),
+              Mr. Mahmoud (Chemistry), Mr. Mohamed El Helw (Calculus), Ms. Mariam (Economics),
+              Mr. Mohamed Sobhy (ICT), and Mr. Ramy (Mechanics).
             </p>
             <p className="text-white/70 text-sm leading-relaxed">
-              This website is an additional interactive experience that complements the separate hardcopy and digital books.
+              This website brings the storybook to life with interactive lessons, boss challenges, and a distinct 3D quest for every subject.
             </p>
           </div>
         </motion.div>
@@ -87,7 +87,7 @@ export default function AboutPage() {
             </div>
             <div className="bg-white/5 rounded-xl p-4 border border-white/10">
               <p className="text-white/50 text-sm">Subjects Covered</p>
-              <p className="text-white font-medium">Chemistry, Physics, Calculus, Economics, Mechanics</p>
+              <p className="text-white font-medium">Physics, Chemistry, Calculus, Economics, ICT, Mechanics</p>
             </div>
             <div className="bg-white/5 rounded-xl p-4 border border-white/10">
               <p className="text-white/50 text-sm">Version</p>

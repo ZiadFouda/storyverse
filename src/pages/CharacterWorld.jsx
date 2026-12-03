@@ -94,24 +94,24 @@ export default function CharacterWorld() {
             transition={{ delay: 0.2, duration: 0.5 }}
           >
             <Users size={18} className="text-[#F5C94A]" />
-            <span className="text-white/90 text-sm font-medium">Your Expedition Team</span>
+            <span className="text-white/90 text-sm font-medium">Sophia’s Virtual Quest Cast</span>
           </motion.div>
 
           <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
-            Meet Your{' '}
+            Meet the{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F5C94A] via-[#FF9478] to-[#54C6A3]">
-              Expedition Team
+              Story Characters
             </span>
           </h1>
           <p className="text-white/70 text-lg max-w-xl mx-auto">
-            Three amazing companions are ready to guide you through every world of discovery!
+            Sophia, Milo, Andreia, and the six subject teachers who help her escape the VR world!
           </p>
         </motion.div>
       </div>
 
       {/* Character Cards Grid */}
       <div className="max-w-6xl mx-auto px-4 pb-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 sm:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {characters.map((character, i) => {
             const isActive = activeCharacter === character.id;
 
@@ -351,15 +351,15 @@ export default function CharacterWorld() {
             </div>
 
             <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
-              Together, these three will guide you through{' '}
-              <span className="text-[#F5C94A]">Five Worlds</span> of Discovery!
+              Together, they help Sophia conquer{' '}
+              <span className="text-[#F5C94A]">Six Worlds</span> and unlock the Final Door!
             </h3>
             <p className="text-white/60 text-sm">
-              Each character brings unique strengths to help you learn, explore, and conquer challenges.
+              Each teacher brings a new subject quest and crystal to help Sophia return home.
             </p>
 
             <div className="flex justify-center gap-1 mt-4">
-              {[...Array(5)].map((_, i) => (
+              {[...Array(6)].map((_, i) => (
                 <motion.div
                   key={i}
                   animate={{ rotate: [0, 15, -15, 0], scale: [1, 1.2, 1] }}

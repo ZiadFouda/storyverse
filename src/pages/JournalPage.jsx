@@ -152,11 +152,9 @@ export default function JournalPage() {
                       <div className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold flex-shrink-0 ${
                         wp.completed
                           ? 'bg-[#54C6A3]/25 text-[#54C6A3] border border-[#54C6A3]/30'
-                          : world.id === 5
-                          ? 'bg-gray-700/60 text-gray-300'
                           : 'bg-white/10 text-white/50'
                       }`}>
-                        {wp.completed ? '✅ Done' : world.id === 5 ? '🔒 Coming Soon' : '⏳ Ready'}
+                        {wp.completed ? '✅ Crystal Earned' : '⏳ Ready'}
                       </div>
                     </motion.div>
                   );
@@ -170,16 +168,16 @@ export default function JournalPage() {
             <motion.div key="overview" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-5">
               <div className="bg-white/10 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-white/10 shadow-lg">
                 <h3 className="text-base sm:text-lg font-black text-white mb-4">Adventure Progress</h3>
-                <ProgressBar value={completedCount} max={4} color="#F5C94A" label="Worlds Completed (of 4 playable)" />
+                <ProgressBar value={completedCount} max={6} color="#F5C94A" label="Quests Completed (of 6)" />
                 <div className="mt-4">
-                  <ProgressBar value={progress.totalStars} max={12} color="#54C6A3" label="Stars Collected (out of 12)" />
+                  <ProgressBar value={progress.totalStars} max={18} color="#54C6A3" label="Stars Collected (out of 18)" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="bg-white/10 rounded-2xl p-3.5 sm:p-4 text-center border border-white/10 shadow-md">
-                  <p className="text-2xl sm:text-3xl font-black text-[#F5C94A]">{completedCount}/4</p>
-                  <p className="text-white/60 text-[11px] sm:text-xs mt-0.5">Worlds Explored</p>
+                  <p className="text-2xl sm:text-3xl font-black text-[#F5C94A]">{completedCount}/6</p>
+                  <p className="text-white/60 text-[11px] sm:text-xs mt-0.5">Crystals Earned</p>
                 </div>
                 <div className="bg-white/10 rounded-2xl p-3.5 sm:p-4 text-center border border-white/10 shadow-md">
                   <p className="text-2xl sm:text-3xl font-black text-[#FF9478]">⭐ {progress.totalStars}</p>
