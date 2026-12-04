@@ -8,8 +8,8 @@ export const QUEST_CONFIGS = {
     teacher: 'Miss Sheeren',
     teacherEmoji: '⚡',
     color: '#38BDF8',
-    skyColor: 0x3b9ae1,
-    fogColor: 0x6ec1f5,
+    skyColor: 0x2563eb,
+    fogColor: 0x3b82f6,
     orbColor: 0xc026d3,
     portalColor: 0x38bdf8,
     introDesc:
@@ -111,8 +111,8 @@ export const QUEST_CONFIGS = {
     teacher: 'Mr. Mahmoud',
     teacherEmoji: '⚛️',
     color: '#A855F7',
-    skyColor: 0x3b9ae1,
-    fogColor: 0x6ec1f5,
+    skyColor: 0x1e1b4b,
+    fogColor: 0x2e1065,
     orbColor: 0xc026d3,
     portalColor: 0xc084fc,
     introDesc:
@@ -214,8 +214,8 @@ export const QUEST_CONFIGS = {
     teacher: 'Mr. Mohamed El Helw',
     teacherEmoji: '📐',
     color: '#10B981',
-    skyColor: 0x3b9ae1,
-    fogColor: 0x6ec1f5,
+    skyColor: 0x0f766e,
+    fogColor: 0x14b8a6,
     orbColor: 0xc026d3,
     portalColor: 0x34d399,
     introDesc:
@@ -303,7 +303,7 @@ export const QUEST_CONFIGS = {
     teacherEmoji: '🍓',
     color: '#F59E0B',
     skyColor: 0x3b9ae1,
-    fogColor: 0x6ec1f5,
+    fogColor: 0x60a5fa,
     orbColor: 0xc026d3,
     portalColor: 0xf59e0b,
     introDesc:
@@ -385,8 +385,8 @@ export const QUEST_CONFIGS = {
     teacher: 'Mr. Mohamed Sobhy',
     teacherEmoji: '🌐',
     color: '#06B6D4',
-    skyColor: 0x3b9ae1,
-    fogColor: 0x6ec1f5,
+    skyColor: 0x0c4a6e,
+    fogColor: 0x0e7490,
     orbColor: 0xc026d3,
     portalColor: 0x06b6d4,
     introDesc:
@@ -488,8 +488,8 @@ export const QUEST_CONFIGS = {
     teacher: 'Mr. Ramy',
     teacherEmoji: '🧱',
     color: '#EC4899',
-    skyColor: 0x3b9ae1,
-    fogColor: 0x6ec1f5,
+    skyColor: 0x1d4ed8,
+    fogColor: 0x38bdf8,
     orbColor: 0xc026d3,
     portalColor: 0xec4899,
     introDesc:
