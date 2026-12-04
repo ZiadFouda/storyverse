@@ -2,11 +2,13 @@ import { motion } from 'framer-motion';
 
 export default function AboutPage() {
   const members = [
-    { name: '[Group Member 1 — Edit Name Here]', role: 'Role / Contribution' },
-    { name: '[Group Member 2 — Edit Name Here]', role: 'Role / Contribution' },
-    { name: '[Group Member 3 — Edit Name Here]', role: 'Role / Contribution' },
-    { name: '[Group Member 4 — Edit Name Here]', role: 'Role / Contribution' },
-    { name: '[Group Member 5 — Edit Name Here]', role: 'Role / Contribution' },
+    { name: 'Omar Hatem', role: 'Group Leader', emoji: '👑' },
+    { name: 'Ziad Fouda', role: 'Web Development', emoji: '💻' },
+    { name: 'Yassin Ahmed', role: 'Editor', emoji: '🎬' },
+    { name: 'Joudy', role: 'Book Writer', emoji: '✍️' },
+    { name: 'Jana', role: 'Book Designer', emoji: '🎨' },
+    { name: 'Abdelrahman', role: 'Economics Master', emoji: '📈' },
+    { name: 'Ahmed Amr', role: 'Accounting Master', emoji: '🧮' },
   ];
 
   const references = [
@@ -55,17 +57,16 @@ export default function AboutPage() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
           className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 mb-6">
           <h2 className="text-xl font-bold text-white mb-4">👥 Group Members</h2>
-          <p className="text-white/40 text-xs mb-4 italic">Edit the placeholder names below with your actual group member names.</p>
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {members.map((member, i) => (
-              <motion.div key={i} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }}
+              <motion.div key={i} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }}
                 className="bg-white/5 rounded-xl p-4 border border-white/10 flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#F5C94A] to-[#FF9478] flex items-center justify-center text-lg font-bold text-[#173D72]">
-                  {i + 1}
+                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#F5C94A] to-[#FF9478] flex items-center justify-center text-xl font-bold text-[#173D72] shrink-0">
+                  {member.emoji}
                 </div>
                 <div>
-                  <p className="text-white font-medium">{member.name}</p>
-                  <p className="text-white/40 text-sm">{member.role}</p>
+                  <p className="text-white font-bold text-sm sm:text-base">{member.name}</p>
+                  <p className="text-[#F5C94A] text-xs sm:text-sm font-medium">{member.role}</p>
                 </div>
               </motion.div>
             ))}

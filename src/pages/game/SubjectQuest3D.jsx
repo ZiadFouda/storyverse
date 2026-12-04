@@ -461,9 +461,12 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(W, H);
     const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-    renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, 1.5) : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, 1.75) : Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = !isMobile;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.setClearColor(cfg.skyColor);
 
     const scene = new THREE.Scene();
@@ -555,15 +558,22 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       { x: -2.5, z: -52 },
     ];
     const collectibles = [];
-    const orbGeo = new THREE.OctahedronGeometry(0.65, 1);
-    const ringGeo = new THREE.TorusGeometry(0.95, 0.08, 8, 24);
-    const pedGeo = new THREE.CylinderGeometry(0.35, 0.45, 0.25, 10);
+    const orbGeo = new THREE.OctahedronGeometry(0.7, 2);
+    const ringGeo = new THREE.TorusGeometry(1.05, 0.08, 12, 36);
+    const pedGeo = new THREE.CylinderGeometry(0.4, 0.52, 0.28, 16);
 
     itemPositions.forEach((pos, i) => {
       const orb = new THREE.Mesh(
         orbGeo,
-        new THREE.MeshStandardMaterial({ color: cfg.orbColor, emissive: cfg.orbColor, emissiveIntensity: 0.5, metalness: 0.4, roughness: 0.2 })
+        new THREE.MeshStandardMaterial({
+          color: cfg.orbColor,
+          emissive: cfg.orbColor,
+          emissiveIntensity: 0.65,
+          metalness: 0.6,
+          roughness: 0.15,
+        })
       );
+      orb.castShadow = true;
       orb.position.set(pos.x, 1.15, pos.z);
       const ring = new THREE.Mesh(
         ringGeo,
