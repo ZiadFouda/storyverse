@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useGameContext } from '../contexts/GameContext';
@@ -33,6 +33,20 @@ export default function StoryBattleTemplate({
   const [result, setResult] = useState(null);
   const [damageNumbers, setDamageNumbers] = useState([]);
   const [combo, setCombo] = useState(0);
+  const timersRef = useRef([]);
+
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach((id) => clearTimeout(id));
+    timersRef.current = [];
+  }, []);
+
+  const safeTimeout = useCallback((fn, ms) => {
+    const id = setTimeout(fn, ms);
+    timersRef.current.push(id);
+    return id;
+  }, []);
+
+  useEffect(() => () => clearTimers(), [clearTimers]);
 
   const showDamage = useCallback((value, x, color) => {
     const id = Date.now() + Math.random();
@@ -51,14 +65,14 @@ export default function StoryBattleTemplate({
       setCombo(c => c + 1);
       setDialogue({ text: q.correctMsg + (bonusDamage ? ` COMBO +${bonusDamage}!` : ''), speaker: 'player' });
       setProjectile({ emoji: q.projectile, dir: 'right' });
-      setTimeout(() => {
+      safeTimeout(() => {
         setBossHurt(true);
         setFlashColor(boss.color);
         showDamage(totalDmg, '65%', '#F5C94A');
         const newBossHp = Math.max(0, bossHp - totalDmg);
         setBossHp(newBossHp);
-        setTimeout(() => { setBossHurt(false); setFlashColor(null); }, 450);
-        setTimeout(() => {
+        safeTimeout(() => { setBossHurt(false); setFlashColor(null); }, 450);
+        safeTimeout(() => {
           if (newBossHp <= 0 || round + 1 >= rounds.length) {
             playFanfareSound();
             setResult('victory');
@@ -78,14 +92,14 @@ export default function StoryBattleTemplate({
       const bossDmg = 25;
       setDialogue({ text: q.wrongMsg, speaker: 'boss' });
       setProjectile({ emoji: '💥', dir: 'left' });
-      setTimeout(() => {
+      safeTimeout(() => {
         setPlayerHurt(true);
         setFlashColor('#FF4444');
         showDamage(bossDmg, '20%', '#FF4444');
         const newPHp = Math.max(0, playerHp - bossDmg);
         setPlayerHp(newPHp);
-        setTimeout(() => { setPlayerHurt(false); setFlashColor(null); }, 450);
-        setTimeout(() => {
+        safeTimeout(() => { setPlayerHurt(false); setFlashColor(null); }, 450);
+        safeTimeout(() => {
           if (newPHp <= 0) {
             setResult('defeat');
           } else if (round + 1 < rounds.length) {
@@ -98,9 +112,10 @@ export default function StoryBattleTemplate({
         }, 1100);
       }, 380);
     }
-  }, [answered, round, rounds, boss, bossHp, playerHp, combo, addBadge, badge, completeWorld, worldId, showDamage]);
+  }, [answered, round, rounds, boss, bossHp, playerHp, combo, addBadge, badge, completeWorld, worldId, showDamage, safeTimeout]);
 
   const handleRetry = () => {
+    clearTimers();
     playClickSound();
     setPhase('battle');
     setRound(0);

@@ -54,11 +54,13 @@ function Particles({ count = 40 }) {
 
 /* ──────────────── shooting stars ──────────────── */
 function ShootingStars() {
-  const stars = Array.from({ length: 4 }, (_, i) => ({
-    id: i,
-    top: Math.random() * 40 + '%',
-    delay: i * 4 + Math.random() * 3,
-  }));
+  const [stars] = useState(() =>
+    Array.from({ length: 4 }, (_, i) => ({
+      id: i,
+      top: Math.random() * 40 + '%',
+      delay: i * 4 + Math.random() * 3,
+    }))
+  );
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
@@ -233,10 +235,10 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen pt-16 bg-gradient-to-b from-[#0a1628] via-[#0f2240] to-[#173D72] text-white overflow-hidden">
+    <div className="min-h-screen pt-16 bg-gradient-to-b from-[#050811] via-[#0c1a36] to-[#122d5c] text-white overflow-hidden">
       {/* ═══════════ HERO ═══════════ */}
       <section className="relative min-h-[92vh] flex flex-col items-center justify-center px-4 text-center">
-        <Particles count={50} />
+        <Particles count={28} />
         <ShootingStars />
 
         {/* glowing orb behind title */}

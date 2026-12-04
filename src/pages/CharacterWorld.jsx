@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Sparkles, Users, Star } from 'lucide-react';
 import { characters } from '../data/gameData';
@@ -46,6 +46,15 @@ const dialogueVariants = {
 
 export default function CharacterWorld() {
   const [activeCharacter, setActiveCharacter] = useState(null);
+  const bgStars = useMemo(() =>
+    Array.from({ length: 40 }, (_, i) => ({
+      size: (i % 3) + 1,
+      top: `${(i * 19 + 7) % 100}%`,
+      left: `${(i * 31 + 13) % 100}%`,
+      duration: 2.2 + (i % 4),
+      delay: (i % 5) * 0.6,
+    })), []
+  );
 
   const toggleCharacter = (id) => {
     playClickSound();
@@ -53,28 +62,21 @@ export default function CharacterWorld() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0a1628] to-[#173D72] relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-b from-[#070b14] to-[#0f2240] relative overflow-hidden">
       {/* Starry background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(60)].map((_, i) => (
+        {bgStars.map((st, i) => (
           <motion.div
             key={i}
             className="absolute rounded-full bg-white"
             style={{
-              width: Math.random() * 3 + 1,
-              height: Math.random() * 3 + 1,
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
+              width: st.size,
+              height: st.size,
+              top: st.top,
+              left: st.left,
             }}
-            animate={{
-              opacity: [0.2, 0.8, 0.2],
-              scale: [1, 1.3, 1],
-            }}
-            transition={{
-              duration: Math.random() * 3 + 2,
-              repeat: Infinity,
-              delay: Math.random() * 3,
-            }}
+            animate={{ opacity: [0.2, 0.85, 0.2] }}
+            transition={{ duration: st.duration, repeat: Infinity, delay: st.delay }}
           />
         ))}
       </div>

@@ -4,14 +4,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useGameContext } from '../../contexts/GameContext';
 import { playClickSound, playSuccessSound, playErrorSound, playFanfareSound } from '../../utils/soundEffects';
 import { QUEST_CONFIGS } from './questData';
-import { buildSubjectWorld } from './worldBuilders';
+import { buildSubjectWorld, createGlowSpriteMaterial, disposeSceneResources } from './worldBuilders';
 
 // ───────────────────────────────────────────────────────────────────────────
-// QUIZ OVERLAY (Grade 6 Storybook Questions)
+// QUIZ OVERLAY (High-Contrast Grade 6 Storybook Questions, Timer-Safe)
 // ───────────────────────────────────────────────────────────────────────────
 function QuizOverlay({ question, teacherName, teacherEmoji, accentColor, onAnswer, questionNum, total }) {
   const [selected, setSelected] = useState(null);
   const [answered, setAnswered] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const pick = (i) => {
     if (answered) return;
@@ -20,64 +27,62 @@ function QuizOverlay({ question, teacherName, teacherEmoji, accentColor, onAnswe
     const isCorrect = i === question.correct;
     if (isCorrect) playSuccessSound();
     else playErrorSound();
-    setTimeout(() => onAnswer(isCorrect, i), 1500);
+    timerRef.current = setTimeout(() => onAnswer(isCorrect, i), 1350);
   };
 
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
-      style={{ background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(6px)' }}
+      style={{ background: 'rgba(4,8,18,0.88)', backdropFilter: 'blur(8px)' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
     >
       <motion.div
         className="w-full max-w-lg max-h-[90vh] overflow-y-auto"
         style={{ WebkitOverflowScrolling: 'touch' }}
-        initial={{ scale: 0.8, y: 40 }}
+        initial={{ scale: 0.85, y: 30 }}
         animate={{ scale: 1, y: 0 }}
-        transition={{ type: 'spring', damping: 18 }}
+        transition={{ type: 'spring', damping: 20 }}
       >
-        <div className="flex items-center gap-3 mb-3 px-1">
-          <div className="text-3xl animate-bounce">{teacherEmoji}</div>
-          <div>
+        <div className="flex items-center gap-3 mb-3 px-2 py-2 rounded-xl" style={{ background: 'rgba(10,18,36,0.9)', border: '1px solid rgba(255,255,255,0.15)' }}>
+          <div className="text-3xl">{teacherEmoji}</div>
+          <div className="min-w-0">
             <div className="text-white font-black text-sm">{teacherName}'s Screen</div>
-            <div className="text-blue-300 text-xs">{question.teacherNote}</div>
+            <div className="text-sky-300 text-xs font-medium">{question.teacherNote}</div>
           </div>
-          <div className="ml-auto text-white/60 text-xs font-bold shrink-0">
+          <div className="ml-auto text-yellow-300 text-xs font-black shrink-0 px-2 py-1 rounded-lg bg-white/10">
             {questionNum}/{total}
           </div>
         </div>
 
-        <motion.div
+        <div
           className="flex items-center gap-2 px-4 py-2 rounded-xl mb-3"
-          style={{ background: 'linear-gradient(90deg, #F5C94A22, #F5C94A44)', border: '1px solid #F5C94A66' }}
-          initial={{ x: -20, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
+          style={{ background: '#1e1b4b', border: '2px solid #F5C94A' }}
         >
           <span className="text-2xl">{question.item}</span>
-          <span className="text-yellow-300 font-bold text-sm">{question.itemName} collected!</span>
-        </motion.div>
+          <span className="text-yellow-300 font-black text-sm">{question.itemName} collected!</span>
+        </div>
 
         <div
           className="rounded-2xl p-5 mb-4"
           style={{
-            background: 'linear-gradient(135deg, #0a1628ee, #173D72ee)',
-            border: `2px solid ${accentColor}88`,
-            boxShadow: `0 0 40px ${accentColor}22`,
+            background: '#070d1a',
+            border: `2px solid ${accentColor}`,
+            boxShadow: `0 12px 40px rgba(0,0,0,0.7), 0 0 30px ${accentColor}33`,
           }}
         >
-          <p className="text-white font-black text-lg sm:text-xl mb-5 text-center leading-tight">{question.question}</p>
+          <p className="text-white font-black text-lg sm:text-xl mb-5 text-center leading-snug">{question.question}</p>
           <div className="grid grid-cols-1 gap-2.5">
             {question.options.map((opt, i) => {
-              let bg = 'rgba(255,255,255,0.08)';
-              let border = 'rgba(255,255,255,0.15)';
+              let bg = '#0f172a';
+              let border = '#334155';
               if (answered) {
                 if (i === question.correct) {
-                  bg = '#54C6A333';
-                  border = '#54C6A3';
+                  bg = '#064e3b';
+                  border = '#34d399';
                 } else if (i === selected) {
-                  bg = '#FF444433';
-                  border = '#FF4444';
+                  bg = '#7f1d1d';
+                  border = '#f87171';
                 }
               }
               return (
@@ -85,15 +90,15 @@ function QuizOverlay({ question, teacherName, teacherEmoji, accentColor, onAnswe
                   key={i}
                   onClick={() => pick(i)}
                   disabled={answered}
-                  className="w-full text-left px-4 py-3 rounded-xl text-white font-semibold text-sm transition-all cursor-pointer"
+                  className="w-full text-left px-4 py-3.5 rounded-xl text-white font-bold text-sm transition-all cursor-pointer"
                   style={{ background: bg, border: `2px solid ${border}` }}
-                  whileHover={!answered ? { scale: 1.02, background: 'rgba(84,198,163,0.15)' } : {}}
+                  whileHover={!answered ? { scale: 1.015, borderColor: '#F5C94A', backgroundColor: '#1e293b' } : {}}
                   whileTap={!answered ? { scale: 0.98 } : {}}
                 >
                   <span className="text-yellow-400 font-black mr-2">{String.fromCharCode(65 + i)}.</span>
                   {opt}
-                  {answered && i === question.correct && <span className="ml-2 text-green-400 font-bold">✓</span>}
-                  {answered && i === selected && i !== question.correct && <span className="ml-2 text-red-400 font-bold">✗</span>}
+                  {answered && i === question.correct && <span className="ml-2 text-emerald-400 font-black">✓</span>}
+                  {answered && i === selected && i !== question.correct && <span className="ml-2 text-red-400 font-black">✗</span>}
                 </motion.button>
               );
             })}
@@ -102,10 +107,10 @@ function QuizOverlay({ question, teacherName, teacherEmoji, accentColor, onAnswe
             <motion.div
               className="mt-4 p-3 rounded-xl text-center"
               style={{
-                background: selected === question.correct ? '#54C6A322' : '#FF444422',
-                border: `1px solid ${selected === question.correct ? '#54C6A3' : '#FF4444'}`,
+                background: selected === question.correct ? '#064e3b' : '#7f1d1d',
+                border: `2px solid ${selected === question.correct ? '#34d399' : '#f87171'}`,
               }}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
             >
               <p className="text-white font-bold text-sm">{question.explanation}</p>
@@ -126,30 +131,23 @@ function MiloGuide({ message, visible }) {
       {visible && message && (
         <motion.div
           className="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 sm:w-80 z-40 pointer-events-none"
-          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          initial={{ opacity: 0, y: 20, scale: 0.92 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.9 }}
+          exit={{ opacity: 0, y: 20, scale: 0.92 }}
           transition={{ type: 'spring', damping: 20 }}
         >
           <div
             className="flex items-start gap-3 p-4 rounded-2xl"
             style={{
-              background: 'rgba(10,22,40,0.92)',
-              border: '2px solid #54C6A366',
-              backdropFilter: 'blur(12px)',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+              background: 'rgba(7,11,20,0.95)',
+              border: '2px solid #54C6A3',
+              boxShadow: '0 8px 32px rgba(0,0,0,0.75)',
             }}
           >
-            <motion.div
-              className="text-3xl flex-shrink-0"
-              animate={{ y: [0, -6, 0], rotate: [0, 5, -5, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              🐱
-            </motion.div>
+            <div className="text-3xl flex-shrink-0">🐱</div>
             <div>
-              <div className="text-teal-400 font-black text-xs mb-1">Milo says:</div>
-              <p className="text-white text-sm leading-snug">{message}</p>
+              <div className="text-[#54C6A3] font-black text-xs uppercase tracking-wider mb-1">Milo Guide</div>
+              <p className="text-white text-sm font-medium leading-snug">{message}</p>
             </div>
           </div>
         </motion.div>
@@ -229,12 +227,12 @@ function MobileJoystick({ onMove }) {
       ref={baseRef}
       className="relative select-none touch-none"
       style={{
-        width: 120,
-        height: 120,
+        width: 118,
+        height: 118,
         borderRadius: '50%',
-        background: 'rgba(255,255,255,0.12)',
-        border: '2.5px solid rgba(255,255,255,0.3)',
-        boxShadow: '0 0 20px rgba(84,198,163,0.2)',
+        background: 'rgba(7,11,20,0.78)',
+        border: '2.5px solid #54C6A3',
+        boxShadow: '0 0 22px rgba(84,198,163,0.35)',
       }}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
@@ -245,14 +243,14 @@ function MobileJoystick({ onMove }) {
         ref={stickRef}
         className="absolute rounded-full pointer-events-none"
         style={{
-          width: 52,
-          height: 52,
+          width: 50,
+          height: 50,
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          background: 'radial-gradient(circle at 35% 35%, #7de8cc, #54C6A3)',
-          border: '2.5px solid #fff',
-          boxShadow: '0 2px 12px rgba(84,198,163,0.5)',
+          background: 'radial-gradient(circle at 35% 35%, #a7f3d0, #10b981)',
+          border: '2.5px solid #ffffff',
+          boxShadow: '0 2px 12px rgba(16,185,129,0.65)',
         }}
       />
     </div>
@@ -260,7 +258,7 @@ function MobileJoystick({ onMove }) {
 }
 
 // ───────────────────────────────────────────────────────────────────────────
-// MAIN 3D QUEST COMPONENT (Supports Levels 1–6)
+// MAIN 3D QUEST COMPONENT (Zero-Lag, High-Contrast, Safe Resource Cleanup)
 // ───────────────────────────────────────────────────────────────────────────
 export default function SubjectQuest3D({ worldId = 1 }) {
   const cfg = QUEST_CONFIGS[worldId] || QUEST_CONFIGS[1];
@@ -276,6 +274,7 @@ export default function SubjectQuest3D({ worldId = 1 }) {
   const animRef = useRef(null);
   const miloTimerRef = useRef(null);
   const lastNearRef = useRef(null);
+  const starsRef = useRef(3);
 
   const [phase, setPhase] = useState('intro');
   const [currentQ, setCurrentQ] = useState(null);
@@ -295,10 +294,22 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     miloTimerRef.current = setTimeout(() => setMiloVisible(false), duration);
   }, []);
 
+  const disposeGame = useCallback(() => {
+    if (animRef.current) {
+      cancelAnimationFrame(animRef.current);
+      animRef.current = null;
+    }
+    if (gameRef.current) {
+      disposeSceneResources(gameRef.current.scene);
+      if (gameRef.current.renderer) gameRef.current.renderer.dispose();
+      gameRef.current = null;
+    }
+  }, []);
+
   const startLoop = useCallback(() => {
     if (!gameRef.current) return;
-    const SPEED = 7.2;
-    const TURN_SPEED = 2.2;
+    const SPEED = 7.4;
+    const TURN_SPEED = 2.3;
 
     const animate = () => {
       const state = gameRef.current;
@@ -320,23 +331,28 @@ export default function SubjectQuest3D({ worldId = 1 }) {
         animatedProps,
       } = state;
 
-      const dt = Math.min(clock.getDelta(), 0.1);
+      // Clamp delta tightly to 50ms so tab switches or frame hiccups never teleport player
+      const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.getElapsedTime();
 
-      cloudData.forEach((cd) => {
+      for (let i = 0; i < cloudData.length; i++) {
+        const cd = cloudData[i];
         cd.mesh.position.x += cd.speed * dt * 60;
         if (cd.mesh.position.x > 60) cd.mesh.position.x = -60;
-      });
+      }
 
-      animatedProps.forEach((fn) => fn(t));
+      for (let i = 0; i < animatedProps.length; i++) {
+        animatedProps[i](t);
+      }
 
-      collectibles.forEach((item, i) => {
+      for (let i = 0; i < collectibles.length; i++) {
+        const item = collectibles[i];
         if (!item.collected) {
-          item.mesh.position.y = 1.15 + Math.sin(t * 2.2 + i) * 0.22;
-          item.mesh.rotation.y += dt * 1.5;
-          item.ring.rotation.z += dt * 1.2;
+          item.mesh.position.y = 1.2 + Math.sin(t * 2.4 + i) * 0.22;
+          item.mesh.rotation.y += dt * 1.6;
+          item.ring.rotation.z += dt * 1.4;
         }
-      });
+      }
 
       if (miloGroup) {
         const nextItem = collectibles.find((c) => !c.collected);
@@ -349,8 +365,8 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       }
 
       if (state.portalOpen) {
-        portalMat.opacity = 0.55 + Math.sin(t * 3.5) * 0.2;
-        particlesMat.opacity = 0.7 + Math.sin(t * 4) * 0.3;
+        portalMat.opacity = 0.65 + Math.sin(t * 4) * 0.22;
+        particlesMat.opacity = 0.75 + Math.sin(t * 4.5) * 0.25;
       }
 
       if (state.quizActive) {
@@ -371,9 +387,9 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       camera.rotation.y = state.yaw;
       camera.rotation.x = state.pitch;
 
-      const forward = new THREE.Vector3(-Math.sin(state.yaw), 0, -Math.cos(state.yaw));
-      const right = new THREE.Vector3(Math.cos(state.yaw), 0, -Math.sin(state.yaw));
-      const moveDir = new THREE.Vector3();
+      const forward = state.tmpFwd.set(-Math.sin(state.yaw), 0, -Math.cos(state.yaw));
+      const right = state.tmpRight.set(Math.cos(state.yaw), 0, -Math.sin(state.yaw));
+      const moveDir = state.tmpMove.set(0, 0, 0);
 
       if (keys['KeyW'] || keys['ArrowUp']) moveDir.addScaledVector(forward, 1);
       if (keys['KeyS'] || keys['ArrowDown']) moveDir.addScaledVector(forward, -1);
@@ -388,27 +404,35 @@ export default function SubjectQuest3D({ worldId = 1 }) {
 
       if (moveDir.lengthSq() > 0) {
         moveDir.normalize();
-        const newPos = camera.position.clone().addScaledVector(moveDir, SPEED * dt);
-        const blocked = colBoxes.some(
-          (b) => newPos.x > b.minX && newPos.x < b.maxX && newPos.z > b.minZ && newPos.z < b.maxZ
-        );
+        const nx = camera.position.x + moveDir.x * SPEED * dt;
+        const nz = camera.position.z + moveDir.z * SPEED * dt;
+        let blocked = false;
+        for (let i = 0; i < colBoxes.length; i++) {
+          const b = colBoxes[i];
+          if (nx > b.minX && nx < b.maxX && nz > b.minZ && nz < b.maxZ) {
+            blocked = true;
+            break;
+          }
+        }
         if (!blocked) {
-          camera.position.x = Math.max(-28, Math.min(28, newPos.x));
-          camera.position.z = Math.max(-63, Math.min(23, newPos.z));
+          camera.position.x = Math.max(-28, Math.min(28, nx));
+          camera.position.z = Math.max(-63, Math.min(23, nz));
         }
       }
       camera.position.y = 1.7;
 
-      const camPos2D = new THREE.Vector2(camera.position.x, camera.position.z);
+      const cx = camera.position.x;
+      const cz = camera.position.z;
       let foundNearName = null;
 
       for (let i = 0; i < collectibles.length; i++) {
         const item = collectibles[i];
         if (item.collected) continue;
-        const itemPos2D = new THREE.Vector2(item.mesh.position.x, item.mesh.position.z);
-        const dist = camPos2D.distanceTo(itemPos2D);
+        const dx = cx - item.mesh.position.x;
+        const dz = cz - item.mesh.position.z;
+        const distSq = dx * dx + dz * dz;
 
-        if (dist < 1.9) {
+        if (distSq < 3.61) { // 1.9^2
           item.collected = true;
           item.mesh.visible = false;
           state.collectedCount += 1;
@@ -416,14 +440,13 @@ export default function SubjectQuest3D({ worldId = 1 }) {
           keysRef.current = {};
           joystickRef.current = { x: 0, y: 0 };
           dragLookRef.current.active = false;
-          if (document.pointerLockElement) document.exitPointerLock();
           playClickSound();
           lastNearRef.current = null;
           setNearItem(null);
           setPhase('quiz');
           setCurrentQ(i);
           break;
-        } else if (dist < 3.8) {
+        } else if (distSq < 14.44) { // 3.8^2
           foundNearName = cfg.questions[i].itemName;
         }
       }
@@ -434,13 +457,14 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       }
 
       if (state.portalOpen) {
-        const portalDist = camPos2D.distanceTo(new THREE.Vector2(0, -59.9));
-        if (portalDist < 2.7) {
+        const pdx = cx;
+        const pdz = cz - -59.9;
+        if (pdx * pdx + pdz * pdz < 7.29) { // 2.7^2
           state.quizActive = true;
-          if (document.pointerLockElement) document.exitPointerLock();
           playFanfareSound();
           setPhase('victory');
           cancelAnimationFrame(animRef.current);
+          animRef.current = null;
           return;
         }
       }
@@ -457,29 +481,35 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     const canvas = canvasRef.current;
     const W = canvas.clientWidth || window.innerWidth;
     const H = canvas.clientHeight || window.innerHeight;
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    renderer.setSize(W, H);
     const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-    renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, 1.75) : Math.min(window.devicePixelRatio, 2));
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: 'high-performance' });
+    } catch {
+      setLoadError(true);
+      return;
+    }
+
+    renderer.setSize(W, H);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = !isMobile;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.05;
     if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.setClearColor(cfg.skyColor);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(72, W / H, 0.1, 200);
+    const camera = new THREE.PerspectiveCamera(72, W / H, 0.1, 190);
     camera.position.set(0, 1.7, 2);
 
-    // Build subject-specific 3D world
-    const animatedProps = buildSubjectWorld(cfg.id, THREE, scene, cfg);
+    const animatedProps = buildSubjectWorld(cfg.id, THREE, scene, cfg, isMobile);
 
     // Boundary walls
     const wallMat = new THREE.MeshStandardMaterial({
-      color: cfg.id === 2 || cfg.id === 5 ? 0x1e293b : 0x64748b,
-      roughness: 0.8,
+      color: cfg.id === 2 || cfg.id === 5 ? 0x0f172a : 0x334155,
+      roughness: 0.85,
     });
     const makeWall = (x, z, w, h, d) => {
       const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
@@ -491,20 +521,19 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     makeWall(30, -20, 1, 8, 90);
     makeWall(0, 25, 60, 8, 1);
 
-    // Portal door frame
-    const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5, roughness: 0.4 });
-    const doorL = new THREE.Mesh(new THREE.BoxGeometry(0.7, 5, 0.7), doorFrameMat);
+    // High-contrast Portal Door Frame
+    const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.25 });
+    const doorL = new THREE.Mesh(new THREE.BoxGeometry(0.75, 5, 0.75), doorFrameMat);
     doorL.position.set(-2.1, 2.5, -60);
-    scene.add(doorL);
-    const doorR = doorL.clone();
+    const doorR = new THREE.Mesh(new THREE.BoxGeometry(0.75, 5, 0.75), doorFrameMat);
     doorR.position.set(2.1, 2.5, -60);
-    scene.add(doorR);
-    const doorTop = new THREE.Mesh(new THREE.BoxGeometry(4.9, 0.7, 0.7), doorFrameMat);
+    const doorTop = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.75, 0.75), doorFrameMat);
     doorTop.position.set(0, 5.3, -60);
-    scene.add(doorTop);
+    scene.add(doorL, doorR, doorTop);
 
+    const portalColor = cfg.portalColor || 0x38bdf8;
     const portalMat = new THREE.MeshBasicMaterial({
-      color: cfg.portalColor || 0x54c6a3,
+      color: portalColor,
       transparent: true,
       opacity: 0,
       side: THREE.DoubleSide,
@@ -513,12 +542,12 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     portal.position.set(0, 2.5, -59.9);
     scene.add(portal);
 
-    const portalLight = new THREE.PointLight(cfg.portalColor || 0x54c6a3, 0, 16);
+    const portalLight = new THREE.PointLight(portalColor, 0, 18);
     portalLight.position.set(0, 2.8, -58);
     scene.add(portalLight);
 
     const particlesGeo = new THREE.BufferGeometry();
-    const pCount = 60;
+    const pCount = 48;
     const pPos = new Float32Array(pCount * 3);
     for (let i = 0; i < pCount; i++) {
       const angle = (i / pCount) * Math.PI * 2;
@@ -527,29 +556,29 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       pPos[i * 3 + 2] = -59.8;
     }
     particlesGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const particlesMat = new THREE.PointsMaterial({ color: cfg.portalColor || 0x54c6a3, size: 0.22, transparent: true, opacity: 0 });
+    const particlesMat = new THREE.PointsMaterial({ color: portalColor, size: 0.24, transparent: true, opacity: 0 });
     scene.add(new THREE.Points(particlesGeo, particlesMat));
 
-    // Clouds (outdoor worlds)
+    // Shared cloud geometry/material (outdoor worlds)
     const cloudData = [];
     if (cfg.id !== 2 && cfg.id !== 5) {
-      const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+      const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
       const cloudGeo = new THREE.SphereGeometry(1, 8, 6);
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 8; i++) {
         const cloudGroup = new THREE.Group();
-        for (let j = 0; j < 4; j++) {
+        for (let j = 0; j < 3; j++) {
           const c = new THREE.Mesh(cloudGeo, cloudMat);
-          c.position.set(j * 1.5 - 2, Math.random() * 0.5, 0);
-          c.scale.setScalar(1.5 + Math.random());
+          c.position.set(j * 1.5 - 1.5, (j % 2) * 0.4, 0);
+          c.scale.setScalar(1.6 + (j === 1 ? 0.6 : 0));
           cloudGroup.add(c);
         }
-        cloudGroup.position.set((Math.random() - 0.5) * 100, 25 + Math.random() * 14, -Math.random() * 90);
+        cloudGroup.position.set(-45 + i * 13, 26 + (i % 3) * 4, -8 - i * 9);
         scene.add(cloudGroup);
-        cloudData.push({ mesh: cloudGroup, speed: 0.006 + Math.random() * 0.008 });
+        cloudData.push({ mesh: cloudGroup, speed: 0.006 + (i % 3) * 0.002 });
       }
     }
 
-    // 5 Collectibles
+    // 5 High-Contrast Self-Lit Crystal Orbs (shared geometries + additive glow halo, zero extra PointLight overhead)
     const itemPositions = [
       { x: -4.5, z: -8 },
       { x: 5.5, z: -18 },
@@ -558,38 +587,29 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       { x: -2.5, z: -52 },
     ];
     const collectibles = [];
-    const orbGeo = new THREE.OctahedronGeometry(0.7, 2);
-    const ringGeo = new THREE.TorusGeometry(1.05, 0.08, 12, 36);
-    const pedGeo = new THREE.CylinderGeometry(0.4, 0.52, 0.28, 16);
+    const orbGeo = new THREE.OctahedronGeometry(0.7, 1);
+    const orbMat = new THREE.MeshBasicMaterial({ color: cfg.orbColor });
+    const ringGeo = new THREE.TorusGeometry(1.05, 0.08, 8, 28);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+    const pedGeo = new THREE.CylinderGeometry(0.4, 0.52, 0.28, 12);
+    const pedMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 });
+    const orbGlowMat = createGlowSpriteMaterial(THREE, cfg.orbColor);
 
     itemPositions.forEach((pos, i) => {
-      const orb = new THREE.Mesh(
-        orbGeo,
-        new THREE.MeshStandardMaterial({
-          color: cfg.orbColor,
-          emissive: cfg.orbColor,
-          emissiveIntensity: 0.65,
-          metalness: 0.6,
-          roughness: 0.15,
-        })
-      );
-      orb.castShadow = true;
-      orb.position.set(pos.x, 1.15, pos.z);
-      const ring = new THREE.Mesh(
-        ringGeo,
-        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 })
-      );
+      const orb = new THREE.Mesh(orbGeo, orbMat);
+      orb.position.set(pos.x, 1.2, pos.z);
+      const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.rotation.x = Math.PI / 2;
       orb.add(ring);
+
+      const halo = new THREE.Sprite(orbGlowMat);
+      halo.scale.set(3.2, 3.2, 1);
+      orb.add(halo);
       scene.add(orb);
 
-      const ped = new THREE.Mesh(pedGeo, new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6 }));
-      ped.position.set(pos.x, 0.125, pos.z);
+      const ped = new THREE.Mesh(pedGeo, pedMat);
+      ped.position.set(pos.x, 0.14, pos.z);
       scene.add(ped);
-
-      const light = new THREE.PointLight(cfg.orbColor, 1.2, 8);
-      light.position.set(pos.x, 1.8, pos.z);
-      scene.add(light);
 
       collectibles.push({ mesh: orb, ring, questionIndex: i, collected: false });
     });
@@ -598,25 +618,23 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     const miloGroup = new THREE.Group();
     const catBody = new THREE.Mesh(
       new THREE.SphereGeometry(0.42, 12, 12),
-      new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.7 })
+      new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.6 })
     );
     miloGroup.add(catBody);
     const earGeo = new THREE.ConeGeometry(0.14, 0.3, 4);
-    const earMat = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.7 });
+    const earMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.6 });
     const earL = new THREE.Mesh(earGeo, earMat);
     earL.position.set(-0.22, 0.42, 0);
-    miloGroup.add(earL);
     const earR = new THREE.Mesh(earGeo, earMat);
     earR.position.set(0.22, 0.42, 0);
-    miloGroup.add(earR);
+    miloGroup.add(earL, earR);
     const eyeMat = new THREE.MeshBasicMaterial({ color: 0x54c6a3 });
-    const eyeGeo = new THREE.SphereGeometry(0.07, 8, 8);
+    const eyeGeo = new THREE.SphereGeometry(0.075, 8, 8);
     const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
-    eyeL.position.set(-0.14, 0.1, 0.36);
-    miloGroup.add(eyeL);
+    eyeL.position.set(-0.14, 0.1, 0.37);
     const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
-    eyeR.position.set(0.14, 0.1, 0.36);
-    miloGroup.add(eyeR);
+    eyeR.position.set(0.14, 0.1, 0.37);
+    miloGroup.add(eyeL, eyeR);
     miloGroup.position.set(0, 2.3, -4);
     scene.add(miloGroup);
 
@@ -647,6 +665,9 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       yaw: 0,
       pitch: 0,
       clock: new THREE.Clock(),
+      tmpFwd: new THREE.Vector3(),
+      tmpRight: new THREE.Vector3(),
+      tmpMove: new THREE.Vector3(),
     };
     setGameInited(true);
     showMilo(cfg.miloMessages[0], 6000);
@@ -679,7 +700,8 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     (correct) => {
       if (!correct) {
         setHp((h) => Math.max(0, h - 20));
-        setStars((s) => Math.max(1, s - 1));
+        starsRef.current = Math.max(1, starsRef.current - 1);
+        setStars(starsRef.current);
       }
 
       const count = gameRef.current?.collectedCount || 0;
@@ -691,36 +713,33 @@ export default function SubjectQuest3D({ worldId = 1 }) {
         gameRef.current.quizActive = false;
         if (count >= 5) {
           gameRef.current.portalOpen = true;
-          gameRef.current.portalMat.opacity = 0.7;
-          if (gameRef.current.portalLight) gameRef.current.portalLight.intensity = 2.5;
-          gameRef.current.particlesMat.opacity = 0.85;
+          gameRef.current.portalMat.opacity = 0.78;
+          if (gameRef.current.portalLight) gameRef.current.portalLight.intensity = 2.8;
+          gameRef.current.particlesMat.opacity = 0.92;
           addBadge(cfg.badge);
-          completeWorld(cfg.id, correct ? stars : Math.max(1, stars - 1), 100);
+          completeWorld(cfg.id, starsRef.current, 100);
         }
       }
 
       showMilo(cfg.miloMessages[Math.min(count, cfg.miloMessages.length - 1)], count >= 5 ? 7000 : 4000);
     },
-    [addBadge, cfg, completeWorld, stars, showMilo]
+    [addBadge, cfg, completeWorld, showMilo]
   );
 
-  // Desktop: drag-to-look (no pointer lock needed) + keyboard
+  // Input + resize + WebGL context loss + tab visibility listeners
   useEffect(() => {
     if (phase !== 'playing' && phase !== 'quiz') return;
+    const canvas = canvasRef.current;
 
     const onKeyDown = (e) => {
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
-        e.preventDefault();
-      }
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
       keysRef.current[e.code] = true;
     };
     const onKeyUp = (e) => {
       keysRef.current[e.code] = false;
     };
     const onMouseDown = (e) => {
-      if (e.target === canvasRef.current) {
-        dragLookRef.current = { active: true, x: e.clientX, y: e.clientY };
-      }
+      if (e.target === canvas) dragLookRef.current = { active: true, x: e.clientX, y: e.clientY };
     };
     const onMouseMove = (e) => {
       if (dragLookRef.current.active) {
@@ -736,16 +755,25 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       dragLookRef.current.active = false;
     };
     const onResize = () => {
-      if (!gameRef.current || !canvasRef.current) return;
+      if (!gameRef.current || !canvas) return;
       const { renderer, camera } = gameRef.current;
-      const W = canvasRef.current.clientWidth || window.innerWidth;
-      const H = canvasRef.current.clientHeight || window.innerHeight;
+      const W = canvas.clientWidth || window.innerWidth;
+      const H = canvas.clientHeight || window.innerHeight;
       renderer.setSize(W, H);
       camera.aspect = W / H;
       camera.updateProjectionMatrix();
     };
+    const onVisibility = () => {
+      if (!document.hidden && gameRef.current?.clock) {
+        gameRef.current.clock.getDelta();
+      }
+    };
+    const onContextLost = (e) => {
+      e.preventDefault();
+      setLoadError(true);
+    };
     const preventScroll = (e) => {
-      if (e.target === canvasRef.current) e.preventDefault();
+      if (e.target === canvas) e.preventDefault();
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -754,7 +782,10 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mouseup', onMouseUp);
     window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    document.addEventListener('visibilitychange', onVisibility);
     document.addEventListener('touchmove', preventScroll, { passive: false });
+    if (canvas) canvas.addEventListener('webglcontextlost', onContextLost);
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
@@ -763,7 +794,10 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+      document.removeEventListener('visibilitychange', onVisibility);
       document.removeEventListener('touchmove', preventScroll);
+      if (canvas) canvas.removeEventListener('webglcontextlost', onContextLost);
     };
   }, [phase]);
 
@@ -805,74 +839,69 @@ export default function SubjectQuest3D({ worldId = 1 }) {
   useEffect(() => {
     return () => {
       if (miloTimerRef.current) clearTimeout(miloTimerRef.current);
-      if (animRef.current) cancelAnimationFrame(animRef.current);
-      if (gameRef.current?.renderer) gameRef.current.renderer.dispose();
-      gameRef.current = null;
+      disposeGame();
     };
-  }, []);
+  }, [disposeGame]);
 
   useEffect(() => {
     if (hp <= 0 && phase === 'playing') {
       setPhase('fail');
-      if (animRef.current) cancelAnimationFrame(animRef.current);
+      if (animRef.current) {
+        cancelAnimationFrame(animRef.current);
+        animRef.current = null;
+      }
     }
   }, [hp, phase]);
 
   const restart = useCallback(() => {
-    if (animRef.current) cancelAnimationFrame(animRef.current);
-    if (gameRef.current?.renderer) gameRef.current.renderer.dispose();
-    gameRef.current = null;
+    disposeGame();
     keysRef.current = {};
     joystickRef.current = { x: 0, y: 0 };
     lastNearRef.current = null;
+    starsRef.current = 3;
     setNearItem(null);
     setGameInited(false);
     setCollected(0);
     setHp(100);
     setStars(3);
     setCurrentQ(null);
+    setLoadError(false);
     setPhase('playing');
-  }, []);
+  }, [disposeGame]);
 
   return (
-    <div className="fixed inset-0 bg-black z-50 overflow-hidden">
+    <div className="fixed inset-0 bg-[#050811] z-50 overflow-hidden">
       {/* ── INTRO SCREEN ── */}
       <AnimatePresence>
         {phase === 'intro' && (
           <motion.div
             className="absolute inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: 'radial-gradient(ellipse at center, #0a1628 0%, #000 100%)' }}
-            exit={{ opacity: 0, scale: 1.05 }}
+            style={{ background: 'radial-gradient(ellipse at center, #0f172a 0%, #050811 100%)' }}
+            exit={{ opacity: 0, scale: 1.04 }}
           >
-            <motion.div className="text-center max-w-lg w-full" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
-              <motion.div
-                className="text-6xl sm:text-7xl mb-3"
-                animate={{ y: [0, -12, 0], rotate: [0, 5, -5, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-              >
-                {cfg.teacherEmoji}
-              </motion.div>
+            <motion.div className="text-center max-w-lg w-full" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+              <div className="text-6xl sm:text-7xl mb-3">{cfg.teacherEmoji}</div>
               <div
-                className="inline-block px-3 py-1 rounded-full text-xs font-black mb-3"
-                style={{ background: `${cfg.color}33`, border: `2px solid ${cfg.color}`, color: cfg.color }}
+                className="inline-block px-3.5 py-1 rounded-full text-xs font-black mb-3"
+                style={{ background: `${cfg.color}26`, border: `2px solid ${cfg.color}`, color: cfg.color }}
               >
                 SOPHIA’S VIRTUAL QUEST • 3D WORLD
               </div>
               <h1 className="text-3xl sm:text-5xl font-black text-white mb-2 leading-tight">{cfg.title}</h1>
-              <p className="text-blue-300 text-sm sm:text-base font-bold mb-2">{cfg.subtitle}</p>
-              <p className="text-white/70 text-xs sm:text-sm mb-6 leading-relaxed">{cfg.introDesc}</p>
+              <p className="text-sky-300 text-sm sm:text-base font-bold mb-2">{cfg.subtitle}</p>
+              <p className="text-slate-200 text-xs sm:text-sm mb-6 leading-relaxed">{cfg.introDesc}</p>
 
               <div className="grid grid-cols-2 gap-3 mb-6 text-left">
-                <div className="p-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-700">
                   <div className="text-yellow-400 font-black text-xs mb-1.5">⌨️ Laptop / Desktop</div>
-                  <div className="text-white/70 text-xs space-y-1">
+                  <div className="text-slate-200 text-xs space-y-1">
                     <div>WASD / Arrows — Move</div>
                     <div>Click & Drag — Look around</div>
                   </div>
                 </div>
-                <div className="p-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-700">
                   <div className="text-yellow-400 font-black text-xs mb-1.5">📱 Phone / Tablet</div>
-                  <div className="text-white/70 text-xs space-y-1">
+                  <div className="text-slate-200 text-xs space-y-1">
                     <div>Left thumb — Joystick</div>
                     <div>Right thumb — Swipe to look</div>
                   </div>
@@ -883,18 +912,17 @@ export default function SubjectQuest3D({ worldId = 1 }) {
                 <motion.button
                   onClick={() => { playClickSound(); setPhase('playing'); }}
                   className="px-8 py-4 rounded-2xl font-black text-lg sm:text-xl text-black cursor-pointer"
-                  style={{ background: 'linear-gradient(135deg, #F5C94A, #e5a800)', boxShadow: '0 0 30px #F5C94A66' }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  style={{ background: 'linear-gradient(135deg, #FACC15, #EAB308)', boxShadow: '0 0 28px rgba(250,204,21,0.45)' }}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                 >
                   🚀 START 3D QUEST!
                 </motion.button>
                 <motion.button
                   onClick={() => navigate(-1)}
-                  className="px-6 py-4 rounded-2xl font-bold text-white cursor-pointer"
-                  style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="px-6 py-4 rounded-2xl font-bold text-white cursor-pointer bg-slate-800 border border-slate-600"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                 >
                   ← Go Back
                 </motion.button>
@@ -917,63 +945,60 @@ export default function SubjectQuest3D({ worldId = 1 }) {
           />
 
           {loadError && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/90 z-40 p-4 text-center">
+            <div className="absolute inset-0 flex items-center justify-center bg-slate-950/95 z-40 p-4 text-center">
               <div>
-                <p className="text-red-400 font-bold mb-3">Failed to load 3D engine. Check your internet connection.</p>
-                <button onClick={() => window.location.reload()} className="px-5 py-2 bg-yellow-400 text-black font-bold rounded-xl">
-                  Reload
+                <p className="text-red-400 font-bold mb-3">3D Graphics interrupted or failed to load. Tap below to reload.</p>
+                <button onClick={() => window.location.reload()} className="px-5 py-2.5 bg-yellow-400 text-black font-black rounded-xl cursor-pointer">
+                  Reload 3D World
                 </button>
               </div>
             </div>
           )}
 
-          {/* HUD */}
+          {/* High-Contrast HUD */}
           <div className="absolute top-0 left-0 right-0 p-3 flex items-start justify-between pointer-events-none z-30">
-            <div className="flex flex-col gap-1">
-              <div
-                className="flex items-center gap-2 px-3 py-1.5 rounded-xl"
-                style={{ background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.1)' }}
-              >
-                <span className="text-red-400 font-black text-xs">❤️ HP</span>
-                <div className="w-20 sm:w-24 h-2 bg-black/50 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full"
-                    style={{ background: hp > 50 ? '#54C6A3' : hp > 25 ? '#F5C94A' : '#FF4444' }}
-                    animate={{ width: `${hp}%` }}
-                  />
-                </div>
-                <span className="text-white text-xs font-bold">{hp}</span>
+            <div
+              className="flex items-center gap-2 px-3 py-2 rounded-xl"
+              style={{ background: 'rgba(7,11,20,0.88)', border: '2px solid rgba(255,255,255,0.22)' }}
+            >
+              <span className="text-red-400 font-black text-xs">❤️ HP</span>
+              <div className="w-20 sm:w-24 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                <motion.div
+                  className="h-full rounded-full"
+                  style={{ background: hp > 50 ? '#10B981' : hp > 25 ? '#FACC15' : '#EF4444' }}
+                  animate={{ width: `${hp}%` }}
+                />
               </div>
+              <span className="text-white text-xs font-black">{hp}</span>
             </div>
 
-            <div className="flex flex-col items-center gap-1">
+            <div className="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl" style={{ background: 'rgba(7,11,20,0.85)', border: `2px solid ${cfg.color}` }}>
               <div className="flex gap-1.5">
                 {cfg.questions.map((_, i) => (
-                  <motion.div
+                  <div
                     key={i}
                     className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black"
                     style={{
-                      background: i < collected ? '#F5C94A' : 'rgba(255,255,255,0.15)',
-                      border: `2px solid ${i < collected ? '#F5C94A' : 'rgba(255,255,255,0.3)'}`,
+                      background: i < collected ? '#FACC15' : '#1e293b',
+                      border: `2px solid ${i < collected ? '#FACC15' : '#64748b'}`,
                       color: i < collected ? '#000' : '#fff',
                     }}
-                    animate={i < collected ? { scale: [1, 1.25, 1] } : {}}
                   >
                     {i < collected ? '✓' : i + 1}
-                  </motion.div>
+                  </div>
                 ))}
               </div>
-              <span className="text-white/80 text-xs font-semibold drop-shadow">{collected}/5 orbs</span>
+              <span className="text-white text-[11px] font-black">{collected}/5 Orbs</span>
             </div>
 
             <div className="pointer-events-auto">
               <motion.button
                 onClick={() => {
-                  if (animRef.current) cancelAnimationFrame(animRef.current);
+                  disposeGame();
                   navigate(-1);
                 }}
-                className="px-3 py-2 rounded-xl text-white text-xs font-bold cursor-pointer"
-                style={{ background: 'rgba(0,0,0,0.6)', border: '1px solid rgba(255,255,255,0.2)', backdropFilter: 'blur(8px)' }}
+                className="px-3.5 py-2 rounded-xl text-white text-xs font-black cursor-pointer"
+                style={{ background: 'rgba(7,11,20,0.9)', border: '2px solid rgba(255,255,255,0.28)' }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -986,7 +1011,7 @@ export default function SubjectQuest3D({ worldId = 1 }) {
             {nearItem && phase === 'playing' && (
               <motion.div
                 className="absolute bottom-36 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full text-sm font-black z-30 pointer-events-none"
-                style={{ background: 'rgba(245,201,74,0.95)', color: '#000', boxShadow: '0 0 20px #F5C94A88' }}
+                style={{ background: '#FACC15', color: '#000', border: '2px solid #ffffff', boxShadow: '0 4px 20px rgba(0,0,0,0.6)' }}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
@@ -996,20 +1021,19 @@ export default function SubjectQuest3D({ worldId = 1 }) {
             )}
           </AnimatePresence>
 
-          {/* Mobile controls */}
           <div
             className="absolute bottom-6 left-4 z-30 md:hidden pointer-events-auto"
             style={{ bottom: 'max(24px, env(safe-area-inset-bottom, 24px))' }}
           >
             <div className="flex flex-col items-center gap-1">
-              <div className="text-white/50 text-xs font-bold mb-1">MOVE</div>
+              <div className="text-white text-xs font-black drop-shadow mb-1">MOVE</div>
               <MobileJoystick onMove={(x, y) => { joystickRef.current = { x, y }; }} />
             </div>
           </div>
 
           {phase === 'playing' && gameInited && (
-            <div className="absolute top-16 left-1/2 -translate-x-1/2 md:hidden pointer-events-none z-30">
-              <div className="px-3 py-1 rounded-full text-white/60 text-xs font-semibold" style={{ background: 'rgba(0,0,0,0.5)' }}>
+            <div className="absolute top-20 left-1/2 -translate-x-1/2 md:hidden pointer-events-none z-30">
+              <div className="px-3 py-1 rounded-full text-white text-xs font-bold" style={{ background: 'rgba(7,11,20,0.85)', border: '1px solid rgba(255,255,255,0.2)' }}>
                 👆 Swipe right side to look around
               </div>
             </div>
@@ -1019,7 +1043,7 @@ export default function SubjectQuest3D({ worldId = 1 }) {
             <motion.button
               onClick={() => showMilo(`Follow Milo (the flying grey cat) to each orb! ${cfg.teacher} is cheering for you! 🌟`, 5000)}
               className="w-12 h-12 rounded-full text-xl flex items-center justify-center cursor-pointer"
-              style={{ background: 'rgba(0,0,0,0.6)', border: '2px solid #54C6A3', backdropFilter: 'blur(8px)' }}
+              style={{ background: 'rgba(7,11,20,0.9)', border: '2px solid #54C6A3' }}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
             >
@@ -1048,60 +1072,35 @@ export default function SubjectQuest3D({ worldId = 1 }) {
         {phase === 'victory' && (
           <motion.div
             className="absolute inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: 'radial-gradient(ellipse at center, #001a0d 0%, #000 100%)' }}
+            style={{ background: 'radial-gradient(ellipse at center, #064e3b 0%, #020617 100%)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            <motion.div
-              className="text-center max-w-md w-full"
-              initial={{ scale: 0.6, y: 40 }}
-              animate={{ scale: 1, y: 0 }}
-              transition={{ type: 'spring', damping: 15 }}
-            >
-              <motion.div
-                className="text-7xl sm:text-8xl mb-4"
-                animate={{ rotate: [0, -10, 10, 0], scale: [1, 1.1, 1] }}
-                transition={{ duration: 1, repeat: Infinity }}
-              >
-                💎
-              </motion.div>
-              <h1 className="text-3xl sm:text-4xl font-black mb-2" style={{ color: '#F5C94A', textShadow: '0 0 30px #F5C94A88' }}>
-                {cfg.victoryTitle}
-              </h1>
-              <p className="text-green-300 font-bold text-base sm:text-lg mb-2">{cfg.victorySub}</p>
-              <p className="text-white/70 text-sm mb-5 leading-relaxed">{cfg.teacher} and Milo are proud of you!</p>
+            <motion.div className="text-center max-w-md w-full" initial={{ scale: 0.7, y: 30 }} animate={{ scale: 1, y: 0 }}>
+              <div className="text-7xl sm:text-8xl mb-4">💎</div>
+              <h1 className="text-3xl sm:text-4xl font-black mb-2 text-[#FACC15]">{cfg.victoryTitle}</h1>
+              <p className="text-emerald-300 font-bold text-base sm:text-lg mb-2">{cfg.victorySub}</p>
+              <p className="text-slate-200 text-sm mb-5 leading-relaxed">{cfg.teacher} and Milo are proud of you!</p>
               <div className="flex justify-center gap-2 mb-4">
                 {[1, 2, 3].map((i) => (
-                  <motion.span
-                    key={i}
-                    className="text-4xl sm:text-5xl"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: i <= stars ? 1 : 0.25 }}
-                    transition={{ delay: 0.2 + i * 0.15, type: 'spring' }}
-                  >
+                  <span key={i} className={`text-4xl sm:text-5xl ${i <= stars ? 'opacity-100' : 'opacity-25'}`}>
                     ⭐
-                  </motion.span>
+                  </span>
                 ))}
               </div>
               <div className="flex flex-col sm:flex-row gap-3 justify-center mt-4">
-                <motion.button
+                <button
                   onClick={() => navigate('/map')}
-                  className="px-6 py-3 rounded-xl font-black text-black text-lg cursor-pointer"
-                  style={{ background: '#F5C94A' }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="px-6 py-3 rounded-xl font-black text-black text-lg cursor-pointer bg-[#FACC15]"
                 >
                   🗺️ Back to Map
-                </motion.button>
-                <motion.button
+                </button>
+                <button
                   onClick={restart}
-                  className="px-6 py-3 rounded-xl font-bold text-white cursor-pointer"
-                  style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.3)' }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="px-6 py-3 rounded-xl font-bold text-white cursor-pointer bg-slate-800 border border-slate-500"
                 >
                   🔄 Play Again
-                </motion.button>
+                </button>
               </div>
             </motion.div>
           </motion.div>
@@ -1113,35 +1112,23 @@ export default function SubjectQuest3D({ worldId = 1 }) {
         {phase === 'fail' && (
           <motion.div
             className="absolute inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: 'rgba(0,0,0,0.9)' }}
+            style={{ background: 'rgba(2,6,23,0.94)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            <motion.div className="text-center max-w-sm w-full" initial={{ scale: 0.7 }} animate={{ scale: 1 }}>
+            <div className="text-center max-w-sm w-full">
               <div className="text-7xl mb-4">😵</div>
               <h2 className="text-4xl font-black text-red-400 mb-3">TRY AGAIN!</h2>
-              <p className="text-white/70 mb-6">Wrong answers drained your HP! Review the storybook and try again, Sophia!</p>
+              <p className="text-slate-200 mb-6">Wrong answers drained your HP! Review the storybook and try again, Sophia!</p>
               <div className="flex gap-3 justify-center">
-                <motion.button
-                  onClick={restart}
-                  className="px-6 py-3 rounded-xl font-black text-black cursor-pointer"
-                  style={{ background: '#F5C94A' }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
+                <button onClick={restart} className="px-6 py-3 rounded-xl font-black text-black cursor-pointer bg-[#FACC15]">
                   🔄 Try Again
-                </motion.button>
-                <motion.button
-                  onClick={() => navigate(-1)}
-                  className="px-6 py-3 rounded-xl font-bold text-white cursor-pointer"
-                  style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
+                </button>
+                <button onClick={() => navigate(-1)} className="px-6 py-3 rounded-xl font-bold text-white cursor-pointer bg-slate-800 border border-slate-600">
                   ← Back
-                </motion.button>
+                </button>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
