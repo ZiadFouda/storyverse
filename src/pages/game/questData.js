@@ -11,6 +11,7 @@ export const QUEST_CONFIGS = {
     skyColor: 0x6ec6ff,
     fogColor: 0x6ec6ff,
     orbColor: 0xf5c94a,
+    portalColor: 0x38bdf8,
     introDesc:
       'Sophia is surrounded by bright blue pixelated skies and green 90-degree blocks! Collect 5 Force Orbs, answer Miss Sheeren’s questions, and build the glowing portal door!',
     badge: { id: 'physics_crystal', name: '⚡ Physics Crystal', desc: 'Completed Level 1: The Physics Quest!', emoji: '⚡' },
@@ -113,6 +114,7 @@ export const QUEST_CONFIGS = {
     skyColor: 0x0b0520,
     fogColor: 0x120833,
     orbColor: 0x38bdf8,
+    portalColor: 0xa855f7,
     introDesc:
       'The Atomic Power Plant lost its energy! Explore the 3D lab, collect 5 Atomic Orbs, answer Mr. Mahmoud’s questions, and bring light back to the glowing lamp!',
     badge: { id: 'chemistry_crystal', name: '⚛️ Atomic Crystal', desc: 'Completed Level 2: The Chemistry Quest!', emoji: '⚛️' },
@@ -215,6 +217,7 @@ export const QUEST_CONFIGS = {
     skyColor: 0x7dd3fc,
     fogColor: 0x93c5fd,
     orbColor: 0xf5c94a,
+    portalColor: 0x10b981,
     introDesc:
       'Rolling green hills and a curved y = x² road! Collect 5 Calculus Orbs, answer Mr. Mohamed El Helw’s questions, and help the cart zoom through the glowing gate!',
     badge: { id: 'calculus_crystal', name: '📐 Calculus Crystal', desc: 'Completed Level 3: The Calculus Quest!', emoji: '📐' },
@@ -302,6 +305,7 @@ export const QUEST_CONFIGS = {
     skyColor: 0xfde68a,
     fogColor: 0xfcd34d,
     orbColor: 0xf43f5e,
+    portalColor: 0xf59e0b,
     introDesc:
       'A bustling street with a Strawberry Smoothie stand! Collect 5 Market Orbs, answer Ms. Mariam’s questions, and bring the smoothie shop to equilibrium!',
     badge: { id: 'economics_crystal', name: '🍓 Market Crystal', desc: 'Completed Level 4: The Economics Quest!', emoji: '🍓' },
@@ -384,6 +388,7 @@ export const QUEST_CONFIGS = {
     skyColor: 0x051b2c,
     fogColor: 0x082f49,
     orbColor: 0x22d3ee,
+    portalColor: 0x06b6d4,
     introDesc:
       'Two giant doors lead to wired Ethernet cables and floating wireless laptops! Collect 5 Network Orbs, answer Mr. Mohamed Sobhy’s questions, and unlock the ICT portal!',
     badge: { id: 'ict_crystal', name: '🌐 Network Crystal', desc: 'Completed Level 5: The ICT Quest!', emoji: '🌐' },
@@ -486,6 +491,7 @@ export const QUEST_CONFIGS = {
     skyColor: 0x87ceeb,
     fogColor: 0xa5d8ff,
     orbColor: 0xf472b6,
+    portalColor: 0xec4899,
     introDesc:
       'Tall trees, green hills, and a wooden box sliding toward the gate! Collect 5 Friction Orbs, answer Mr. Ramy’s questions, and earn the 6th crystal for The Final Door!',
     badge: { id: 'mechanics_crystal', name: '🧱 Mechanics Crystal', desc: 'Completed Level 6 & unlocked The Final Door!', emoji: '🧱' },

@@ -501,7 +501,7 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     scene.add(doorTop);
 
     const portalMat = new THREE.MeshBasicMaterial({
-      color: 0x54c6a3,
+      color: cfg.portalColor || 0x54c6a3,
       transparent: true,
       opacity: 0,
       side: THREE.DoubleSide,
@@ -509,6 +509,10 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     const portal = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 4.8), portalMat);
     portal.position.set(0, 2.5, -59.9);
     scene.add(portal);
+
+    const portalLight = new THREE.PointLight(cfg.portalColor || 0x54c6a3, 0, 16);
+    portalLight.position.set(0, 2.8, -58);
+    scene.add(portalLight);
 
     const particlesGeo = new THREE.BufferGeometry();
     const pCount = 60;
@@ -520,7 +524,7 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       pPos[i * 3 + 2] = -59.8;
     }
     particlesGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const particlesMat = new THREE.PointsMaterial({ color: 0x54c6a3, size: 0.18, transparent: true, opacity: 0 });
+    const particlesMat = new THREE.PointsMaterial({ color: cfg.portalColor || 0x54c6a3, size: 0.22, transparent: true, opacity: 0 });
     scene.add(new THREE.Points(particlesGeo, particlesMat));
 
     // Clouds (outdoor worlds)
@@ -621,6 +625,7 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       collectibles,
       portal,
       portalMat,
+      portalLight,
       particlesMat,
       cloudData,
       colBoxes,
@@ -677,6 +682,7 @@ export default function SubjectQuest3D({ worldId = 1 }) {
         if (count >= 5) {
           gameRef.current.portalOpen = true;
           gameRef.current.portalMat.opacity = 0.7;
+          if (gameRef.current.portalLight) gameRef.current.portalLight.intensity = 2.5;
           gameRef.current.particlesMat.opacity = 0.85;
           addBadge(cfg.badge);
           completeWorld(cfg.id, correct ? stars : Math.max(1, stars - 1), 100);

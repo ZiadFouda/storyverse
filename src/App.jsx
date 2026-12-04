@@ -11,6 +11,7 @@ import World4 from './pages/World4';
 import World5 from './pages/World5';
 import World6 from './pages/World6';
 import JournalPage from './pages/JournalPage';
+import WrapUpPage from './pages/WrapUpPage';
 import RewardsPage from './pages/RewardsPage';
 import AboutPage from './pages/AboutPage';
 import BattlePage from './pages/BattlePage';
@@ -34,6 +35,7 @@ function App() {
           <Route path="/battle/:worldId" element={<BattlePage />} />
           <Route path="/game/:worldId" element={<GamePage />} />
           <Route path="/journal" element={<JournalPage />} />
+          <Route path="/wrapup" element={<WrapUpPage />} />
           <Route path="/rewards" element={<RewardsPage />} />
           <Route path="/about" element={<AboutPage />} />
         </Routes>

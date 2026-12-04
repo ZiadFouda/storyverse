@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Map, Users, BookOpen, Trophy, Info, Home, Menu, X, RotateCcw, Volume2, VolumeX, Smartphone } from 'lucide-react';
+import { Map, Users, BookOpen, Trophy, Info, Home, Menu, X, RotateCcw, Volume2, VolumeX, Smartphone, Sparkles } from 'lucide-react';
 import { useGameContext } from '../contexts/GameContext';
 import { isSoundEnabled, setSoundEnabled, playClickSound } from '../utils/soundEffects';
 import NetworkShareModal from './NetworkShareModal';
@@ -10,6 +10,7 @@ const navItems = [
   { path: '/', label: 'Home', icon: Home },
   { path: '/characters', label: 'Characters', icon: Users },
   { path: '/map', label: 'Map', icon: Map },
+  { path: '/wrapup', label: 'Wrap-Up', icon: Sparkles },
   { path: '/journal', label: 'Journal', icon: BookOpen },
   { path: '/rewards', label: 'Rewards', icon: Trophy },
   { path: '/about', label: 'About', icon: Info },

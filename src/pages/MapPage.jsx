@@ -75,6 +75,15 @@ export default function MapPage() {
             <ProgressBar value={completedCount} max={6} color="#F5C94A" label={`${completedCount} of 6 Crystals Collected`} />
           </div>
 
+          <div className="mt-4 flex justify-center">
+            <button
+              onClick={() => { playClickSound(); navigate('/wrapup'); }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F5C94A] text-xs sm:text-sm font-bold border border-[#F5C94A]/30 transition-all cursor-pointer"
+            >
+              📖 Read Book Summary & Wrap-Up
+            </button>
+          </div>
+
           {/* Mobile View Toggle */}
           <div className="flex md:hidden justify-center mt-4">
             <div className="inline-flex bg-white/10 p-1 rounded-xl border border-white/10">
