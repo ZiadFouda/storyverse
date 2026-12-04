@@ -5,12 +5,13 @@ import { useGameContext } from '../contexts/GameContext';
 import { worlds } from '../data/gameData';
 import { Star, CheckCircle, Lock, MapPin, ChevronRight, LayoutGrid, Map as MapIcon, Sparkles } from 'lucide-react';
 import { GameButton, StarDisplay, ProgressBar } from '../components/ui/GameUI';
-import { playClickSound } from '../utils/soundEffects';
+import { playClickSound, playFanfareSound } from '../utils/soundEffects';
 
 export default function MapPage() {
   const navigate = useNavigate();
   const { getWorldProgress, getCompletedCount, progress } = useGameContext();
   const [selectedWorld, setSelectedWorld] = useState(null);
+  const [showFinalDoor, setShowFinalDoor] = useState(false);
   const [mobileView, setMobileView] = useState('map'); // 'map' or 'list'
   const completedCount = getCompletedCount();
 
@@ -75,12 +76,26 @@ export default function MapPage() {
             <ProgressBar value={completedCount} max={6} color="#F5C94A" label={`${completedCount} of 6 Crystals Collected`} />
           </div>
 
-          <div className="mt-4 flex justify-center">
+          <div className="mt-4 flex flex-wrap gap-2.5 justify-center">
             <button
               onClick={() => { playClickSound(); navigate('/wrapup'); }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F5C94A] text-xs sm:text-sm font-bold border border-[#F5C94A]/30 transition-all cursor-pointer"
             >
-              📖 Read Book Summary & Wrap-Up
+              📖 Book Summary & Wrap-Up
+            </button>
+            <button
+              onClick={() => {
+                if (completedCount >= 6) playFanfareSound();
+                else playClickSound();
+                setShowFinalDoor(true);
+              }}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+                completedCount >= 6
+                  ? 'bg-gradient-to-r from-[#F5C94A] to-[#54C6A3] text-[#050811] shadow-lg shadow-[#F5C94A]/30 animate-pulse'
+                  : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
+              }`}
+            >
+              🚪 The Final Door ({completedCount}/6)
             </button>
           </div>
 
@@ -108,10 +123,15 @@ export default function MapPage() {
         </motion.div>
 
         {/* ══════════════ DESKTOP INTERACTIVE MAP (md and up) ══════════════ */}
-        <div className="hidden md:block relative w-full rounded-3xl bg-white/[0.03] border border-white/10 p-4" style={{ height: '530px' }}>
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 0 }}>
-            <path d="M 150 120 Q 300 170 500 200 Q 340 310 240 330 Q 440 370 620 380" stroke="rgba(245,201,74,0.3)" strokeWidth="3" strokeDasharray="10 8" fill="none" />
-            <path d="M 500 200 Q 650 180 770 230" stroke="rgba(255,255,255,0.2)" strokeWidth="3" strokeDasharray="10 8" fill="none" />
+        <div className="hidden md:block relative w-full rounded-3xl bg-white/[0.03] border border-white/10 p-4" style={{ height: '540px' }}>
+          <svg viewBox="0 0 1000 540" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 0 }}>
+            <path
+              d="M 130 120 Q 260 150 420 185 Q 300 280 205 345 Q 360 390 520 380 Q 650 260 760 145 Q 820 260 845 345"
+              stroke="rgba(245,201,74,0.4)"
+              strokeWidth="4"
+              strokeDasharray="12 10"
+              fill="none"
+            />
           </svg>
 
           {worlds.map((world, idx) => {
@@ -421,6 +441,84 @@ export default function MapPage() {
             <div className="text-white/60 text-xs mt-0.5">Discoveries</div>
           </div>
         </motion.div>
+
+        {/* ══════════════ THE FINAL DOOR MODAL ══════════════ */}
+        <AnimatePresence>
+          {showFinalDoor && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+              onClick={() => setShowFinalDoor(false)}
+            >
+              <motion.div
+                initial={{ scale: 0.9, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.9, y: 20 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-gradient-to-b from-[#0f172a] to-[#050811] border-2 border-[#F5C94A] rounded-3xl p-6 max-w-md w-full text-center shadow-2xl"
+              >
+                <div className="text-6xl mb-3">{completedCount >= 6 ? '🚪✨' : '🚪🔒'}</div>
+                <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
+                  {completedCount >= 6 ? 'EXIT — The Final Door Opens!' : 'The Final Door'}
+                </h2>
+                <p className="text-white/75 text-xs sm:text-sm leading-relaxed mb-5">
+                  {completedCount >= 6
+                    ? 'Sophia placed all 6 crystals into the slots! The archway flashes brilliant white — EXIT! She returns to her bedroom, puts down her VR headset, and excitedly opens her books to study.'
+                    : `Collect all 6 crystals from Physics, Chemistry, Calculus, Economics, ICT, and Mechanics to unlock The Final Door and send Sophia home! (${completedCount}/6 earned)`}
+                </p>
+
+                {/* 6 Crystal Slots */}
+                <div className="grid grid-cols-3 gap-2.5 mb-6">
+                  {worlds.map((w) => {
+                    const done = getWorldProgress(w.id).completed;
+                    return (
+                      <div
+                        key={w.id}
+                        onClick={() => {
+                          setShowFinalDoor(false);
+                          navigate(`/game/${w.id}`);
+                        }}
+                        className={`p-2.5 rounded-xl border cursor-pointer transition-all ${
+                          done
+                            ? 'bg-emerald-950/60 border-emerald-400 text-white'
+                            : 'bg-white/5 border-white/15 text-white/50 hover:border-[#F5C94A]/50'
+                        }`}
+                      >
+                        <div className="text-2xl mb-0.5">{done ? w.icon : '💎'}</div>
+                        <div className="text-[11px] font-bold truncate">{w.subject}</div>
+                        <div className="text-[10px]" style={{ color: done ? '#34d399' : '#94a3b8' }}>
+                          {done ? '✓ Placed' : 'Tap to Play'}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  {completedCount >= 6 && (
+                    <button
+                      onClick={() => {
+                        setShowFinalDoor(false);
+                        navigate('/rewards');
+                      }}
+                      className="flex-1 py-3 rounded-xl font-black text-black bg-[#F5C94A] cursor-pointer"
+                    >
+                      🏆 Get Certificate
+                    </button>
+                  )}
+                  <button
+                    onClick={() => setShowFinalDoor(false)}
+                    className="flex-1 py-3 rounded-xl font-bold text-white bg-white/10 hover:bg-white/20 cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

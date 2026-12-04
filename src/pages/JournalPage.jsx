@@ -65,7 +65,7 @@ export default function JournalPage() {
                   <p className="text-5xl sm:text-6xl mb-3">🔬</p>
                   <p className="text-white text-base sm:text-lg font-bold">No discoveries yet!</p>
                   <p className="text-white/60 text-xs sm:text-sm mt-1 max-w-xs mx-auto">
-                    Complete missions in the Atomic Energy Kingdom, Force Islands, or Geometry Heights to unlock facts!
+                    Complete quests in Physics, Chemistry, Calculus, Economics, ICT, or Mechanics to unlock discoveries!
                   </p>
                 </div>
               ) : (

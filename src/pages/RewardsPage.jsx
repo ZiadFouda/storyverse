@@ -3,14 +3,18 @@ import { motion } from 'framer-motion';
 import { useGameContext } from '../contexts/GameContext';
 import { worlds } from '../data/gameData';
 import { StarDisplay, ProgressBar } from '../components/ui/GameUI';
-import { Printer, Award, Sparkles } from 'lucide-react';
+import { Printer } from 'lucide-react';
 import { playClickSound } from '../utils/soundEffects';
 
 function CertificatePreview({ totalStars, completedCount, badges }) {
+  const [studentName, setStudentName] = useState('Sophia’s Companion');
+
+  const safeName = (studentName || 'Young Explorer').replace(/[<>&"']/g, '');
+
   const handlePrint = () => {
     playClickSound();
-    const starStr = '⭐'.repeat(Math.min(totalStars, 12));
-    const badgeStr = badges.map(b => '<span style="font-size:26px;margin:0 6px;">' + b.icon + '</span>').join('');
+    const starStr = '⭐'.repeat(Math.min(totalStars, 18));
+    const badgeStr = badges.map(b => '<span style="font-size:26px;margin:0 6px;">' + (b.icon || b.emoji || '💎') + '</span>').join('');
     const html = '<!DOCTYPE html><html><head><title>STORYVERSE Explorer Certificate</title>' +
       '<style>' +
       'body{font-family:Georgia,serif;margin:0;padding:20px;display:flex;justify-content:center;background:#f5f5f0}' +
@@ -19,58 +23,72 @@ function CertificatePreview({ totalStars, completedCount, badges }) {
       '.cert h2{color:#F5C94A;font-size:20px;margin:0 0 24px}' +
       '.cert .name{font-size:24px;color:#173D72;border-bottom:2px solid #173D72;display:inline-block;padding:4px 30px;margin:15px 0}' +
       '.cert p{color:#444;font-size:13px;line-height:1.7;margin:8px 0}' +
-      '.cert .stars{font-size:26px;margin:12px 0}' +
+      '.cert .stars{font-size:24px;margin:12px 0}' +
       '.cert .footer{margin-top:24px;color:#777;font-size:11px}' +
       '.cert .badge-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 0}' +
       '</style></head><body>' +
       '<div class="cert">' +
       '<h1>🌟 STORYVERSE 🌟</h1>' +
-      '<h2>Explorer Certificate</h2>' +
+      '<h2>Sophia’s Virtual Quest Certificate</h2>' +
       '<p>This certifies that</p>' +
-      '<div class="name">Young Explorer</div>' +
-      '<p>has successfully completed <strong>' + completedCount + ' out of 4</strong> available worlds<br>' +
-      'in The Great Science Expedition: Five Worlds of Discovery</p>' +
+      '<div class="name">' + safeName + '</div>' +
+      '<p>has successfully completed <strong>' + completedCount + ' out of 6</strong> quests<br>' +
+      'in Sophia’s Virtual Quest: Six Worlds of Discovery</p>' +
       '<div class="stars">' + starStr + '</div>' +
-      '<p><strong>' + totalStars + ' Stars</strong> collected &bull; <strong>' + badges.length + ' Badges</strong> earned</p>' +
+      '<p><strong>' + totalStars + ' / 18 Stars</strong> collected &bull; <strong>' + badges.length + ' / 6 Crystals</strong> earned</p>' +
       '<div class="badge-row">' + badgeStr + '</div>' +
       '<div class="footer">' +
-      '<p>The Great Science Expedition &bull; STORYVERSE</p>' +
-      '<p>Grade 12 Integrated Semester 1 Project</p>' +
+      '<p>Missing Pieces &bull; Sophia’s Virtual Quest &bull; STORYVERSE</p>' +
+      '<p>Physics • Chemistry • Calculus • Economics • ICT • Mechanics</p>' +
       '</div></div></body></html>';
 
     const win = window.open('', '_blank');
-    win.document.write(html);
-    win.document.close();
-    setTimeout(() => win.print(), 500);
+    if (win) {
+      win.document.write(html);
+      win.document.close();
+      setTimeout(() => win.print(), 500);
+    }
   };
 
   return (
     <div className="w-full">
+      <div className="max-w-md mx-auto mb-4">
+        <label className="block text-xs text-white/70 font-bold mb-1.5">Enter Your Name on Certificate:</label>
+        <input
+          type="text"
+          value={studentName}
+          onChange={(e) => setStudentName(e.target.value)}
+          maxLength={40}
+          placeholder="Your Name"
+          className="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/25 text-white text-sm font-semibold focus:outline-none focus:border-[#F5C94A]"
+        />
+      </div>
+
       {/* Visual preview */}
       <div className="bg-gradient-to-br from-[#fefdf5] to-[#fff8e7] rounded-3xl p-4 sm:p-8 border-3 sm:border-4 border-double border-[#F5C94A] text-center max-w-lg mx-auto shadow-xl">
         <h2 className="text-2xl sm:text-3xl font-black text-[#173D72] mb-0.5">🌟 STORYVERSE 🌟</h2>
-        <h3 className="text-base sm:text-lg text-[#F5C94A] font-bold mb-3">Explorer Certificate</h3>
+        <h3 className="text-base sm:text-lg text-[#F5C94A] font-bold mb-3">Sophia’s Virtual Quest Certificate</h3>
         <p className="text-gray-500 text-xs sm:text-sm">This certifies that</p>
         <p className="text-lg sm:text-2xl font-black text-[#173D72] border-b-2 border-[#173D72] inline-block px-4 sm:px-8 py-0.5 my-2">
-          Young Explorer
+          {studentName || 'Young Explorer'}
         </p>
         <p className="text-gray-700 text-xs sm:text-sm mt-2 leading-relaxed">
-          has completed <strong>{completedCount} out of 4</strong> available worlds<br />
-          in The Great Science Expedition
+          has completed <strong>{completedCount} out of 6</strong> quests<br />
+          in Sophia’s Virtual Quest
         </p>
-        <div className="text-2xl sm:text-3xl my-2 flex justify-center flex-wrap gap-1">
-          {'⭐'.repeat(Math.min(totalStars, 12))}
+        <div className="text-xl sm:text-2xl my-2 flex justify-center flex-wrap gap-1">
+          {'⭐'.repeat(Math.min(totalStars, 18))}
         </div>
         <p className="text-gray-600 text-xs sm:text-sm font-semibold">
-          <strong>{totalStars} Stars</strong> · <strong>{badges.length} Badges</strong>
+          <strong>{totalStars}/18 Stars</strong> · <strong>{badges.length}/6 Crystals</strong>
         </p>
         {badges.length > 0 && (
           <div className="flex justify-center flex-wrap gap-2 my-2.5">
-            {badges.map((b, i) => <span key={i} className="text-2xl sm:text-3xl">{b.icon}</span>)}
+            {badges.map((b, i) => <span key={i} className="text-2xl sm:text-3xl">{b.icon || b.emoji || '💎'}</span>)}
           </div>
         )}
         <p className="text-gray-400 text-[10px] sm:text-xs mt-3 pt-2 border-t border-gray-200">
-          The Great Science Expedition · STORYVERSE<br />Grade 12 Integrated Semester 1 Project
+          Missing Pieces · STORYVERSE<br />Physics • Chemistry • Calculus • Economics • ICT • Mechanics
         </p>
       </div>
 
@@ -92,30 +110,32 @@ export default function RewardsPage() {
   const [showCert, setShowCert] = useState(false);
 
   const allBadges = [
-    { id: 'atom-explorer', name: 'Atom Explorer', icon: '⚛️', world: 'Atomic Energy Kingdom' },
-    { id: 'force-detective', name: 'Force Detective', icon: '🏝️', world: 'Force Islands' },
-    { id: 'slope-master', name: 'Slope Master', icon: '⛰️', world: 'Geometry Heights' },
-    { id: 'market-manager', name: 'Market Manager', icon: '🏪', world: 'Market Mystery' },
+    { id: 'physics_crystal', name: 'Physics Crystal', icon: '⚡', world: 'Level 1: Physics (Miss Sheeren)' },
+    { id: 'chemistry_crystal', name: 'Atomic Crystal', icon: '⚛️', world: 'Level 2: Chemistry (Mr. Mahmoud)' },
+    { id: 'calculus_crystal', name: 'Calculus Crystal', icon: '📐', world: 'Level 3: Calculus (Mr. Mohamed El Helw)' },
+    { id: 'economics_crystal', name: 'Market Crystal', icon: '🍓', world: 'Level 4: Economics (Ms. Mariam)' },
+    { id: 'ict_crystal', name: 'Network Crystal', icon: '🌐', world: 'Level 5: ICT (Mr. Mohamed Sobhy)' },
+    { id: 'mechanics_crystal', name: 'Mechanics Crystal', icon: '🧱', world: 'Level 6: Mechanics (Mr. Ramy)' },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0a1628] via-[#173D72] to-[#0f2850] pt-16 sm:pt-20 relative px-3 sm:px-6">
+    <div className="min-h-screen bg-gradient-to-b from-[#050811] via-[#0c1a36] to-[#122d5c] pt-16 sm:pt-20 relative px-3 sm:px-6">
       <div className="max-w-4xl mx-auto pb-20">
         <motion.div initial={{ opacity: 0, y: -15 }} animate={{ opacity: 1, y: 0 }} className="text-center py-6 sm:py-8">
-          <h1 className="text-3xl sm:text-4xl md:text-3xl sm:text-5xl font-black text-white mb-2">
-            🏆 Rewards & Achievements
+          <h1 className="text-3xl sm:text-5xl font-black text-white mb-2">
+            🏆 Rewards & Crystals
           </h1>
-          <p className="text-white/70 text-xs sm:text-base max-w-md mx-auto">
-            Review your collected stars, unlocked badges, and printable explorer diploma!
+          <p className="text-white/75 text-xs sm:text-base max-w-md mx-auto">
+            Review your collected stars, unlocked crystal badges, and printable explorer certificate!
           </p>
         </motion.div>
 
         {/* Stats Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mb-6 sm:mb-8">
           {[
-            { value: `${completedCount}/4`, label: 'Worlds Done', color: '#F5C94A' },
+            { value: `${completedCount}/6`, label: 'Crystals', color: '#F5C94A' },
             { value: `⭐ ${progress.totalStars}`, label: 'Stars', color: '#FF9478' },
-            { value: progress.badges.length, label: 'Badges', color: '#54C6A3' },
+            { value: `${progress.badges.length}/6`, label: 'Badges', color: '#54C6A3' },
             { value: progress.discoveries.length, label: 'Discoveries', color: 'white' },
           ].map((stat, i) => (
             <motion.div
@@ -123,10 +143,10 @@ export default function RewardsPage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08 }}
-              className="bg-white/10 rounded-2xl p-3.5 sm:p-5 text-center border border-white/10 shadow-md"
+              className="bg-white/10 rounded-2xl p-3.5 sm:p-5 text-center border border-white/15 shadow-md"
             >
-              <p className="text-2xl sm:text-2xl sm:text-4xl font-black" style={{ color: stat.color }}>{stat.value}</p>
-              <p className="text-white/60 text-[11px] sm:text-sm mt-0.5">{stat.label}</p>
+              <p className="text-2xl sm:text-4xl font-black" style={{ color: stat.color }}>{stat.value}</p>
+              <p className="text-white/65 text-[11px] sm:text-sm mt-0.5">{stat.label}</p>
             </motion.div>
           ))}
         </div>
@@ -172,7 +192,7 @@ export default function RewardsPage() {
           <h2 className="text-base sm:text-xl font-black text-white mb-3 sm:mb-4 flex items-center gap-2">
             <span>🏅</span> Achievement Badges
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {allBadges.map(badge => {
               const earned = progress.badges.find(b => b.id === badge.id);
               return (

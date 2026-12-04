@@ -14,7 +14,7 @@ export const QUEST_CONFIGS = {
     portalColor: 0x38bdf8,
     introDesc:
       'Sophia is surrounded by bright blue pixelated skies and green 90-degree blocks! Collect 5 Force Orbs, answer Miss Sheeren’s questions, and build the glowing portal door!',
-    badge: { id: 'physics_crystal', name: '⚡ Physics Crystal', desc: 'Completed Level 1: The Physics Quest!', emoji: '⚡' },
+    badge: { id: 'physics_crystal', name: '⚡ Physics Crystal', desc: 'Completed Level 1: The Physics Quest!', icon: '⚡', emoji: '⚡' },
     victoryTitle: 'PHYSICS CRYSTAL EARNED!',
     victorySub: 'Sophia built the block door and opened the portal!',
     miloMessages: [
@@ -117,7 +117,7 @@ export const QUEST_CONFIGS = {
     portalColor: 0xc084fc,
     introDesc:
       'The Atomic Power Plant lost its energy! Explore the 3D lab, collect 5 Atomic Orbs, answer Mr. Mahmoud’s questions, and bring light back to the glowing lamp!',
-    badge: { id: 'chemistry_crystal', name: '⚛️ Atomic Crystal', desc: 'Completed Level 2: The Chemistry Quest!', emoji: '⚛️' },
+    badge: { id: 'chemistry_crystal', name: '⚛️ Atomic Crystal', desc: 'Completed Level 2: The Chemistry Quest!', icon: '⚛️', emoji: '⚛️' },
     victoryTitle: 'ATOMIC CRYSTAL EARNED!',
     victorySub: 'The lamp is glowing and the Atomic Power Plant is back online!',
     miloMessages: [
@@ -220,7 +220,7 @@ export const QUEST_CONFIGS = {
     portalColor: 0x34d399,
     introDesc:
       'Rolling green hills and a curved y = x² road! Collect 5 Calculus Orbs, answer Mr. Mohamed El Helw’s questions, and help the cart zoom through the glowing gate!',
-    badge: { id: 'calculus_crystal', name: '📐 Calculus Crystal', desc: 'Completed Level 3: The Calculus Quest!', emoji: '📐' },
+    badge: { id: 'calculus_crystal', name: '📐 Calculus Crystal', desc: 'Completed Level 3: The Calculus Quest!', icon: '📐', emoji: '📐' },
     victoryTitle: 'CALCULUS CRYSTAL EARNED!',
     victorySub: 'The slope-2 rail snapped in place and the cart reached the gate!',
     miloMessages: [
@@ -308,7 +308,7 @@ export const QUEST_CONFIGS = {
     portalColor: 0xf59e0b,
     introDesc:
       'A bustling street with a Strawberry Smoothie stand! Collect 5 Market Orbs, answer Ms. Mariam’s questions, and bring the smoothie shop to equilibrium!',
-    badge: { id: 'economics_crystal', name: '🍓 Market Crystal', desc: 'Completed Level 4: The Economics Quest!', emoji: '🍓' },
+    badge: { id: 'economics_crystal', name: '🍓 Market Crystal', desc: 'Completed Level 4: The Economics Quest!', icon: '🍓', emoji: '🍓' },
     victoryTitle: 'MARKET CRYSTAL EARNED!',
     victorySub: 'The Strawberry Smoothie stand is balanced at equilibrium!',
     miloMessages: [
@@ -391,7 +391,7 @@ export const QUEST_CONFIGS = {
     portalColor: 0x06b6d4,
     introDesc:
       'Two giant doors lead to wired Ethernet cables and floating wireless laptops! Collect 5 Network Orbs, answer Mr. Mohamed Sobhy’s questions, and unlock the ICT portal!',
-    badge: { id: 'ict_crystal', name: '🌐 Network Crystal', desc: 'Completed Level 5: The ICT Quest!', emoji: '🌐' },
+    badge: { id: 'ict_crystal', name: '🌐 Network Crystal', desc: 'Completed Level 5: The ICT Quest!', icon: '🌐', emoji: '🌐' },
     victoryTitle: 'NETWORK CRYSTAL EARNED!',
     victorySub: 'Both wired and wireless doors glowed into a bright portal!',
     miloMessages: [
@@ -494,7 +494,7 @@ export const QUEST_CONFIGS = {
     portalColor: 0xec4899,
     introDesc:
       'Tall trees, green hills, and a wooden box sliding toward the gate! Collect 5 Friction Orbs, answer Mr. Ramy’s questions, and earn the 6th crystal for The Final Door!',
-    badge: { id: 'mechanics_crystal', name: '🧱 Mechanics Crystal', desc: 'Completed Level 6 & unlocked The Final Door!', emoji: '🧱' },
+    badge: { id: 'mechanics_crystal', name: '🧱 Mechanics Crystal', desc: 'Completed Level 6 & unlocked The Final Door!', icon: '🧱', emoji: '🧱' },
     victoryTitle: 'ALL 6 CRYSTALS COLLECTED!',
     victorySub: 'The Final Door glows white — EXIT! Sophia is back in her bedroom studying!',
     miloMessages: [

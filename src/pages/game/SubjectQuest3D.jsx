@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useGameContext } from '../../contexts/GameContext';
+import { worldDiscoveries, worldVocabulary } from '../../data/gameData';
 import { playClickSound, playSuccessSound, playErrorSound, playFanfareSound } from '../../utils/soundEffects';
 import { QUEST_CONFIGS } from './questData';
 import { buildSubjectWorld, createGlowSpriteMaterial, disposeSceneResources } from './worldBuilders';
@@ -263,7 +264,7 @@ function MobileJoystick({ onMove }) {
 export default function SubjectQuest3D({ worldId = 1 }) {
   const cfg = QUEST_CONFIGS[worldId] || QUEST_CONFIGS[1];
   const navigate = useNavigate();
-  const { addBadge, completeWorld } = useGameContext();
+  const { addBadge, completeWorld, addDiscovery, addVocabulary } = useGameContext();
 
   const canvasRef = useRef(null);
   const gameRef = useRef(null);
@@ -375,8 +376,8 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       }
 
       const keys = keysRef.current;
-      if (keys['ArrowLeft']) state.yaw += TURN_SPEED * dt;
-      if (keys['ArrowRight']) state.yaw -= TURN_SPEED * dt;
+      if (keys['ArrowLeft'] || keys['KeyQ']) state.yaw += TURN_SPEED * dt;
+      if (keys['ArrowRight'] || keys['KeyE']) state.yaw -= TURN_SPEED * dt;
 
       state.yaw += lookRef.current.x;
       state.pitch = Math.max(-Math.PI / 3, Math.min(Math.PI / 3, state.pitch + lookRef.current.y));
@@ -718,12 +719,14 @@ export default function SubjectQuest3D({ worldId = 1 }) {
           gameRef.current.particlesMat.opacity = 0.92;
           addBadge(cfg.badge);
           completeWorld(cfg.id, starsRef.current, 100);
+          (worldDiscoveries[cfg.id] || []).forEach((f) => addDiscovery(f));
+          (worldVocabulary[cfg.id] || []).forEach((v) => addVocabulary(v));
         }
       }
 
       showMilo(cfg.miloMessages[Math.min(count, cfg.miloMessages.length - 1)], count >= 5 ? 7000 : 4000);
     },
-    [addBadge, cfg, completeWorld, showMilo]
+    [addBadge, addDiscovery, addVocabulary, cfg, completeWorld, showMilo]
   );
 
   // Input + resize + WebGL context loss + tab visibility listeners
@@ -1006,6 +1009,20 @@ export default function SubjectQuest3D({ worldId = 1 }) {
               </motion.button>
             </div>
           </div>
+
+          <AnimatePresence>
+            {collected >= 5 && phase === 'playing' && (
+              <motion.div
+                className="absolute top-20 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full text-xs sm:text-sm font-black z-30 pointer-events-none whitespace-nowrap"
+                style={{ background: cfg.color, color: '#050811', border: '2px solid #ffffff', boxShadow: `0 0 24px ${cfg.color}` }}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0, scale: [1, 1.04, 1] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              >
+                🌀 PORTAL OPEN AHEAD! Walk inside!
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <AnimatePresence>
             {nearItem && phase === 'playing' && (
