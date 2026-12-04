@@ -2,13 +2,13 @@ import { motion } from 'framer-motion';
 
 export default function AboutPage() {
   const members = [
-    { name: 'Omar Hatem', role: 'Group Leader', emoji: '👑' },
-    { name: 'Ziad Fouda', role: 'Web Development', emoji: '💻' },
-    { name: 'Yassin Ahmed', role: 'Editor', emoji: '🎬' },
-    { name: 'Joudy', role: 'Book Writer', emoji: '✍️' },
-    { name: 'Jana', role: 'Book Designer', emoji: '🎨' },
-    { name: 'Abdelrahman', role: 'Economics Master', emoji: '📈' },
-    { name: 'Ahmed Amr', role: 'Accounting Master', emoji: '🧮' },
+    { name: 'Omar Hatem', role: 'Group Leader', photo: 'team/omar-hatem.png', color: '#FACC15' },
+    { name: 'Ziad Fouda', role: 'Web Development', photo: 'team/ziad-fouda.png', color: '#38BDF8' },
+    { name: 'Yassin Ahmed', role: 'Editor', photo: 'team/yassin-ahmed.png', color: '#54C6A3' },
+    { name: 'Joudy', role: 'Book Writer', photo: 'team/joudy.png', color: '#FF9478' },
+    { name: 'Jana', role: 'Book Designer', photo: 'team/jana.png', color: '#C084FC' },
+    { name: 'Abdelrahman', role: 'Economics Master', photo: 'team/abdelrahman.png', color: '#F59E0B' },
+    { name: 'Ahmed Amr', role: 'Accounting Master', photo: 'team/ahmed-amr.png', color: '#34D399' },
   ];
 
   return (
@@ -45,21 +45,30 @@ export default function AboutPage() {
           </div>
         </motion.div>
 
-        {/* Team */}
+        {/* Meet Our Team */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-          className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 mb-6">
-          <h2 className="text-xl font-bold text-white mb-4">👥 Group Members</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          className="bg-white/10 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-white/10 mb-6">
+          <h2 className="text-2xl font-black text-white mb-5 text-center sm:text-left">👥 Meet Our Team</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {members.map((member, i) => (
-              <motion.div key={i} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }}
-                className="bg-white/5 rounded-xl p-4 border border-white/10 flex items-center gap-4">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#F5C94A] to-[#FF9478] flex items-center justify-center text-xl font-bold text-[#173D72] shrink-0">
-                  {member.emoji}
+              <motion.div key={member.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
+                className="bg-white/[0.06] rounded-2xl p-3.5 border border-white/15 flex flex-col items-center text-center hover:bg-white/10 transition-all">
+                <div
+                  className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden flex items-end justify-center mb-3"
+                  style={{
+                    background: `radial-gradient(circle at 50% 45%, ${member.color}35 0%, rgba(15,23,42,0.55) 75%)`,
+                    border: `2px solid ${member.color}66`,
+                  }}
+                >
+                  <img
+                    src={`${import.meta.env.BASE_URL}${member.photo}`}
+                    alt={member.name}
+                    loading="lazy"
+                    className="w-full h-full object-contain object-bottom drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]"
+                  />
                 </div>
-                <div>
-                  <p className="text-white font-bold text-sm sm:text-base">{member.name}</p>
-                  <p className="text-[#F5C94A] text-xs sm:text-sm font-medium">{member.role}</p>
-                </div>
+                <p className="text-white font-extrabold text-sm sm:text-base leading-tight">{member.name}</p>
+                <p className="text-xs font-bold mt-1" style={{ color: member.color }}>{member.role}</p>
               </motion.div>
             ))}
           </div>

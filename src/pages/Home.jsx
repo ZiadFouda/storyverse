@@ -101,31 +101,49 @@ const Section = ({ children, className = '' }) => (
   </motion.section>
 );
 
-/* ──────────────── Characters data ──────────────── */
-const characters = [
+/* ──────────────── Team Members data ──────────────── */
+const teamMembers = [
   {
-    name: 'Sophia',
-    emoji: '👧',
-    initial: 'S',
-    role: 'The Birthday Explorer',
-    color: '#FF9478',
-    description: 'Trapped inside her brand-new VR headset, Sophia must solve 6 quests to collect 6 crystals and get home!',
+    name: 'Omar Hatem',
+    role: 'Group Leader',
+    photo: 'team/omar-hatem.png',
+    color: '#FACC15',
   },
   {
-    name: 'Milo',
-    emoji: '🐱',
-    initial: 'M',
-    role: 'Flying Cat Guide',
+    name: 'Ziad Fouda',
+    role: 'Web Development',
+    photo: 'team/ziad-fouda.png',
+    color: '#38BDF8',
+  },
+  {
+    name: 'Yassin Ahmed',
+    role: 'Editor',
+    photo: 'team/yassin-ahmed.png',
     color: '#54C6A3',
-    description: 'A fluffy grey flying cat who guides Sophia and calls her teachers on his glowing phone!',
   },
   {
-    name: 'Andreia & Teachers',
-    emoji: '👩‍🏫',
-    initial: '6',
-    role: 'Mom & 6 Subject Teachers',
-    color: '#F5C94A',
-    description: 'Andreia, Miss Sheeren, Mr. Mahmoud, Mr. El Helw, Ms. Mariam, Mr. Sobhy, and Mr. Ramy!',
+    name: 'Joudy',
+    role: 'Book Writer',
+    photo: 'team/joudy.png',
+    color: '#FF9478',
+  },
+  {
+    name: 'Jana',
+    role: 'Book Designer',
+    photo: 'team/jana.png',
+    color: '#C084FC',
+  },
+  {
+    name: 'Abdelrahman',
+    role: 'Economics Master',
+    photo: 'team/abdelrahman.png',
+    color: '#F59E0B',
+  },
+  {
+    name: 'Ahmed Amr',
+    role: 'Accounting Master',
+    photo: 'team/ahmed-amr.png',
+    color: '#34D399',
   },
 ];
 
@@ -344,62 +362,62 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* ═══════════ CHARACTERS ═══════════ */}
+      {/* ═══════════ MEET OUR TEAM ═══════════ */}
       <Section className="py-20 px-4">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <motion.h2
             className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-3"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            Meet Your <span className="text-[#F5C94A]">Team</span>
+            Meet Our <span className="text-[#F5C94A]">Team</span>
           </motion.h2>
-          <p className="text-blue-200/60 text-center mb-12 max-w-lg mx-auto">
-            Three amazing companions will guide you through every world.
+          <p className="text-blue-200/70 text-center mb-12 max-w-lg mx-auto">
+            The creators behind STORYVERSE and Sophia’s Virtual Quest.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {characters.map((c, i) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {teamMembers.map((m, i) => (
               <motion.div
-                key={c.name}
-                onClick={() => { playClickSound(); navigate('/characters'); }}
-                className="group relative cursor-pointer rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 text-center hover:bg-white/10 transition-colors"
-                initial={{ opacity: 0, y: 40 }}
+                key={m.name}
+                onClick={() => { playClickSound(); navigate('/about'); }}
+                className="group relative cursor-pointer rounded-3xl border border-white/15 bg-white/[0.06] backdrop-blur-sm pt-5 px-4 pb-5 text-center hover:bg-white/10 transition-all overflow-hidden"
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.5 }}
-                whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                transition={{ delay: i * 0.08, duration: 0.45 }}
+                whileHover={{ y: -6, transition: { duration: 0.22 } }}
               >
-                {/* glow */}
                 <div
-                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+                  className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
                   style={{
-                    boxShadow: `inset 0 0 30px ${c.color}22, 0 0 30px ${c.color}15`,
+                    boxShadow: `inset 0 0 32px ${m.color}28, 0 0 28px ${m.color}20`,
                   }}
                 />
 
-                {/* avatar circle */}
-                <motion.div
-                  className="w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center text-4xl font-extrabold shadow-lg"
+                {/* Transparent portrait frame */}
+                <div
+                  className="relative w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-3 rounded-2xl overflow-hidden flex items-end justify-center"
                   style={{
-                    background: `linear-gradient(135deg, ${c.color}33, ${c.color}11)`,
-                    border: `3px solid ${c.color}`,
-                    color: c.color,
+                    background: `radial-gradient(circle at 50% 45%, ${m.color}35 0%, rgba(15,23,42,0.5) 75%)`,
+                    border: `2px solid ${m.color}66`,
                   }}
-                  whileHover={{ rotate: [0, -8, 8, 0], transition: { duration: 0.5 } }}
                 >
-                  {c.initial}
-                </motion.div>
+                  <img
+                    src={`${import.meta.env.BASE_URL}${m.photo}`}
+                    alt={m.name}
+                    loading="lazy"
+                    className="w-full h-full object-contain object-bottom drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
 
-                <span className="text-2xl mb-1 block">{c.emoji}</span>
-                <h3 className="text-xl font-bold" style={{ color: c.color }}>
-                  {c.name}
+                <h3 className="text-base sm:text-lg font-extrabold text-white leading-tight">
+                  {m.name}
                 </h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/50 mb-2">
-                  {c.role}
+                <p className="text-xs font-bold uppercase tracking-wider mt-1" style={{ color: m.color }}>
+                  {m.role}
                 </p>
-                <p className="text-sm text-blue-100/70 leading-relaxed">{c.description}</p>
               </motion.div>
             ))}
           </div>
