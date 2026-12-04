@@ -10,6 +10,7 @@ const DEFAULT_PROGRESS = {
     4: { completed: false, stars: 0, score: 0, unlocked: true },
     5: { completed: false, stars: 0, score: 0, unlocked: true },
     6: { completed: false, stars: 0, score: 0, unlocked: true },
+    7: { completed: false, stars: 0, score: 0, unlocked: true },
   },
   totalStars: 0,
   badges: [],

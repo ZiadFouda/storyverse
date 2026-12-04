@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Rocket, Map, Trophy, Star, Sparkles, ChevronRight, Zap, Atom, Mountain, Store, Wrench, Globe } from 'lucide-react';
+import { Rocket, Map, Trophy, Star, Sparkles, ChevronRight, Zap, Atom, Mountain, Store, Wrench, Globe, Building2 } from 'lucide-react';
 import { useGameContext } from '../contexts/GameContext';
 import { playClickSound } from '../utils/soundEffects';
 
@@ -203,6 +203,15 @@ const worlds = [
     gradient: 'from-rose-500 to-pink-500',
     icon: Wrench,
   },
+  {
+    id: 7,
+    name: 'The French Quest',
+    emoji: '🏨',
+    subject: 'French • Madame Rasha',
+    teaser: 'Book a hotel room in French to unlock the lounge and claim the Sword of Pronunciation!',
+    gradient: 'from-indigo-500 to-violet-600',
+    icon: Building2,
+  },
 ];
 
 /* ──────────────── Steps data ──────────────── */
@@ -210,7 +219,7 @@ const steps = [
   {
     step: 1,
     title: 'Explore the Map',
-    description: 'Navigate through six incredible worlds on your interactive adventure map.',
+    description: 'Navigate through seven incredible worlds on your interactive adventure map.',
     icon: Map,
     color: '#54C6A3',
   },
@@ -304,7 +313,7 @@ export default function Home() {
           transition={{ delay: 1, duration: 0.6 }}
         >
           <Sparkles className="inline w-5 h-5 mr-1 -mt-1" />
-          Sophia’s Virtual Quest: Six Worlds of Discovery
+          Sophia’s Virtual Quest: Seven Worlds of Discovery
           <Sparkles className="inline w-5 h-5 ml-1 -mt-1" />
         </motion.p>
 
@@ -317,8 +326,8 @@ export default function Home() {
         >
           Join <span className="text-[#FF9478] font-semibold">Sophia</span> and{' '}
           <span className="text-[#54C6A3] font-semibold">Milo</span> the flying cat as they learn
-          from <span className="text-[#F5C94A] font-semibold">six amazing teachers</span> across
-          Physics, Chemistry, Calculus, Economics, ICT, and Mechanics to collect all 6 crystals!
+          from <span className="text-[#F5C94A] font-semibold">seven amazing teachers</span> across
+          Physics, Chemistry, Calculus, Economics, ICT, Mechanics, and French to collect all 7 crystals!
         </motion.p>
 
         {/* CTA */}
@@ -433,7 +442,7 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            Six <span className="text-[#54C6A3]">Worlds</span> Await
+            Seven <span className="text-[#54C6A3]">Worlds</span> Await
           </motion.h2>
           <p className="text-blue-200/60 text-center mb-12 max-w-lg mx-auto">
             Each level has its own 3D quest, teacher, crystal, and boss challenge!
@@ -558,7 +567,7 @@ export default function Home() {
             Ready to Explore?
           </h2>
           <p className="text-blue-200/60 mb-8 max-w-md mx-auto">
-            Six worlds and six crystals are waiting for you. Help Sophia unlock the Final Door and
+            Seven worlds and seven crystals are waiting for you. Help Sophia unlock the Final Door and
             return home!
           </p>
           <motion.button

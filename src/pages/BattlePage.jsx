@@ -6,6 +6,7 @@ import Battle3 from './battles/Battle3';
 import Battle4 from './battles/Battle4';
 import Battle5 from './battles/Battle5';
 import Battle6 from './battles/Battle6';
+import Battle7 from './battles/Battle7';
 
 const BATTLES = {
   '1': Battle1,
@@ -14,6 +15,7 @@ const BATTLES = {
   '4': Battle4,
   '5': Battle5,
   '6': Battle6,
+  '7': Battle7,
 };
 
 const WORLD_INFO = {
@@ -23,6 +25,7 @@ const WORLD_INFO = {
   '4': { name: 'Economics', subtitle: 'Ms. Mariam • Market Rush', color: '#F59E0B', emoji: '🍓' },
   '5': { name: 'ICT', subtitle: 'Mr. Mohamed Sobhy • Signal Jam', color: '#06B6D4', emoji: '🌐' },
   '6': { name: 'Mechanics', subtitle: 'Mr. Ramy • Sliding Box Trial', color: '#EC4899', emoji: '🧱' },
+  '7': { name: 'French', subtitle: 'Madame Rasha • Hotel Trial', color: '#6366F1', emoji: '🏨' },
 };
 
 export default function BattlePage() {

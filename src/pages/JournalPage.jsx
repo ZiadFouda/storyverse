@@ -65,7 +65,7 @@ export default function JournalPage() {
                   <p className="text-5xl sm:text-6xl mb-3">🔬</p>
                   <p className="text-white text-base sm:text-lg font-bold">No discoveries yet!</p>
                   <p className="text-white/60 text-xs sm:text-sm mt-1 max-w-xs mx-auto">
-                    Complete quests in Physics, Chemistry, Calculus, Economics, ICT, or Mechanics to unlock discoveries!
+                    Complete quests in Physics, Chemistry, Calculus, Economics, ICT, Mechanics, or French to unlock discoveries!
                   </p>
                 </div>
               ) : (
@@ -168,15 +168,15 @@ export default function JournalPage() {
             <motion.div key="overview" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-5">
               <div className="bg-white/10 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-white/10 shadow-lg">
                 <h3 className="text-base sm:text-lg font-black text-white mb-4">Adventure Progress</h3>
-                <ProgressBar value={completedCount} max={6} color="#F5C94A" label="Quests Completed (of 6)" />
+                <ProgressBar value={completedCount} max={7} color="#F5C94A" label="Quests Completed (of 7)" />
                 <div className="mt-4">
-                  <ProgressBar value={progress.totalStars} max={18} color="#54C6A3" label="Stars Collected (out of 18)" />
+                  <ProgressBar value={progress.totalStars} max={21} color="#54C6A3" label="Stars Collected (out of 21)" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="bg-white/10 rounded-2xl p-3.5 sm:p-4 text-center border border-white/10 shadow-md">
-                  <p className="text-2xl sm:text-3xl font-black text-[#F5C94A]">{completedCount}/6</p>
+                  <p className="text-2xl sm:text-3xl font-black text-[#F5C94A]">{completedCount}/7</p>
                   <p className="text-white/60 text-[11px] sm:text-xs mt-0.5">Crystals Earned</p>
                 </div>
                 <div className="bg-white/10 rounded-2xl p-3.5 sm:p-4 text-center border border-white/10 shadow-md">

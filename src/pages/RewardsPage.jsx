@@ -13,7 +13,7 @@ function CertificatePreview({ totalStars, completedCount, badges }) {
 
   const handlePrint = () => {
     playClickSound();
-    const starStr = '⭐'.repeat(Math.min(totalStars, 18));
+    const starStr = '⭐'.repeat(Math.min(totalStars, 21));
     const badgeStr = badges.map(b => '<span style="font-size:26px;margin:0 6px;">' + (b.icon || b.emoji || '💎') + '</span>').join('');
     const html = '<!DOCTYPE html><html><head><title>STORYVERSE Explorer Certificate</title>' +
       '<style>' +
@@ -32,14 +32,14 @@ function CertificatePreview({ totalStars, completedCount, badges }) {
       '<h2>Sophia’s Virtual Quest Certificate</h2>' +
       '<p>This certifies that</p>' +
       '<div class="name">' + safeName + '</div>' +
-      '<p>has successfully completed <strong>' + completedCount + ' out of 6</strong> quests<br>' +
-      'in Sophia’s Virtual Quest: Six Worlds of Discovery</p>' +
+      '<p>has successfully completed <strong>' + completedCount + ' out of 7</strong> quests<br>' +
+      'in Sophia’s Virtual Quest: Seven Worlds of Discovery</p>' +
       '<div class="stars">' + starStr + '</div>' +
-      '<p><strong>' + totalStars + ' / 18 Stars</strong> collected &bull; <strong>' + badges.length + ' / 6 Crystals</strong> earned</p>' +
+      '<p><strong>' + totalStars + ' / 21 Stars</strong> collected &bull; <strong>' + badges.length + ' / 7 Crystals</strong> earned</p>' +
       '<div class="badge-row">' + badgeStr + '</div>' +
       '<div class="footer">' +
       '<p>Missing Pieces &bull; Sophia’s Virtual Quest &bull; STORYVERSE</p>' +
-      '<p>Physics • Chemistry • Calculus • Economics • ICT • Mechanics</p>' +
+      '<p>Physics • Chemistry • Calculus • Economics • ICT • Mechanics • French</p>' +
       '</div></div></body></html>';
 
     const win = window.open('', '_blank');
@@ -73,14 +73,14 @@ function CertificatePreview({ totalStars, completedCount, badges }) {
           {studentName || 'Young Explorer'}
         </p>
         <p className="text-gray-700 text-xs sm:text-sm mt-2 leading-relaxed">
-          has completed <strong>{completedCount} out of 6</strong> quests<br />
+          has completed <strong>{completedCount} out of 7</strong> quests<br />
           in Sophia’s Virtual Quest
         </p>
         <div className="text-xl sm:text-2xl my-2 flex justify-center flex-wrap gap-1">
-          {'⭐'.repeat(Math.min(totalStars, 18))}
+          {'⭐'.repeat(Math.min(totalStars, 21))}
         </div>
         <p className="text-gray-600 text-xs sm:text-sm font-semibold">
-          <strong>{totalStars}/18 Stars</strong> · <strong>{badges.length}/6 Crystals</strong>
+          <strong>{totalStars}/21 Stars</strong> · <strong>{badges.length}/7 Crystals</strong>
         </p>
         {badges.length > 0 && (
           <div className="flex justify-center flex-wrap gap-2 my-2.5">
@@ -88,7 +88,7 @@ function CertificatePreview({ totalStars, completedCount, badges }) {
           </div>
         )}
         <p className="text-gray-400 text-[10px] sm:text-xs mt-3 pt-2 border-t border-gray-200">
-          Missing Pieces · STORYVERSE<br />Physics • Chemistry • Calculus • Economics • ICT • Mechanics
+          Missing Pieces · STORYVERSE<br />Physics • Chemistry • Calculus • Economics • ICT • Mechanics • French
         </p>
       </div>
 
@@ -116,6 +116,7 @@ export default function RewardsPage() {
     { id: 'economics_crystal', name: 'Market Crystal', icon: '🍓', world: 'Level 4: Economics (Ms. Mariam)' },
     { id: 'ict_crystal', name: 'Network Crystal', icon: '🌐', world: 'Level 5: ICT (Mr. Mohamed Sobhy)' },
     { id: 'mechanics_crystal', name: 'Mechanics Crystal', icon: '🧱', world: 'Level 6: Mechanics (Mr. Ramy)' },
+    { id: 'french_crystal', name: 'French Crystal & Sword', icon: '🏨', world: 'Level 7: French (Madame Rasha)' },
   ];
 
   return (
@@ -133,9 +134,9 @@ export default function RewardsPage() {
         {/* Stats Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mb-6 sm:mb-8">
           {[
-            { value: `${completedCount}/6`, label: 'Crystals', color: '#F5C94A' },
+            { value: `${completedCount}/7`, label: 'Crystals', color: '#F5C94A' },
             { value: `⭐ ${progress.totalStars}`, label: 'Stars', color: '#FF9478' },
-            { value: `${progress.badges.length}/6`, label: 'Badges', color: '#54C6A3' },
+            { value: `${progress.badges.length}/7`, label: 'Badges', color: '#54C6A3' },
             { value: progress.discoveries.length, label: 'Discoveries', color: 'white' },
           ].map((stat, i) => (
             <motion.div
@@ -177,7 +178,7 @@ export default function RewardsPage() {
             })}
             <div className="border-t border-white/10 pt-3 mt-2 flex items-center justify-between">
               <p className="text-white font-bold text-xs sm:text-sm">Total Stars</p>
-              <p className="text-[#F5C94A] font-black text-base sm:text-xl">⭐ {progress.totalStars} / 18</p>
+              <p className="text-[#F5C94A] font-black text-base sm:text-xl">⭐ {progress.totalStars} / 21</p>
             </div>
           </div>
         </motion.div>

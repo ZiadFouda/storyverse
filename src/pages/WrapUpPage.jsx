@@ -42,6 +42,12 @@ const LEVEL_SUMMARIES = [
     summary:
       'On a path with tall trees and a sliding wooden box, Mr. Ramy teaches friction — the force between touching surfaces that acts against sliding. Sophia chooses the rough carpet over smooth tiles and grass to stop the box before the gate, learning how friction helps shoes and brakes, and earns Crystal #6.',
   },
+  {
+    id: 7,
+    portalColor: 'Royal Indigo',
+    summary:
+      'Standing before a tall, elegant hotel with sparkling glass doors reading "BOOK A ROOM TO ENTER", Sophia speaks French with the receptionist to reserve a chambre supérieure with un grand lit for 3 people and 4 nights (1 200 €, breakfast not included). Inside the lounge, Madame Rasha awards the glowing blue Épée de la Prononciation (Sword of Pronunciation) and Crystal #7.',
+  },
 ];
 
 export default function WrapUpPage() {
@@ -83,14 +89,14 @@ export default function WrapUpPage() {
             Andreia reminds her to study first before playing, Sophia puts the headset on right away. After an hour of
             gaming, she feels a strange ripple — when she takes the headset off, she is still trapped inside the virtual
             world! There she meets <strong>Milo</strong>, an excited fluffy grey flying cat who explains that the only
-            way home is to complete six subject quests, collect all six crystals, and unlock <strong>The Final Door</strong>.
+            way home is to complete seven subject quests, collect all seven crystals, and unlock <strong>The Final Door</strong>.
           </p>
         </motion.div>
 
-        {/* 6 Levels Summary */}
+        {/* 7 Levels Summary */}
         <div className="mb-8">
           <h2 className="text-2xl sm:text-3xl font-black text-center mb-6">
-            💎 The Six Quests & <span className="text-[#54C6A3]">Six Crystals</span>
+            💎 The Seven Quests & <span className="text-[#54C6A3]">Seven Crystals</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {worlds.map((world, idx) => {
@@ -158,20 +164,20 @@ export default function WrapUpPage() {
           className="rounded-3xl p-6 sm:p-8 border-2 text-center shadow-2xl"
           style={{
             background: 'linear-gradient(135deg, rgba(245,201,74,0.16), rgba(84,198,163,0.16))',
-            borderColor: completedCount >= 6 ? '#F5C94A' : 'rgba(255,255,255,0.2)',
+            borderColor: completedCount >= 7 ? '#F5C94A' : 'rgba(255,255,255,0.2)',
           }}
         >
           <div className="text-5xl sm:text-6xl mb-3">🚪✨</div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-[#F5C94A] mb-3">
-            <Sparkles size={13} /> {completedCount} / 6 Crystals Collected
+            <Sparkles size={13} /> {completedCount} / 7 Crystals Collected
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-white mb-3">The Final Door & Sophia’s Return</h2>
           <p className="text-white/85 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-6">
-            Standing before a massive glowing archway, Sophia places all six crystals into the slots one by one.
+            Standing before a massive glowing archway, Sophia places all seven crystals into the slots one by one.
             The door flashes brilliant white with the word <strong>EXIT</strong>. Saying goodbye to Milo, she steps
             through the light and wakes up back in her bedroom. She puts down her VR headset, walks to her desk, and
             opens her books — excited to study now that she knows how awesome Physics, Chemistry, Calculus, Economics,
-            ICT, and Mechanics really are!
+            ICT, Mechanics, and French really are!
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">

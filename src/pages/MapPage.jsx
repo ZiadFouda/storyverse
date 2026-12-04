@@ -16,12 +16,13 @@ export default function MapPage() {
   const completedCount = getCompletedCount();
 
   const mapPositions = [
-    { top: '14%', left: '8%' },
-    { top: '26%', left: '38%' },
-    { top: '56%', left: '14%' },
-    { top: '62%', left: '48%' },
-    { top: '18%', left: '72%' },
-    { top: '56%', left: '80%' },
+    { top: '14%', left: '6%' },
+    { top: '34%', left: '24%' },
+    { top: '62%', left: '14%' },
+    { top: '58%', left: '42%' },
+    { top: '18%', left: '54%' },
+    { top: '58%', left: '70%' },
+    { top: '16%', left: '84%' },
   ];
 
   const stars = useMemo(() =>
@@ -63,17 +64,17 @@ export default function MapPage() {
         {/* Title & Progress Bar */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center pt-4 mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1 text-xs text-[#F5C94A] font-medium mb-2 border border-white/10">
-            <Sparkles size={13} /> Six Quests • Six Crystals • The Final Door
+            <Sparkles size={13} /> Seven Quests • Seven Crystals • The Final Door
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">
             🗺️ Sophia’s Quest Map
           </h1>
           <p className="text-white/70 text-xs sm:text-base max-w-md mx-auto">
-            Choose a level, meet the teacher, and earn all 6 crystals to unlock the Final Door!
+            Choose a level, meet the teacher, and earn all 7 crystals to unlock the Final Door!
           </p>
 
           <div className="mt-4 max-w-xs sm:max-w-sm mx-auto bg-white/5 p-3 rounded-2xl border border-white/10">
-            <ProgressBar value={completedCount} max={6} color="#F5C94A" label={`${completedCount} of 6 Crystals Collected`} />
+            <ProgressBar value={completedCount} max={7} color="#F5C94A" label={`${completedCount} of 7 Crystals Collected`} />
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2.5 justify-center">
@@ -85,17 +86,17 @@ export default function MapPage() {
             </button>
             <button
               onClick={() => {
-                if (completedCount >= 6) playFanfareSound();
+                if (completedCount >= 7) playFanfareSound();
                 else playClickSound();
                 setShowFinalDoor(true);
               }}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
-                completedCount >= 6
+                completedCount >= 7
                   ? 'bg-gradient-to-r from-[#F5C94A] to-[#54C6A3] text-[#050811] shadow-lg shadow-[#F5C94A]/30 animate-pulse'
                   : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
               }`}
             >
-              🚪 The Final Door ({completedCount}/6)
+              🚪 The Final Door ({completedCount}/7)
             </button>
           </div>
 
@@ -126,7 +127,7 @@ export default function MapPage() {
         <div className="hidden md:block relative w-full rounded-3xl bg-white/[0.03] border border-white/10 p-4" style={{ height: '540px' }}>
           <svg viewBox="0 0 1000 540" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 0 }}>
             <path
-              d="M 130 120 Q 260 150 420 185 Q 300 280 205 345 Q 360 390 520 380 Q 650 260 760 145 Q 820 260 845 345"
+              d="M 105 120 Q 195 170 285 230 Q 230 320 185 380 Q 320 400 465 360 Q 530 240 585 145 Q 670 260 745 360 Q 820 250 885 135"
               stroke="rgba(245,201,74,0.4)"
               strokeWidth="4"
               strokeDasharray="12 10"
@@ -425,7 +426,7 @@ export default function MapPage() {
           className="mt-6 sm:mt-8 bg-white/5 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 text-center shadow-lg"
         >
           <div className="p-2 rounded-xl bg-white/5">
-            <div className="text-2xl sm:text-3xl font-black text-[#F5C94A]">{completedCount}/6</div>
+            <div className="text-2xl sm:text-3xl font-black text-[#F5C94A]">{completedCount}/7</div>
             <div className="text-white/60 text-xs mt-0.5">Crystals Earned</div>
           </div>
           <div className="p-2 rounded-xl bg-white/5">
@@ -459,18 +460,18 @@ export default function MapPage() {
                 onClick={(e) => e.stopPropagation()}
                 className="bg-gradient-to-b from-[#0f172a] to-[#050811] border-2 border-[#F5C94A] rounded-3xl p-6 max-w-md w-full text-center shadow-2xl"
               >
-                <div className="text-6xl mb-3">{completedCount >= 6 ? '🚪✨' : '🚪🔒'}</div>
+                <div className="text-6xl mb-3">{completedCount >= 7 ? '🚪✨' : '🚪🔒'}</div>
                 <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
-                  {completedCount >= 6 ? 'EXIT — The Final Door Opens!' : 'The Final Door'}
+                  {completedCount >= 7 ? 'EXIT — The Final Door Opens!' : 'The Final Door'}
                 </h2>
                 <p className="text-white/75 text-xs sm:text-sm leading-relaxed mb-5">
-                  {completedCount >= 6
-                    ? 'Sophia placed all 6 crystals into the slots! The archway flashes brilliant white — EXIT! She returns to her bedroom, puts down her VR headset, and excitedly opens her books to study.'
-                    : `Collect all 6 crystals from Physics, Chemistry, Calculus, Economics, ICT, and Mechanics to unlock The Final Door and send Sophia home! (${completedCount}/6 earned)`}
+                  {completedCount >= 7
+                    ? 'Sophia placed all 7 crystals into the slots with the glowing Épée de la Prononciation! The archway flashes brilliant white — EXIT! She returns to her bedroom, puts down her VR headset, and excitedly opens her books to study.'
+                    : `Collect all 7 crystals from Physics, Chemistry, Calculus, Economics, ICT, Mechanics, and French to unlock The Final Door and send Sophia home! (${completedCount}/7 earned)`}
                 </p>
 
-                {/* 6 Crystal Slots */}
-                <div className="grid grid-cols-3 gap-2.5 mb-6">
+                {/* 7 Crystal Slots */}
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 mb-6">
                   {worlds.map((w) => {
                     const done = getWorldProgress(w.id).completed;
                     return (
@@ -497,7 +498,7 @@ export default function MapPage() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2.5">
-                  {completedCount >= 6 && (
+                  {completedCount >= 7 && (
                     <button
                       onClick={() => {
                         setShowFinalDoor(false);

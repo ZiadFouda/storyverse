@@ -25,7 +25,7 @@ export default function AudioPlayer({ label, caption, characterName }) {
       return { pitch: 1.4, rate: 1.12 };
     } else if (name.includes('mr.')) {
       return { pitch: 0.9, rate: 0.98 };
-    } else if (name.includes('miss') || name.includes('ms.') || name.includes('andreia')) {
+    } else if (name.includes('miss') || name.includes('ms.') || name.includes('madame') || name.includes('andreia')) {
       return { pitch: 1.1, rate: 1.0 };
     } else {
       // Sophia

@@ -12,6 +12,7 @@ const World3 = lazy(() => import('./pages/World3'));
 const World4 = lazy(() => import('./pages/World4'));
 const World5 = lazy(() => import('./pages/World5'));
 const World6 = lazy(() => import('./pages/World6'));
+const World7 = lazy(() => import('./pages/World7'));
 const JournalPage = lazy(() => import('./pages/JournalPage'));
 const WrapUpPage = lazy(() => import('./pages/WrapUpPage'));
 const RewardsPage = lazy(() => import('./pages/RewardsPage'));
@@ -44,6 +45,7 @@ function App() {
             <Route path="/world/4" element={<World4 />} />
             <Route path="/world/5" element={<World5 />} />
             <Route path="/world/6" element={<World6 />} />
+            <Route path="/world/7" element={<World7 />} />
             <Route path="/battle/:worldId" element={<BattlePage />} />
             <Route path="/game/:worldId" element={<GamePage />} />
             <Route path="/journal" element={<JournalPage />} />

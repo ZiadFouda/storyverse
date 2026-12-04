@@ -143,6 +143,22 @@ export const characters = [
     traits: ['Observant', 'Kind', 'Practical'],
     avatar: 'MRa',
   },
+  {
+    id: 'madame-rasha',
+    name: 'Madame Rasha',
+    role: 'French Teacher (Level 7)',
+    color: '#6366F1',
+    bgColor: 'bg-[#6366F1]',
+    textColor: 'text-[#6366F1]',
+    emoji: '🏨',
+    subject: 'Level 7: French',
+    description:
+      'Waits inside the elegant hotel lounge beside a glowing display case to award Sophia the bright blue Épée de la Prononciation and the 7th crystal once she books a room in French.',
+    dialogue:
+      "Vous avez relevé le défi ; voici votre récompense ! Practice your French hotel booking to earn the Épée de la Prononciation and the 7th crystal!",
+    traits: ['Elegant', 'Encouraging', 'Bilingual'],
+    avatar: 'MRs',
+  },
 ];
 
 export const worlds = [
@@ -221,8 +237,21 @@ export const worlds = [
     color: '#EC4899',
     icon: '🧱',
     description:
-      'Tall trees, green hills, and a sliding wooden box! Learn how friction slows sliding objects with Mr. Ramy and pick the rough carpet path to earn the 6th and final crystal.',
+      'Tall trees, green hills, and a sliding wooden box! Learn how friction slows sliding objects with Mr. Ramy and pick the rough carpet path to earn the 6th crystal.',
     position: { top: '58%', left: '82%' },
+  },
+  {
+    id: 7,
+    name: 'The French Quest',
+    subject: 'French',
+    topic: 'Hotel Reservation Dialogue',
+    teacher: 'Madame Rasha',
+    crystal: 'French Crystal & Sword',
+    color: '#6366F1',
+    icon: '🏨',
+    description:
+      'A tall, elegant hotel with sparkling glass doors! Book a superior room in French at the reception desk, enter the lounge, and receive the glowing blue Épée de la Prononciation and the 7th crystal from Madame Rasha.',
+    position: { top: '14%', left: '86%' },
   },
 ];
 
@@ -266,6 +295,13 @@ export const worldVocabulary = {
     { term: 'Helpful Friction', definition: 'Helps shoes grip the ground when walking and bicycle brakes stop wheels.' },
     { term: 'Unhelpful Friction', definition: 'Can make moving parts warm and cause them to wear out.' },
   ],
+  7: [
+    { term: 'Chambre supérieure', definition: 'A superior hotel room ("Je voudrais réserver une chambre supérieure").' },
+    { term: 'Pour combien de personnes / nuits ?', definition: 'Asking how many people (trois personnes = 3) and how many nights (quatre nuits = 4).' },
+    { term: 'Un grand lit', definition: 'A large bed requested when booking the hotel room.' },
+    { term: 'Le petit-déjeuner', definition: 'Breakfast ("Est-ce que le petit-déjeuner est inclus ?" — Non!).' },
+    { term: 'Épée de la Prononciation', definition: 'The Sword of Pronunciation shining with bright blue light given by Madame Rasha.' },
+  ],
 };
 
 export const worldDiscoveries = {
@@ -304,5 +340,10 @@ export const worldDiscoveries = {
     'A rough carpet creates much more friction than smooth tiles or a smooth table.',
     'Friction helps us walk without slipping and helps bicycle brakes stop the wheels.',
     'Too much friction between moving machine parts can make them warm and wear out.',
+  ],
+  7: [
+    'To open the sparkling glass hotel doors ("BOOK A ROOM TO ENTER"), Sophia reserved a room in French.',
+    'Sophia booked a chambre supérieure with un grand lit for 3 people and 4 nights (1 200 € total, breakfast not included).',
+    'Inside the hotel lounge, Madame Rasha gave Sophia the bright blue Épée de la Prononciation (Sword of Pronunciation) and the 7th crystal!',
   ],
 };

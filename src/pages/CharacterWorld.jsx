@@ -106,7 +106,7 @@ export default function CharacterWorld() {
             </span>
           </h1>
           <p className="text-white/70 text-lg max-w-xl mx-auto">
-            Sophia, Milo, Andreia, and the six subject teachers who help her escape the VR world!
+            Sophia, Milo, Andreia, and the seven subject teachers who help her escape the VR world!
           </p>
         </motion.div>
       </div>
@@ -354,14 +354,14 @@ export default function CharacterWorld() {
 
             <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
               Together, they help Sophia conquer{' '}
-              <span className="text-[#F5C94A]">Six Worlds</span> and unlock the Final Door!
+              <span className="text-[#F5C94A]">Seven Worlds</span> and unlock the Final Door!
             </h3>
             <p className="text-white/60 text-sm">
               Each teacher brings a new subject quest and crystal to help Sophia return home.
             </p>
 
             <div className="flex justify-center gap-1 mt-4">
-              {[...Array(6)].map((_, i) => (
+              {[...Array(7)].map((_, i) => (
                 <motion.div
                   key={i}
                   animate={{ rotate: [0, 15, -15, 0], scale: [1, 1.2, 1] }}

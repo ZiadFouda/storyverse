@@ -621,6 +621,146 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
 
     const addTree = createTreeBuilder(THREE, 0x22c55e);
     [[-14, -8], [14, -12], [-16, -28], [16, -42], [-14, -50]].forEach(([tx, tz]) => addTree(scene, tx, tz, 1.2));
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // WORLD 7 — FRENCH: Tall Elegant Hotel, Sparkling Glass Doors, Reception & Lounge w/ Sword
+  // ═══════════════════════════════════════════════════════════════════════════
+  } else if (worldId === 7) {
+    addSkyDome(THREE, scene, '#1e1b4b', '#312e81', '#6366f1');
+
+    // Courtyard & Polished Cream-and-Gold Hotel Marble Floor + Royal Velvet Carpet Runner
+    const marbleTex = makeCanvasTexture(256, (ctx, s) => {
+      ctx.fillStyle = '#e7dcc8';
+      ctx.fillRect(0, 0, s, s);
+      ctx.strokeStyle = '#c2a67a';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(4, 4, s - 8, s - 8);
+      ctx.fillStyle = '#f3ead8';
+      ctx.fillRect(16, 16, s - 32, s - 32);
+    }, 28, 28, THREE);
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(210, 210),
+      new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.45, metalness: 0.1 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = !isMobile;
+    scene.add(ground);
+
+    // Royal Red-Velvet Hotel Carpet Runner down the path (with Gold border rails)
+    const carpet = new THREE.Mesh(
+      new THREE.BoxGeometry(4.6, 0.12, 90),
+      new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.85 })
+    );
+    carpet.position.set(0, 0.06, -20);
+    const goldEdgeMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.5, roughness: 0.3 });
+    [-2.45, 2.45].forEach((gx) => {
+      const edge = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.14, 90), goldEdgeMat);
+      edge.position.set(gx, 0.07, -20);
+      scene.add(edge);
+    });
+    scene.add(carpet);
+
+    // Tall, Elegant Hotel Entrance Arch & Sparkling Glass Wing Panels (at z = -23, wide center walkway!)
+    const hotelWallMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.65 });
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.42, metalness: 0.4, roughness: 0.1 });
+    const facadeL = new THREE.Mesh(new THREE.BoxGeometry(10, 11, 1.5), hotelWallMat);
+    facadeL.position.set(-8.5, 5.5, -23);
+    const facadeR = new THREE.Mesh(new THREE.BoxGeometry(10, 11, 1.5), hotelWallMat);
+    facadeR.position.set(8.5, 5.5, -23);
+    const facadeTop = new THREE.Mesh(new THREE.BoxGeometry(27, 4.2, 1.5), hotelWallMat);
+    facadeTop.position.set(0, 9.0, -23);
+    // Open sparkling glass doors flanking the center entrance
+    const glassL = new THREE.Mesh(new THREE.BoxGeometry(2.2, 6.4, 0.18), glassMat);
+    glassL.position.set(-2.9, 3.2, -22.1);
+    glassL.rotation.y = 0.55;
+    const glassR = new THREE.Mesh(new THREE.BoxGeometry(2.2, 6.4, 0.18), glassMat);
+    glassR.position.set(2.9, 3.2, -22.1);
+    glassR.rotation.y = -0.55;
+    scene.add(facadeL, facadeR, facadeTop, glassL, glassR);
+
+    // Crisp Hotel Entrance Sign ("LEVEL 7: FRENCH! • BOOK A ROOM TO ENTER")
+    const signTex = makeCanvasTexture(512, (ctx, s) => {
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(0, 0, s, s);
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(10, 10, s - 20, s - 20);
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 58px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('LEVEL 7: FRENCH!', s / 2, 185);
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.fillText('BOOK A ROOM TO ENTER', s / 2, 290);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '28px Inter, sans-serif';
+      ctx.fillText('Chambre Supérieure • 1 200 €', s / 2, 375);
+    }, 1, 1, THREE);
+    const hotelSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(8.2, 2.8),
+      new THREE.MeshBasicMaterial({ map: signTex })
+    );
+    hotelSign.position.set(0, 8.8, -22.2);
+    scene.add(hotelSign);
+
+    // Reception Desk right before entrance (x = 5.6, z = -15)
+    const deskMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.55 });
+    const desk = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.35, 1.4), deskMat);
+    desk.position.set(5.6, 0.68, -15);
+    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.18, 1.6), goldEdgeMat);
+    deskTop.position.set(5.6, 1.42, -15);
+    const bell = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), goldEdgeMat);
+    bell.position.set(4.8, 1.62, -14.6);
+    scene.add(desk, deskTop, bell);
+
+    // Hotel Lounge Columns & Warm Golden Chandeliers inside (z = -30 to -52)
+    const colGeo = new THREE.CylinderGeometry(0.45, 0.55, 9, 10);
+    [-30, -40, -50].forEach((lz) => {
+      [-6.5, 6.5].forEach((lx) => {
+        const col = new THREE.Mesh(colGeo, hotelWallMat);
+        col.position.set(lx, 4.5, lz);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.4, 1.4), goldEdgeMat);
+        cap.position.set(lx, 8.9, lz);
+        scene.add(col, cap);
+      });
+      // Overhead Golden Chandelier
+      const chand = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.14, 8, 20), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+      chand.rotation.x = Math.PI / 2;
+      chand.position.set(0, 7.2, lz);
+      scene.add(chand);
+    });
+
+    // Glowing Display Case holding the bright blue Épée de la Prononciation (Sword of Pronunciation)!
+    const caseGroup = new THREE.Group();
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 1.2, 12), deskMat);
+    ped.position.y = 0.6;
+    const glassCase = new THREE.Mesh(
+      new THREE.BoxGeometry(2.0, 3.0, 2.0),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25, roughness: 0.1 })
+    );
+    glassCase.position.y = 2.7;
+
+    const sword = new THREE.Group();
+    const blade = new THREE.Mesh(
+      new THREE.BoxGeometry(0.22, 2.1, 0.08),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+    );
+    blade.position.y = 0.35;
+    const guard = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.16, 0.18), goldEdgeMat);
+    guard.position.y = -0.65;
+    const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.5, 8), goldEdgeMat);
+    hilt.position.y = -0.92;
+    sword.add(blade, guard, hilt);
+    sword.position.y = 2.7;
+
+    caseGroup.add(ped, glassCase, sword);
+    caseGroup.position.set(5.5, 0, -48);
+    scene.add(caseGroup);
+    animatedProps.push((t) => {
+      sword.rotation.y = t * 1.4;
+      sword.position.y = 2.7 + Math.sin(t * 2.5) * 0.18;
+    });
   }
 
   return animatedProps;
