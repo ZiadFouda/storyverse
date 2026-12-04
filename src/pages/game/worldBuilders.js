@@ -17,8 +17,8 @@ function makeCanvasTexture(size, drawFn, repeatX = 1, repeatY = 1, THREE) {
 export function createGlowSpriteMaterial(THREE, colorHex) {
   const tex = makeCanvasTexture(128, (ctx, s) => {
     const grad = ctx.createRadialGradient(s / 2, s / 2, 4, s / 2, s / 2, s / 2);
-    grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.35, 'rgba(255,255,255,0.65)');
+    grad.addColorStop(0, 'rgba(255,255,255,0.85)');
+    grad.addColorStop(0.35, 'rgba(255,255,255,0.4)');
     grad.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, s, s);
@@ -27,7 +27,7 @@ export function createGlowSpriteMaterial(THREE, colorHex) {
     map: tex,
     color: colorHex,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.55,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
@@ -166,11 +166,11 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
   scene.background = new THREE.Color(cfg.skyColor);
   scene.fog = new THREE.FogExp2(cfg.fogColor, worldId === 2 || worldId === 5 ? 0.011 : 0.0075);
 
-  // Clean high-contrast 3-point game lighting
-  scene.add(new THREE.AmbientLight(0xffffff, 0.42));
-  scene.add(new THREE.HemisphereLight(0xffffff, worldId === 2 || worldId === 5 ? 0x090d1a : 0x14532d, 0.65));
+  // Eye-comfortable, balanced 3-point lighting (zero harsh white glare)
+  scene.add(new THREE.AmbientLight(0xcbd5e1, 0.25));
+  scene.add(new THREE.HemisphereLight(0xbfe3ff, worldId === 2 || worldId === 5 ? 0x090d1a : 0x14532d, 0.38));
 
-  const sun = new THREE.DirectionalLight(0xfffbeb, 1.3);
+  const sun = new THREE.DirectionalLight(0xfef3c7, 0.78);
   sun.position.set(40, 70, 28);
   if (!isMobile) {
     sun.castShadow = true;
@@ -186,15 +186,15 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
   }
   scene.add(sun);
 
-  const rim = new THREE.DirectionalLight(cfg.portalColor || 0x38bdf8, 0.55);
+  const rim = new THREE.DirectionalLight(cfg.portalColor || 0x38bdf8, 0.28);
   rim.position.set(-35, 25, -45);
   scene.add(rim);
 
   scene.add(createTeacherScreen(THREE, cfg.teacher, cfg.title, cfg.color));
 
   if (worldId === 1) {
-    // LEVEL 1: PHYSICS — High-contrast cobalt sky, deep emerald grass, dark slate cobblestone path with gold trim
-    addSkyDome(THREE, scene, '#03254c', '#0b4f8c', '#38bdf8');
+    // LEVEL 1: PHYSICS — Calm cobalt sky, deep emerald grass, dark slate cobblestone path
+    addSkyDome(THREE, scene, '#061830', '#0f3566', '#1e6091');
 
     const grassTex = makeCanvasTexture(256, (ctx, s) => {
       ctx.fillStyle = '#15803d';
@@ -317,8 +317,8 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
     lampGlow.position.set(8, 2.3, -48);
     scene.add(lampBase, lampBulb, lampGlow);
   } else if (worldId === 3) {
-    // LEVEL 3: CALCULUS — Deep azure sky, rich forest hills, dark asphalt curved track with amber cart
-    addSkyDome(THREE, scene, '#0c4a6e', '#0284c7', '#7dd3fc');
+    // LEVEL 3: CALCULUS — Calm deep-azure sky, rich forest hills, dark asphalt curved track with amber cart
+    addSkyDome(THREE, scene, '#082038', '#134e6f', '#1e6082');
 
     const hillTex = makeCanvasTexture(256, (ctx, s) => {
       ctx.fillStyle = '#14532d';
@@ -379,8 +379,8 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
     const addTree = createTreeBuilder(THREE, 0x5d4037, 0x15803d);
     [[-12, -16], [13, -32], [-12, -46]].forEach(([tx, tz]) => addTree(scene, tx, tz, 1.0));
   } else if (worldId === 4) {
-    // LEVEL 4: ECONOMICS — High-contrast twilight sky + crisp dark asphalt street + vibrant jewel-toned shops
-    addSkyDome(THREE, scene, '#0f172a', '#4c1d95', '#f97316');
+    // LEVEL 4: ECONOMICS — Calm twilight dusk sky + crisp dark asphalt street + vibrant jewel-toned shops
+    addSkyDome(THREE, scene, '#090d1e', '#26124d', '#9a3412');
 
     const streetTex = makeCanvasTexture(256, (ctx, s) => {
       ctx.fillStyle = '#0f172a';
@@ -486,8 +486,8 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
       });
     });
   } else if (worldId === 6) {
-    // LEVEL 6: MECHANICS — Deep azure sky, crisp 3 friction zones (Ice-White Tiles, Vivid Emerald Grass, Crimson-Rose Carpet)
-    addSkyDome(THREE, scene, '#0c4a6e', '#0369a1', '#7dd3fc');
+    // LEVEL 6: MECHANICS — Calm sky, crisp 3 friction zones (Matte Slate Tiles, Emerald Grass, Crimson-Rose Carpet)
+    addSkyDome(THREE, scene, '#081e36', '#13426b', '#1c5580');
 
     const grassTex = makeCanvasTexture(256, (ctx, s) => {
       ctx.fillStyle = '#15803d';
@@ -498,14 +498,14 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
 
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(210, 210),
-      new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.9 })
     );
     ground.rotation.x = -Math.PI / 2;
     scene.add(ground);
 
     const tileZone = new THREE.Mesh(
       new THREE.BoxGeometry(5.4, 0.14, 28),
-      new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.3, roughness: 0.12 })
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.15, roughness: 0.5 })
     );
     tileZone.position.set(0, 0.07, 5);
     scene.add(tileZone);

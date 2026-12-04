@@ -497,7 +497,7 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     renderer.shadowMap.enabled = !isMobile;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 0.78;
     if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.setClearColor(cfg.skyColor);
 
@@ -591,9 +591,9 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     const orbGeo = new THREE.OctahedronGeometry(0.7, 1);
     const orbMat = new THREE.MeshBasicMaterial({ color: cfg.orbColor });
     const ringGeo = new THREE.TorusGeometry(1.05, 0.08, 8, 28);
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.65 });
     const pedGeo = new THREE.CylinderGeometry(0.4, 0.52, 0.28, 12);
-    const pedMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 });
+    const pedMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65 });
     const orbGlowMat = createGlowSpriteMaterial(THREE, cfg.orbColor);
 
     itemPositions.forEach((pos, i) => {
@@ -604,7 +604,7 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       orb.add(ring);
 
       const halo = new THREE.Sprite(orbGlowMat);
-      halo.scale.set(3.2, 3.2, 1);
+      halo.scale.set(2.5, 2.5, 1);
       orb.add(halo);
       scene.add(orb);
 
