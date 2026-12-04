@@ -57,7 +57,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-1">
               {navItems.map(item => {
                 const Icon = item.icon;
                 const isActive = location.pathname === item.path;
@@ -66,13 +66,13 @@ export default function Navbar() {
                     key={item.path}
                     to={item.path}
                     onClick={playClickSound}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                    className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
                       isActive
                         ? 'bg-[#F5C94A] text-[#173D72] shadow-sm font-bold'
-                        : 'text-white/70 hover:text-white hover:bg-white/10'
+                        : 'text-white/80 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    <Icon size={16} />
+                    <Icon size={15} />
                     {item.label}
                   </Link>
                 );
@@ -80,15 +80,15 @@ export default function Navbar() {
             </div>
 
             {/* Right Side: Stars, Sound, Wi-Fi Share & Reset */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Phone / fouda 5G share modal trigger */}
               <button
                 onClick={() => { playClickSound(); setShowShareModal(true); }}
-                className="flex items-center gap-1 bg-[#54C6A3]/20 hover:bg-[#54C6A3]/30 text-[#54C6A3] border border-[#54C6A3]/40 rounded-full px-2 sm:px-3 py-1 text-xs font-bold transition-all cursor-pointer"
-                title="Open on phone or tablet (fouda 5G)"
+                className="flex items-center gap-1 bg-[#54C6A3]/20 hover:bg-[#54C6A3]/30 text-[#54C6A3] border border-[#54C6A3]/40 rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all cursor-pointer"
+                title="Open on phone or tablet"
               >
                 <Smartphone size={14} />
-                <span className="hidden xs:inline">Phone</span>
+                <span className="hidden sm:inline">Phone</span>
               </button>
 
               {/* Sound effects toggle */}
@@ -115,17 +115,17 @@ export default function Navbar() {
               {/* Reset button desktop */}
               <button
                 onClick={() => { playClickSound(); setShowReset(true); }}
-                className="hidden md:flex text-white/50 hover:text-white/80 transition-colors p-2 rounded-lg hover:bg-white/10 cursor-pointer"
+                className="hidden lg:flex text-white/60 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/10 cursor-pointer"
                 title="Reset Progress"
                 aria-label="Reset Progress"
               >
                 <RotateCcw size={16} />
               </button>
 
-              {/* Mobile menu hamburger button */}
+              {/* Mobile / Tablet menu hamburger button */}
               <button
                 onClick={() => { playClickSound(); setMobileOpen(!mobileOpen); }}
-                className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 active:bg-white/20 transition-colors focus:outline-none cursor-pointer"
+                className="lg:hidden text-white p-2 rounded-lg hover:bg-white/10 active:bg-white/20 transition-colors focus:outline-none cursor-pointer"
                 aria-label={mobileOpen ? 'Close Menu' : 'Open Menu'}
               >
                 {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -134,7 +134,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Navigation Dropdown */}
+        {/* Mobile / Tablet Navigation Dropdown */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -142,7 +142,7 @@ export default function Navbar() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="md:hidden overflow-hidden bg-[#173D72]/98 border-t border-white/10 backdrop-blur-lg"
+              className="lg:hidden overflow-hidden bg-[#173D72]/98 border-t border-white/10 backdrop-blur-lg"
             >
               <div className="px-4 py-3 space-y-1.5">
                 {navItems.map(item => {
