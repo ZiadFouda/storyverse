@@ -507,9 +507,9 @@ export default function SubjectQuest3D({ worldId = 1 }) {
 
     const animatedProps = buildSubjectWorld(cfg.id, THREE, scene, cfg, isMobile);
 
-    // Boundary walls
+    // Boundary walls (storybook stone walls)
     const wallMat = new THREE.MeshStandardMaterial({
-      color: cfg.id === 2 || cfg.id === 5 ? 0x0f172a : 0x334155,
+      color: 0x94a3b8,
       roughness: 0.85,
     });
     const makeWall = (x, z, w, h, d) => {
@@ -522,14 +522,21 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     makeWall(30, -20, 1, 8, 90);
     makeWall(0, 25, 60, 8, 1);
 
-    // High-contrast Portal Door Frame
-    const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.25 });
+    // Golden-Stone Portal Archway with Purple Crystals (matching the artwork!)
+    const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.35, roughness: 0.4 });
     const doorL = new THREE.Mesh(new THREE.BoxGeometry(0.75, 5, 0.75), doorFrameMat);
     doorL.position.set(-2.1, 2.5, -60);
     const doorR = new THREE.Mesh(new THREE.BoxGeometry(0.75, 5, 0.75), doorFrameMat);
     doorR.position.set(2.1, 2.5, -60);
     const doorTop = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.75, 0.75), doorFrameMat);
     doorTop.position.set(0, 5.3, -60);
+    const spireMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 0.45 });
+    const spireGeo = new THREE.OctahedronGeometry(0.55, 0);
+    [-1.6, 0, 1.6].forEach((sx, idx) => {
+      const spire = new THREE.Mesh(spireGeo, spireMat);
+      spire.position.set(sx, idx === 1 ? 6.2 : 5.9, -60);
+      scene.add(spire);
+    });
     scene.add(doorL, doorR, doorTop);
 
     const portalColor = cfg.portalColor || 0x38bdf8;
@@ -560,23 +567,21 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     const particlesMat = new THREE.PointsMaterial({ color: portalColor, size: 0.24, transparent: true, opacity: 0 });
     scene.add(new THREE.Points(particlesGeo, particlesMat));
 
-    // Shared cloud geometry/material (outdoor worlds)
+    // Fluffy storybook clouds in all 6 levels
     const cloudData = [];
-    if (cfg.id !== 2 && cfg.id !== 5) {
-      const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
-      const cloudGeo = new THREE.SphereGeometry(1, 8, 6);
-      for (let i = 0; i < 8; i++) {
-        const cloudGroup = new THREE.Group();
-        for (let j = 0; j < 3; j++) {
-          const c = new THREE.Mesh(cloudGeo, cloudMat);
-          c.position.set(j * 1.5 - 1.5, (j % 2) * 0.4, 0);
-          c.scale.setScalar(1.6 + (j === 1 ? 0.6 : 0));
-          cloudGroup.add(c);
-        }
-        cloudGroup.position.set(-45 + i * 13, 26 + (i % 3) * 4, -8 - i * 9);
-        scene.add(cloudGroup);
-        cloudData.push({ mesh: cloudGroup, speed: 0.006 + (i % 3) * 0.002 });
+    const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
+    const cloudGeo = new THREE.SphereGeometry(1, 8, 6);
+    for (let i = 0; i < 8; i++) {
+      const cloudGroup = new THREE.Group();
+      for (let j = 0; j < 3; j++) {
+        const c = new THREE.Mesh(cloudGeo, cloudMat);
+        c.position.set(j * 1.5 - 1.5, (j % 2) * 0.4, 0);
+        c.scale.setScalar(1.6 + (j === 1 ? 0.6 : 0));
+        cloudGroup.add(c);
       }
+      cloudGroup.position.set(-45 + i * 13, 26 + (i % 3) * 4, -8 - i * 9);
+      scene.add(cloudGroup);
+      cloudData.push({ mesh: cloudGroup, speed: 0.006 + (i % 3) * 0.002 });
     }
 
     // 5 High-Contrast Self-Lit Crystal Orbs (shared geometries + additive glow halo, zero extra PointLight overhead)
@@ -588,12 +593,12 @@ export default function SubjectQuest3D({ worldId = 1 }) {
       { x: -2.5, z: -52 },
     ];
     const collectibles = [];
-    const orbGeo = new THREE.OctahedronGeometry(0.7, 1);
-    const orbMat = new THREE.MeshBasicMaterial({ color: cfg.orbColor });
+    const orbGeo = new THREE.OctahedronGeometry(0.7, 0);
+    const orbMat = new THREE.MeshStandardMaterial({ color: cfg.orbColor, emissive: 0x9333ea, emissiveIntensity: 0.4, roughness: 0.25 });
     const ringGeo = new THREE.TorusGeometry(1.05, 0.08, 8, 28);
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.65 });
-    const pedGeo = new THREE.CylinderGeometry(0.4, 0.52, 0.28, 12);
-    const pedMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65 });
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.75 });
+    const pedGeo = new THREE.CylinderGeometry(0.42, 0.54, 0.3, 12);
+    const pedMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.75 });
     const orbGlowMat = createGlowSpriteMaterial(THREE, cfg.orbColor);
 
     itemPositions.forEach((pos, i) => {
@@ -635,7 +640,12 @@ export default function SubjectQuest3D({ worldId = 1 }) {
     eyeL.position.set(-0.14, 0.1, 0.37);
     const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
     eyeR.position.set(0.14, 0.1, 0.37);
-    miloGroup.add(eyeL, eyeR);
+    const crown = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.18, 0.16, 6),
+      new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+    );
+    crown.position.set(0, 0.5, 0);
+    miloGroup.add(eyeL, eyeR, crown);
     miloGroup.position.set(0, 2.3, -4);
     scene.add(miloGroup);
 

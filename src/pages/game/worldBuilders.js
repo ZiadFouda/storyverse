@@ -1,4 +1,5 @@
-// Pro high-contrast, GPU-optimized 3D world builders with shared geometries/materials & safe disposal
+// Unified Storybook Color Style (inspired by Sophia's Virtual Quest artwork)
+// Warm sandstone cobblestone, lush emerald grass, cheerful sky blue, glowing cyan hologram, gold & purple crystals!
 
 function makeCanvasTexture(size, drawFn, repeatX = 1, repeatY = 1, THREE) {
   const canvas = document.createElement('canvas');
@@ -57,28 +58,69 @@ export function disposeSceneResources(scene) {
   geometries.forEach((g) => g.dispose());
 }
 
-function addSkyDome(THREE, scene, topHex, midHex, bottomHex) {
-  const tex = makeCanvasTexture(256, (ctx, s) => {
+function addStorybookBase(THREE, scene, isMobile) {
+  // 1. Cheerful Storybook Blue Sky Dome
+  const skyTex = makeCanvasTexture(256, (ctx, s) => {
     const grad = ctx.createLinearGradient(0, 0, 0, s);
-    grad.addColorStop(0, topHex);
-    grad.addColorStop(0.55, midHex);
-    grad.addColorStop(1, bottomHex);
+    grad.addColorStop(0, '#1864ab');
+    grad.addColorStop(0.55, '#3b9ae1');
+    grad.addColorStop(1, '#8ecdf7');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, s, s);
   }, 1, 1, THREE);
-  const sky = new THREE.Mesh(
-    new THREE.SphereGeometry(145, 24, 16),
-    new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false })
+  scene.add(
+    new THREE.Mesh(
+      new THREE.SphereGeometry(145, 24, 16),
+      new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+    )
   );
-  scene.add(sky);
+
+  // 2. Lush Emerald Grass Terrain
+  const grassTex = makeCanvasTexture(256, (ctx, s) => {
+    ctx.fillStyle = '#259b3e';
+    ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 150; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#2eb84a' : '#1e8032';
+      ctx.fillRect((i * 47) % s, (i * 83) % s, 12, 12);
+    }
+  }, 26, 26, THREE);
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(210, 210),
+    new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.9 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = !isMobile;
+  scene.add(ground);
+
+  // 3. Warm Sandstone Cobblestone Path (matching the artwork's cobblestone street)
+  const cobbleTex = makeCanvasTexture(256, (ctx, s) => {
+    ctx.fillStyle = '#8b6c4a';
+    ctx.fillRect(0, 0, s, s);
+    const colors = ['#d9b68c', '#c7a074', '#e2c59f', '#b88e60'];
+    for (let y = 0; y < 4; y++) {
+      for (let x = 0; x < 4; x++) {
+        ctx.fillStyle = colors[(x * 3 + y) % colors.length];
+        const offset = (y % 2) * 16;
+        ctx.fillRect((x * 64 + offset + 4) % s, y * 64 + 4, 54, 54);
+      }
+    }
+  }, 2, 26, THREE);
+
+  const path = new THREE.Mesh(
+    new THREE.BoxGeometry(5.4, 0.14, 90),
+    new THREE.MeshStandardMaterial({ map: cobbleTex, roughness: 0.85 })
+  );
+  path.position.set(0, 0.07, -20);
+  path.receiveShadow = !isMobile;
+  scene.add(path);
 }
 
-function createTreeBuilder(THREE, trunkColor = 0x5d4037, leafColor = 0x16a34a) {
+function createTreeBuilder(THREE) {
   const trunkGeo = new THREE.CylinderGeometry(0.32, 0.48, 3.2, 8);
   const crownMainGeo = new THREE.SphereGeometry(2.05, 10, 8);
   const crownSideGeo = new THREE.SphereGeometry(1.45, 10, 8);
-  const trunkMat = new THREE.MeshStandardMaterial({ color: trunkColor, roughness: 0.9 });
-  const leafMat = new THREE.MeshStandardMaterial({ color: leafColor, roughness: 0.55 });
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.9 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.6 });
 
   return (scene, x, z, scale = 1) => {
     const tree = new THREE.Group();
@@ -97,63 +139,56 @@ function createTreeBuilder(THREE, trunkColor = 0x5d4037, leafColor = 0x16a34a) {
   };
 }
 
-export function createTeacherScreen(THREE, teacherName, subjectTitle, accentColor) {
+export function createTeacherScreen(THREE, teacherName, subjectTitle) {
+  // Glowing Cyan Hologram Screen (matching the artwork!)
   const tex = makeCanvasTexture(512, (ctx, s) => {
     const grad = ctx.createLinearGradient(0, 0, s, s);
-    grad.addColorStop(0, '#050b16');
-    grad.addColorStop(1, '#0f2952');
+    grad.addColorStop(0, '#035388');
+    grad.addColorStop(1, '#0c85d0');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, s, s);
 
-    ctx.strokeStyle = accentColor;
-    ctx.lineWidth = 14;
-    ctx.strokeRect(12, 12, s - 24, s - 24);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 18;
+    ctx.strokeRect(10, 10, s - 20, s - 20);
 
-    ctx.fillStyle = accentColor;
-    ctx.font = 'bold 30px Inter, sans-serif';
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 32px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('📺 MILO LIVE CALL', s / 2, 85);
+    ctx.fillText('📺 MILO HOLOGRAM', s / 2, 85);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 42px Inter, sans-serif';
     ctx.fillText(teacherName, s / 2, 185);
 
-    ctx.fillStyle = '#bae6fd';
+    ctx.fillStyle = '#e0f2fe';
     ctx.font = 'bold 26px Inter, sans-serif';
     ctx.fillText(subjectTitle, s / 2, 240);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillStyle = 'rgba(7, 29, 58, 0.55)';
     ctx.fillRect(50, 290, s - 100, 125);
-    ctx.strokeStyle = '#facc15';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 4;
     ctx.strokeRect(50, 290, s - 100, 125);
-    ctx.fillStyle = '#facc15';
+    ctx.fillStyle = '#fde047';
     ctx.font = 'bold 26px Inter, sans-serif';
-    ctx.fillText('Collect 5 Orbs to', s / 2, 342);
+    ctx.fillText('Collect 5 Crystals to', s / 2, 342);
     ctx.fillText('Open the Portal!', s / 2, 382);
   }, 1, 1, THREE);
 
   const group = new THREE.Group();
   const frame = new THREE.Mesh(
-    new THREE.BoxGeometry(6.8, 4.5, 0.3),
-    new THREE.MeshStandardMaterial({ color: 0x090f1d, metalness: 0.75, roughness: 0.25 })
+    new THREE.BoxGeometry(6.9, 4.6, 0.25),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75 })
   );
   group.add(frame);
 
   const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(6.3, 4.0),
+    new THREE.PlaneGeometry(6.4, 4.1),
     new THREE.MeshBasicMaterial({ map: tex })
   );
-  screen.position.z = 0.16;
+  screen.position.z = 0.14;
   group.add(screen);
-
-  const poleMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8, roughness: 0.25 });
-  const poleGeo = new THREE.CylinderGeometry(0.16, 0.18, 3.6, 8);
-  const p1 = new THREE.Mesh(poleGeo, poleMat);
-  p1.position.set(-2.3, -3.6, 0);
-  const p2 = new THREE.Mesh(poleGeo, poleMat);
-  p2.position.set(2.3, -3.6, 0);
-  group.add(p1, p2);
 
   group.position.set(-7.5, 4.2, -16);
   group.rotation.y = 0.45;
@@ -164,13 +199,13 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
   const animatedProps = [];
 
   scene.background = new THREE.Color(cfg.skyColor);
-  scene.fog = new THREE.FogExp2(cfg.fogColor, worldId === 2 || worldId === 5 ? 0.011 : 0.0075);
+  scene.fog = new THREE.FogExp2(cfg.fogColor, 0.007);
 
-  // Eye-comfortable, balanced 3-point lighting (zero harsh white glare)
-  scene.add(new THREE.AmbientLight(0xcbd5e1, 0.25));
-  scene.add(new THREE.HemisphereLight(0xbfe3ff, worldId === 2 || worldId === 5 ? 0x090d1a : 0x14532d, 0.38));
+  // Unified eye-comfortable warm storybook lighting across all 6 levels
+  scene.add(new THREE.AmbientLight(0xfffbeb, 0.32));
+  scene.add(new THREE.HemisphereLight(0xbfe3ff, 0x1e6b34, 0.42));
 
-  const sun = new THREE.DirectionalLight(0xfef3c7, 0.78);
+  const sun = new THREE.DirectionalLight(0xfff5d6, 0.78);
   sun.position.set(40, 70, 28);
   if (!isMobile) {
     sun.castShadow = true;
@@ -186,157 +221,88 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
   }
   scene.add(sun);
 
-  const rim = new THREE.DirectionalLight(cfg.portalColor || 0x38bdf8, 0.28);
+  const rim = new THREE.DirectionalLight(0xa855f7, 0.22);
   rim.position.set(-35, 25, -45);
   scene.add(rim);
 
-  scene.add(createTeacherScreen(THREE, cfg.teacher, cfg.title, cfg.color));
+  // Shared Storybook Base (Blue Sky + Emerald Grass + Cobblestone Path)
+  addStorybookBase(THREE, scene, isMobile);
+  scene.add(createTeacherScreen(THREE, cfg.teacher, cfg.title));
 
+  const addTree = createTreeBuilder(THREE);
+
+  // Purple Storybook Banners along the path (matching the illustration's purple banners!)
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.8 });
+  const bannerMat = new THREE.MeshStandardMaterial({ color: 0x7e22ce, roughness: 0.6 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 });
+  [-12, -32, -50].forEach((bz) => {
+    [-3.6, 3.6].forEach((bx) => {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 4.2, 6), poleMat);
+      pole.position.set(bx, 2.1, bz);
+      const flag = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 0.08), bannerMat);
+      flag.position.set(bx, 3.1, bz);
+      const crest = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), trimMat);
+      crest.position.set(bx, 3.1, bz + 0.08);
+      scene.add(pole, flag, crest);
+    });
+  });
+
+  // Subject-Specific 3D Landmarks in the same warm storybook color palette
   if (worldId === 1) {
-    // LEVEL 1: PHYSICS — Calm cobalt sky, deep emerald grass, dark slate cobblestone path
-    addSkyDome(THREE, scene, '#061830', '#0f3566', '#1e6091');
-
-    const grassTex = makeCanvasTexture(256, (ctx, s) => {
-      ctx.fillStyle = '#15803d';
-      ctx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 140; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#16a34a' : '#14532d';
-        ctx.fillRect((i * 47) % s, (i * 83) % s, 12, 12);
-      }
-    }, 28, 28, THREE);
-
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(210, 210),
-      new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.85 })
-    );
-    ground.rotation.x = -Math.PI / 2;
-    ground.receiveShadow = !isMobile;
-    scene.add(ground);
-
-    const stoneTex = makeCanvasTexture(256, (ctx, s) => {
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(0, 0, s, s);
-      for (let y = 0; y < 4; y++) {
-        for (let x = 0; x < 4; x++) {
-          ctx.fillStyle = (x + y) % 2 === 0 ? '#334155' : '#475569';
-          ctx.fillRect(x * 64 + 4, y * 64 + 4, 56, 56);
-        }
-      }
-    }, 2, 28, THREE);
-
-    const path = new THREE.Mesh(
-      new THREE.BoxGeometry(5.2, 0.14, 90),
-      new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.7 })
-    );
-    path.position.set(0, 0.07, -20);
-    scene.add(path);
-
-    // High-contrast 90° blocks
+    // LEVEL 1: PHYSICS — 90-degree green & gold/purple blocks + trees
     const blockGeo = new THREE.BoxGeometry(2.8, 2.8, 2.8);
-    const blockMat1 = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.35 });
-    const blockMat2 = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35 });
+    const matA = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 });
+    const matB = new THREE.MeshStandardMaterial({ color: 0x9333ea, roughness: 0.5 });
     [[-9, -10], [9, -15], [-10, -28], [10, -35], [-8, -46], [8, -50]].forEach(([bx, bz], idx) => {
-      const b = new THREE.Mesh(blockGeo, idx % 2 === 0 ? blockMat1 : blockMat2);
+      const b = new THREE.Mesh(blockGeo, idx % 2 === 0 ? matA : matB);
       b.position.set(bx, 1.4, bz);
       b.castShadow = !isMobile;
       scene.add(b);
     });
-
-    const addTree = createTreeBuilder(THREE, 0x5d4037, 0x22c55e);
     [[-16, -6], [16, -8], [-18, -24], [18, -26], [-17, -42], [17, -44]].forEach(([tx, tz]) => addTree(scene, tx, tz, 1.1));
   } else if (worldId === 2) {
-    // LEVEL 2: CHEMISTRY — Deep obsidian Atomic Power Plant, neon purple grid, radiant golden reactor lamp
-    addSkyDome(THREE, scene, '#02010a', '#0f0524', '#3b0764');
-
-    const gridTex = makeCanvasTexture(256, (ctx, s) => {
-      ctx.fillStyle = '#070b14';
-      ctx.fillRect(0, 0, s, s);
-      ctx.strokeStyle = '#7c3aed';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(2, 2, s - 4, s - 4);
-    }, 30, 30, THREE);
-
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(210, 210),
-      new THREE.MeshStandardMaterial({ map: gridTex, metalness: 0.55, roughness: 0.3 })
-    );
-    ground.rotation.x = -Math.PI / 2;
-    scene.add(ground);
-
-    const walkway = new THREE.Mesh(
-      new THREE.BoxGeometry(5.0, 0.14, 90),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7, roughness: 0.2 })
-    );
-    walkway.position.set(0, 0.07, -20);
-    scene.add(walkway);
-
-    const nucGeo = new THREE.SphereGeometry(0.7, 16, 16);
-    const nucMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.9 });
-    const ringGeo = new THREE.TorusGeometry(1.85, 0.07, 10, 36);
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
-    const elecGeo = new THREE.SphereGeometry(0.24, 12, 12);
+    // LEVEL 2: CHEMISTRY — Open-air Atomic Lab courtyard with glowing purple/cyan Bohr atoms & golden lamp
+    const nucGeo = new THREE.SphereGeometry(0.7, 14, 14);
+    const nucMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 0.5 });
+    const ringGeo = new THREE.TorusGeometry(1.85, 0.07, 8, 32);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const elecGeo = new THREE.SphereGeometry(0.24, 10, 10);
     const elecMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
 
     [[-8, 3.6, -14], [8, 4.0, -28], [-8, 3.6, -42]].forEach(([ax, ay, az], idx) => {
       const atomGroup = new THREE.Group();
       atomGroup.add(new THREE.Mesh(nucGeo, nucMat));
-
       const ring1 = new THREE.Mesh(ringGeo, ringMat);
       ring1.rotation.x = Math.PI / 3;
       const ring2 = new THREE.Mesh(ringGeo, ringMat);
       ring2.rotation.x = -Math.PI / 3;
       ring2.rotation.y = Math.PI / 4;
       atomGroup.add(ring1, ring2);
-
       const e1 = new THREE.Mesh(elecGeo, elecMat);
       e1.position.set(1.85, 0, 0);
       ring1.add(e1);
-
       atomGroup.position.set(ax, ay, az);
       scene.add(atomGroup);
       animatedProps.push((t) => {
         atomGroup.rotation.y = t * (0.8 + idx * 0.2);
-        ring1.rotation.z = t * 1.6;
-        ring2.rotation.z = -t * 1.4;
+        ring1.rotation.z = t * 1.5;
+        ring2.rotation.z = -t * 1.3;
       });
     });
 
-    // Radiant Golden Power Lamp (self-lit + glow sprite instead of extra PointLight shader)
     const lampBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.3, 1.6, 1.1, 16),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.85, roughness: 0.2 })
+      new THREE.CylinderGeometry(1.2, 1.5, 1.1, 14),
+      new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.7 })
     );
     lampBase.position.set(8, 0.55, -48);
-    const lampBulb = new THREE.Mesh(
-      new THREE.SphereGeometry(1.1, 18, 18),
-      new THREE.MeshBasicMaterial({ color: 0xfde047 })
-    );
-    lampBulb.position.set(8, 2.3, -48);
-    const lampGlow = new THREE.Sprite(createGlowSpriteMaterial(THREE, 0xfacc15));
-    lampGlow.scale.set(7.5, 7.5, 1);
-    lampGlow.position.set(8, 2.3, -48);
-    scene.add(lampBase, lampBulb, lampGlow);
+    const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(1.0, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+    lampBulb.position.set(8, 2.2, -48);
+    scene.add(lampBase, lampBulb);
+    [[-16, -8], [16, -10], [-16, -36], [16, -38]].forEach(([tx, tz]) => addTree(scene, tx, tz, 1.05));
   } else if (worldId === 3) {
-    // LEVEL 3: CALCULUS — Calm deep-azure sky, rich forest hills, dark asphalt curved track with amber cart
-    addSkyDome(THREE, scene, '#082038', '#134e6f', '#1e6082');
-
-    const hillTex = makeCanvasTexture(256, (ctx, s) => {
-      ctx.fillStyle = '#14532d';
-      ctx.fillRect(0, 0, s, s);
-      ctx.fillStyle = '#15803d';
-      ctx.fillRect(0, 0, s / 2, s / 2);
-      ctx.fillRect(s / 2, s / 2, s / 2, s / 2);
-    }, 22, 22, THREE);
-
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(210, 210),
-      new THREE.MeshStandardMaterial({ map: hillTex, roughness: 0.85 })
-    );
-    ground.rotation.x = -Math.PI / 2;
-    scene.add(ground);
-
-    const hillGeo = new THREE.SphereGeometry(1, 16, 12);
-    const hillMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.8 });
+    // LEVEL 3: CALCULUS — Rolling green hills, curved cobblestone road & wooden cart
+    const hillGeo = new THREE.SphereGeometry(1, 14, 10);
+    const hillMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.85 });
     [[-18, -12, 8], [19, -22, 10], [-20, -38, 11], [18, -48, 9]].forEach(([hx, hz, hr]) => {
       const hill = new THREE.Mesh(hillGeo, hillMat);
       hill.scale.set(hr * 1.4, hr * 0.55, hr * 1.4);
@@ -344,124 +310,64 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
       scene.add(hill);
     });
 
-    const segGeo = new THREE.BoxGeometry(4.8, 0.16, 3.8);
-    const roadMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65 });
-    for (let i = 0; i < 24; i++) {
-      const seg = new THREE.Mesh(segGeo, roadMat);
-      const z = 4 - i * 2.8;
-      const x = Math.sin(i * 0.25) * 2.2;
-      seg.position.set(x, 0.08, z);
-      seg.rotation.y = Math.cos(i * 0.25) * 0.2;
-      scene.add(seg);
-    }
-
     const cart = new THREE.Group();
     const cartBody = new THREE.Mesh(
-      new THREE.BoxGeometry(1.7, 0.95, 2.3),
-      new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35 })
+      new THREE.BoxGeometry(1.8, 0.95, 2.3),
+      new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.75 })
     );
     cartBody.position.y = 0.75;
     cart.add(cartBody);
     const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.22, 12);
-    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x090f1d });
-    [[-0.85, 0.35, -0.75], [0.85, 0.35, -0.75], [-0.85, 0.35, 0.75], [0.85, 0.35, 0.75]].forEach(([wx, wy, wz]) => {
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x78350f });
+    [[-0.9, 0.35, -0.75], [0.9, 0.35, -0.75], [-0.9, 0.35, 0.75], [0.9, 0.35, 0.75]].forEach(([wx, wy, wz]) => {
       const w = new THREE.Mesh(wheelGeo, wheelMat);
       w.rotation.z = Math.PI / 2;
       w.position.set(wx, wy, wz);
       cart.add(w);
     });
-    cart.position.set(5.5, 0, -24);
+    cart.position.set(6, 0, -24);
     scene.add(cart);
     animatedProps.push((t) => {
       cart.position.z = -24 + Math.sin(t * 1.2) * 3.5;
     });
-
-    const addTree = createTreeBuilder(THREE, 0x5d4037, 0x15803d);
     [[-12, -16], [13, -32], [-12, -46]].forEach(([tx, tz]) => addTree(scene, tx, tz, 1.0));
   } else if (worldId === 4) {
-    // LEVEL 4: ECONOMICS — Calm twilight dusk sky + crisp dark asphalt street + vibrant jewel-toned shops
-    addSkyDome(THREE, scene, '#090d1e', '#26124d', '#9a3412');
-
-    const streetTex = makeCanvasTexture(256, (ctx, s) => {
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, s, s);
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(s / 2 - 8, 20, 16, s / 2);
-    }, 1, 24, THREE);
-
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(210, 210),
-      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85 })
-    );
-    ground.rotation.x = -Math.PI / 2;
-    scene.add(ground);
-
-    const road = new THREE.Mesh(
-      new THREE.BoxGeometry(6.8, 0.14, 90),
-      new THREE.MeshStandardMaterial({ map: streetTex, roughness: 0.75 })
-    );
-    road.position.set(0, 0.07, -20);
-    scene.add(road);
-
+    // LEVEL 4: ECONOMICS — Storybook Market Street with red-and-white awnings, warm wood shops & crystal cart!
     const awningTex = makeCanvasTexture(128, (ctx, s) => {
       for (let i = 0; i < 6; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#e11d48' : '#ffffff';
+        ctx.fillStyle = i % 2 === 0 ? '#dc2626' : '#fef3c7';
         ctx.fillRect(i * (s / 6), 0, s / 6, s);
       }
     }, 1, 1, THREE);
 
-    const bldgGeo = new THREE.BoxGeometry(6.2, 5.8, 6.2);
-    const awningGeo = new THREE.BoxGeometry(6.6, 0.45, 2.4);
-    const awningMat = new THREE.MeshStandardMaterial({ map: awningTex, roughness: 0.5 });
-    const shopColors = [0xf43f5e, 0x38bdf8, 0x10b981, 0xf59e0b, 0xa855f7];
+    const bldgGeo = new THREE.BoxGeometry(6.0, 5.4, 6.0);
+    const awningGeo = new THREE.BoxGeometry(6.4, 0.45, 2.4);
+    const awningMat = new THREE.MeshStandardMaterial({ map: awningTex, roughness: 0.6 });
+    const shopColors = [0xd97706, 0x9333ea, 0x0284c7, 0xe11d48, 0xb45309];
     [[-10, -10], [10, -14], [-10, -28], [10, -34], [-10, -46], [10, -50]].forEach(([sx, sz], idx) => {
       const bldg = new THREE.Mesh(
         bldgGeo,
-        new THREE.MeshStandardMaterial({ color: shopColors[idx % shopColors.length], roughness: 0.45 })
+        new THREE.MeshStandardMaterial({ color: shopColors[idx % shopColors.length], roughness: 0.65 })
       );
-      bldg.position.set(sx, 2.9, sz);
+      bldg.position.set(sx, 2.7, sz);
       bldg.castShadow = !isMobile;
       scene.add(bldg);
 
       const awning = new THREE.Mesh(awningGeo, awningMat);
-      awning.position.set(sx > 0 ? sx - 3.3 : sx + 3.3, 3.3, sz);
+      awning.position.set(sx > 0 ? sx - 3.2 : sx + 3.2, 3.2, sz);
       scene.add(awning);
     });
+    [[-17, -18], [17, -24], [-17, -38]].forEach(([tx, tz]) => addTree(scene, tx, tz, 1.1));
   } else if (worldId === 5) {
-    // LEVEL 5: ICT — Deep obsidian cyber hall, electric cyan circuits, neon fiber cables & Wi-Fi wave rings
-    addSkyDome(THREE, scene, '#020617', '#041229', '#083344');
-
-    const cyberTex = makeCanvasTexture(256, (ctx, s) => {
-      ctx.fillStyle = '#030712';
-      ctx.fillRect(0, 0, s, s);
-      ctx.strokeStyle = '#06b6d4';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(2, 2, s - 4, s - 4);
-    }, 30, 30, THREE);
-
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(210, 210),
-      new THREE.MeshStandardMaterial({ map: cyberTex, metalness: 0.65, roughness: 0.25 })
-    );
-    ground.rotation.x = -Math.PI / 2;
-    scene.add(ground);
-
-    const path = new THREE.Mesh(
-      new THREE.BoxGeometry(5.2, 0.14, 90),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7, roughness: 0.25 })
-    );
-    path.position.set(0, 0.07, -20);
-    scene.add(path);
-
+    // LEVEL 5: ICT — Storybook Tech Courtyard with wired computer stands & glowing cyan Wi-Fi rings
     const pcGeo = new THREE.BoxGeometry(2.4, 1.7, 0.35);
-    const pcMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x0284c7, emissiveIntensity: 0.65 });
+    const pcMat = new THREE.MeshStandardMaterial({ color: 0x0369a1, emissive: 0x0ea5e9, emissiveIntensity: 0.45 });
     const cableGeo = new THREE.CylinderGeometry(0.12, 0.12, 14, 8);
-    const cableColors = [0x22d3ee, 0xfacc15, 0x4ade80];
+    const cableColors = [0x38bdf8, 0xfacc15, 0xa855f7];
     [-12, -26, -42].forEach((cz, idx) => {
       const pc = new THREE.Mesh(pcGeo, pcMat);
       pc.position.set(-8, 2.0, cz);
       scene.add(pc);
-
       const cable = new THREE.Mesh(cableGeo, new THREE.MeshBasicMaterial({ color: cableColors[idx % cableColors.length] }));
       cable.rotation.x = Math.PI / 2;
       cable.position.set(-8, 0.25, cz - 7);
@@ -469,58 +375,42 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
     });
 
     const routerGeo = new THREE.BoxGeometry(1.5, 0.45, 1.1);
-    const routerMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x06b6d4, emissiveIntensity: 0.85 });
-    const waveGeo = new THREE.TorusGeometry(1.9, 0.07, 8, 32);
+    const routerMat = new THREE.MeshStandardMaterial({ color: 0x7e22ce, emissive: 0x38bdf8, emissiveIntensity: 0.4 });
+    const waveGeo = new THREE.TorusGeometry(1.9, 0.07, 8, 28);
     [-14, -30, -46].forEach((wz) => {
       const router = new THREE.Mesh(routerGeo, routerMat);
       router.position.set(8, 1.8, wz);
       scene.add(router);
-
-      const wave = new THREE.Mesh(waveGeo, new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.85 }));
+      const wave = new THREE.Mesh(waveGeo, new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75 }));
       wave.position.set(8, 2.5, wz);
       scene.add(wave);
       animatedProps.push((t) => {
-        const s = 0.8 + ((t * 0.9) % 1) * 0.95;
+        const s = 0.8 + ((t * 0.9) % 1) * 0.9;
         wave.scale.setScalar(s);
         wave.material.opacity = Math.max(0.1, 1 - ((t * 0.9) % 1));
       });
     });
+    [[-16, -8], [16, -8], [-16, -38], [16, -38]].forEach(([tx, tz]) => addTree(scene, tx, tz, 1.05));
   } else if (worldId === 6) {
-    // LEVEL 6: MECHANICS — Calm sky, crisp 3 friction zones (Matte Slate Tiles, Emerald Grass, Crimson-Rose Carpet)
-    addSkyDome(THREE, scene, '#081e36', '#13426b', '#1c5580');
-
-    const grassTex = makeCanvasTexture(256, (ctx, s) => {
-      ctx.fillStyle = '#15803d';
-      ctx.fillRect(0, 0, s, s);
-      ctx.fillStyle = '#14532d';
-      for (let i = 0; i < 90; i++) ctx.fillRect((i * 47) % s, (i * 83) % s, 12, 12);
-    }, 24, 24, THREE);
-
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(210, 210),
-      new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.9 })
-    );
-    ground.rotation.x = -Math.PI / 2;
-    scene.add(ground);
-
+    // LEVEL 6: MECHANICS — Smooth Tiles, Lush Grass, Purple-Rose Rough Carpet + Sliding Wooden Box + Trees
     const tileZone = new THREE.Mesh(
-      new THREE.BoxGeometry(5.4, 0.14, 28),
-      new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.15, roughness: 0.5 })
+      new THREE.BoxGeometry(5.4, 0.16, 28),
+      new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.4 })
     );
-    tileZone.position.set(0, 0.07, 5);
+    tileZone.position.set(0, 0.08, 5);
     scene.add(tileZone);
 
     const grassZone = new THREE.Mesh(
-      new THREE.BoxGeometry(5.4, 0.14, 28),
+      new THREE.BoxGeometry(5.4, 0.16, 28),
       new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.85 })
     );
-    grassZone.position.set(0, 0.07, -23);
+    grassZone.position.set(0, 0.08, -23);
     scene.add(grassZone);
 
     const carpetTex = makeCanvasTexture(128, (ctx, s) => {
-      ctx.fillStyle = '#9d174d';
+      ctx.fillStyle = '#9333ea';
       ctx.fillRect(0, 0, s, s);
-      ctx.fillStyle = '#f43f5e';
+      ctx.fillStyle = '#ec4899';
       for (let y = 0; y < s; y += 16) {
         for (let x = 0; x < s; x += 16) {
           if ((x + y) % 32 === 0) ctx.fillRect(x, y, 8, 8);
@@ -529,15 +419,15 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
     }, 6, 18, THREE);
 
     const carpetZone = new THREE.Mesh(
-      new THREE.BoxGeometry(5.4, 0.16, 28),
+      new THREE.BoxGeometry(5.4, 0.17, 28),
       new THREE.MeshStandardMaterial({ map: carpetTex, roughness: 1.0 })
     );
-    carpetZone.position.set(0, 0.08, -50);
+    carpetZone.position.set(0, 0.09, -50);
     scene.add(carpetZone);
 
     const woodBox = new THREE.Mesh(
       new THREE.BoxGeometry(2.3, 2.3, 2.3),
-      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.6 })
+      new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.75 })
     );
     woodBox.position.set(5.5, 1.15, -46);
     woodBox.castShadow = !isMobile;
@@ -547,8 +437,6 @@ export function buildSubjectWorld(worldId, THREE, scene, cfg, isMobile) {
       const eased = 1 - Math.pow(1 - cycle, 3);
       woodBox.position.z = -35 - eased * 18;
     });
-
-    const addTree = createTreeBuilder(THREE, 0x5d4037, 0x16a34a);
     [[-14, -8], [14, -12], [-16, -28], [16, -30], [-14, -48], [14, -52]].forEach(([tx, tz]) => addTree(scene, tx, tz, 1.2));
   }
 
