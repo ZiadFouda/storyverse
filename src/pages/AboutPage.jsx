@@ -1,13 +1,13 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { BookOpen, ExternalLink } from 'lucide-react';
-import { STORYBOOK_URL } from '../data/gameData';
+import { BookOpen, ExternalLink, Code2 } from 'lucide-react';
+import { STORYBOOK_URL, DEVELOPER_INFO } from '../data/gameData';
 import { playClickSound } from '../utils/soundEffects';
 
 export default function AboutPage() {
   const members = [
     { name: 'Omar Hatem', role: 'Group Leader', photo: 'team/omar-hatem.png', color: '#FACC15' },
-    { name: 'Ziad Fouda', role: 'Web Development', photo: 'team/ziad-fouda.png', color: '#38BDF8' },
+    { name: 'Ziad Fouda', role: 'Web Development', photo: 'team/ziad-fouda.png', color: '#38BDF8', portfolioUrl: DEVELOPER_INFO.portfolioUrl },
     { name: 'Yassin Ahmed', role: 'Editor', photo: 'team/yassin-ahmed.png', color: '#54C6A3' },
     { name: 'Joudy', role: 'Book Writer', photo: 'team/joudy.png', color: '#FF9478' },
     { name: 'Jana', role: 'Book Designer', photo: 'team/jana.png', color: '#C084FC' },
@@ -93,6 +93,18 @@ export default function AboutPage() {
                 </div>
                 <p className="text-white font-extrabold text-sm sm:text-base leading-tight">{member.name}</p>
                 <p className="text-xs font-bold mt-1" style={{ color: member.color }}>{member.role}</p>
+                {member.portfolioUrl && (
+                  <a
+                    href={member.portfolioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={playClickSound}
+                    className="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#38BDF8]/15 hover:bg-[#38BDF8]/30 border border-[#38BDF8]/40 text-[#7dd3fc] hover:text-white text-[11px] font-bold transition-all"
+                  >
+                    Portfolio
+                    <ExternalLink size={11} />
+                  </a>
+                )}
               </motion.div>
             ))}
           </div>
@@ -119,6 +131,28 @@ export default function AboutPage() {
               <p className="text-white/50 text-sm">Storybook</p>
               <p className="text-white font-medium">Sophia’s Virtual Quest (7 Levels)</p>
             </div>
+          </div>
+
+          <div className="mt-4 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-[#38BDF8]/10 rounded-xl p-4 border border-[#38BDF8]/25">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#38BDF8]/20 border border-[#38BDF8]/40 flex items-center justify-center text-[#7dd3fc] shrink-0">
+                <Code2 size={20} />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wider font-bold text-[#7dd3fc]">Website & 3D Game Engineering</p>
+                <p className="text-white font-bold text-sm sm:text-base">Made by {DEVELOPER_INFO.name}</p>
+              </div>
+            </div>
+            <a
+              href={DEVELOPER_INFO.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={playClickSound}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-[#7dd3fc] text-[#0a1628] font-extrabold text-xs sm:text-sm shadow-lg shadow-[#38BDF8]/20 transition-all shrink-0"
+            >
+              Visit Developer Portfolio
+              <ExternalLink size={15} />
+            </a>
           </div>
         </motion.div>
       </div>

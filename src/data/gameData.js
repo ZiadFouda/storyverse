@@ -1,6 +1,12 @@
 export const STORYBOOK_URL =
   'https://read.bookcreator.com/8gbjpjIyrGZ4VtaSts2YogoACzD2/CE7Vk5A1Q6KrLGEXZGijcw';
 
+export const DEVELOPER_INFO = {
+  name: 'Ziad Fouda',
+  role: 'Web Developer & Interactive Experience Designer',
+  portfolioUrl: 'https://ziad-fouda-portfolio.vercel.app',
+};
+
 export const characters = [
   {
     id: 'sophia',

@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Rocket, Map, Trophy, Star, Sparkles, ChevronRight, Zap, Atom, Mountain, Store, Wrench, Globe, Building2, BookOpen } from 'lucide-react';
+import { Rocket, Map, Trophy, Star, Sparkles, ChevronRight, Zap, Atom, Mountain, Store, Wrench, Globe, Building2, BookOpen, ExternalLink } from 'lucide-react';
 import { useGameContext } from '../contexts/GameContext';
+import { DEVELOPER_INFO } from '../data/gameData';
 import { playClickSound } from '../utils/soundEffects';
 
 /* ──────────────── floating particles ──────────────── */
@@ -114,6 +115,7 @@ const teamMembers = [
     role: 'Web Development',
     photo: 'team/ziad-fouda.png',
     color: '#38BDF8',
+    portfolioUrl: DEVELOPER_INFO.portfolioUrl,
   },
   {
     name: 'Yassin Ahmed',
@@ -443,6 +445,22 @@ export default function Home() {
                 <p className="text-xs font-bold uppercase tracking-wider mt-1" style={{ color: m.color }}>
                   {m.role}
                 </p>
+
+                {m.portfolioUrl && (
+                  <a
+                    href={m.portfolioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      playClickSound();
+                    }}
+                    className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#38BDF8]/15 hover:bg-[#38BDF8]/30 border border-[#38BDF8]/40 text-[#7dd3fc] hover:text-white text-[11px] font-bold transition-all"
+                  >
+                    Portfolio
+                    <ExternalLink size={11} />
+                  </a>
+                )}
               </motion.div>
             ))}
           </div>
