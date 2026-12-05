@@ -39,6 +39,14 @@ export function GameButton({ children, onClick, variant = 'primary', size = 'md'
 
 export function StarDisplay({ count, max = 3, size = 'md' }) {
   const sizes = { sm: 'text-base sm:text-lg', md: 'text-xl sm:text-2xl', lg: 'text-3xl sm:text-4xl' };
+  if (max > 5) {
+    return (
+      <div className={`inline-flex items-center gap-1.5 font-black text-[#F5C94A] ${sizes[size]}`}>
+        <span>⭐</span>
+        <span>{count}</span>
+      </div>
+    );
+  }
   return (
     <div className="flex gap-1 items-center justify-center">
       {Array.from({ length: max }).map((_, i) => (

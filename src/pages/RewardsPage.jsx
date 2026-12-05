@@ -13,7 +13,7 @@ function CertificatePreview({ totalStars, completedCount, badges }) {
 
   const handlePrint = () => {
     playClickSound();
-    const starStr = '⭐'.repeat(Math.min(totalStars, 21));
+    const starStr = '<span>⭐</span><span>' + totalStars + '</span>';
     const badgeStr = badges.map(b => '<span style="font-size:26px;margin:0 6px;">' + (b.icon || b.emoji || '💎') + '</span>').join('');
     const html = '<!DOCTYPE html><html><head><title>STORYVERSE Explorer Certificate</title>' +
       '<style>' +
@@ -23,7 +23,7 @@ function CertificatePreview({ totalStars, completedCount, badges }) {
       '.cert h2{color:#F5C94A;font-size:20px;margin:0 0 24px}' +
       '.cert .name{font-size:24px;color:#173D72;border-bottom:2px solid #173D72;display:inline-block;padding:4px 30px;margin:15px 0}' +
       '.cert p{color:#444;font-size:13px;line-height:1.7;margin:8px 0}' +
-      '.cert .stars{font-size:24px;margin:12px 0}' +
+      '.cert .stars{display:inline-flex;align-items:center;gap:8px;padding:8px 22px;border-radius:999px;background:rgba(245,201,74,0.2);border:2px solid #F5C94A;font-size:24px;font-weight:bold;color:#173D72;margin:14px 0}' +
       '.cert .footer{margin-top:24px;color:#777;font-size:11px}' +
       '.cert .badge-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 0}' +
       '</style></head><body>' +
@@ -65,7 +65,7 @@ function CertificatePreview({ totalStars, completedCount, badges }) {
       </div>
 
       {/* Visual preview */}
-      <div className="bg-gradient-to-br from-[#fefdf5] to-[#fff8e7] rounded-3xl p-4 sm:p-8 border-3 sm:border-4 border-double border-[#F5C94A] text-center max-w-lg mx-auto shadow-xl">
+      <div className="bg-gradient-to-br from-[#fefdf5] to-[#fff8e7] rounded-3xl p-4 sm:p-8 border-3 sm:border-4 border-double border-[#F5C94A] text-center max-w-lg mx-auto shadow-xl overflow-hidden">
         <h2 className="text-2xl sm:text-3xl font-black text-[#173D72] mb-0.5">🌟 STORYVERSE 🌟</h2>
         <h3 className="text-base sm:text-lg text-[#F5C94A] font-bold mb-3">Sophia’s Virtual Quest Certificate</h3>
         <p className="text-gray-500 text-xs sm:text-sm">This certifies that</p>
@@ -76,8 +76,11 @@ function CertificatePreview({ totalStars, completedCount, badges }) {
           has completed <strong>{completedCount} out of 7</strong> quests<br />
           in Sophia’s Virtual Quest
         </p>
-        <div className="text-xl sm:text-2xl my-2 flex justify-center flex-wrap gap-1">
-          {'⭐'.repeat(Math.min(totalStars, 21))}
+        <div className="my-3 flex justify-center">
+          <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#F5C94A]/20 border-2 border-[#F5C94A] text-[#173D72] font-black text-xl sm:text-2xl shadow-sm">
+            <span>⭐</span>
+            <span>{totalStars}</span>
+          </span>
         </div>
         <p className="text-gray-600 text-xs sm:text-sm font-semibold">
           <strong>{totalStars}/21 Stars</strong> · <strong>{badges.length}/7 Crystals</strong>
