@@ -4,7 +4,7 @@ export const STORYBOOK_URL =
 export const DEVELOPER_INFO = {
   name: 'Ziad Fouda',
   role: 'Web Developer & Interactive Experience Designer',
-  portfolioUrl: 'https://ziadfouda.github.io/Ziad-Fouda-portfolio/',
+  portfolioUrl: 'https://ziadfouda.github.io/Ziad-Fouda-portfolio/ziad-portfolio/',
 };
 
 export const characters = [
