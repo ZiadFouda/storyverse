@@ -1,3 +1,6 @@
+export const STORYBOOK_URL =
+  'https://read.bookcreator.com/8gbjpjIyrGZ4VtaSts2YogoACzD2/CE7Vk5A1Q6KrLGEXZGijcw';
+
 export const characters = [
   {
     id: 'sophia',

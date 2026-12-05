@@ -17,6 +17,7 @@ const JournalPage = lazy(() => import('./pages/JournalPage'));
 const WrapUpPage = lazy(() => import('./pages/WrapUpPage'));
 const RewardsPage = lazy(() => import('./pages/RewardsPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const BookPage = lazy(() => import('./pages/BookPage'));
 const BattlePage = lazy(() => import('./pages/BattlePage'));
 const GamePage = lazy(() => import('./pages/GamePage'));
 
@@ -51,6 +52,7 @@ function App() {
             <Route path="/journal" element={<JournalPage />} />
             <Route path="/wrapup" element={<WrapUpPage />} />
             <Route path="/rewards" element={<RewardsPage />} />
+            <Route path="/book" element={<BookPage />} />
             <Route path="/about" element={<AboutPage />} />
           </Routes>
         </Suspense>

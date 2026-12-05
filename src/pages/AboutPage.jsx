@@ -1,4 +1,8 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { BookOpen, ExternalLink } from 'lucide-react';
+import { STORYBOOK_URL } from '../data/gameData';
+import { playClickSound } from '../utils/soundEffects';
 
 export default function AboutPage() {
   const members = [
@@ -42,6 +46,26 @@ export default function AboutPage() {
             <p className="text-white/70 text-sm leading-relaxed">
               This website brings the storybook to life with interactive lessons, boss challenges, and a distinct 3D quest for every subject.
             </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link
+                to="/book"
+                onClick={playClickSound}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#54C6A3] to-[#F5C94A] text-[#0a1628] font-extrabold text-sm shadow-lg shadow-[#F5C94A]/20 hover:brightness-105 transition-all"
+              >
+                <BookOpen size={17} />
+                Read the Storybook
+              </Link>
+              <a
+                href={STORYBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={playClickSound}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+              >
+                <ExternalLink size={16} className="text-[#F5C94A]" />
+                Open on Book Creator
+              </a>
+            </div>
           </div>
         </motion.div>
 

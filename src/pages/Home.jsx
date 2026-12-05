@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Rocket, Map, Trophy, Star, Sparkles, ChevronRight, Zap, Atom, Mountain, Store, Wrench, Globe, Building2 } from 'lucide-react';
+import { Rocket, Map, Trophy, Star, Sparkles, ChevronRight, Zap, Atom, Mountain, Store, Wrench, Globe, Building2, BookOpen } from 'lucide-react';
 import { useGameContext } from '../contexts/GameContext';
 import { playClickSound } from '../utils/soundEffects';
 
@@ -331,21 +331,37 @@ export default function Home() {
         </motion.p>
 
         {/* CTA */}
-        <motion.button
-          onClick={() => { playClickSound(); navigate('/map'); }}
-          className="relative z-10 group px-10 py-4 rounded-full bg-gradient-to-r from-[#FF9478] via-[#F5C94A] to-[#54C6A3] text-[#0a1628] font-bold text-lg sm:text-xl shadow-lg shadow-[#F5C94A]/25 cursor-pointer"
+        <motion.div
+          className="relative z-10 flex flex-wrap items-center justify-center gap-4"
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1.6, duration: 0.5, type: 'spring' }}
-          whileHover={{ scale: 1.08, boxShadow: '0 0 40px rgba(245,201,74,0.5)' }}
-          whileTap={{ scale: 0.95 }}
         >
-          <span className="flex items-center gap-2">
-            <Rocket className="w-6 h-6 group-hover:animate-bounce" />
-            Start Adventure
-            <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-          </span>
-        </motion.button>
+          <motion.button
+            onClick={() => { playClickSound(); navigate('/map'); }}
+            className="group px-9 py-4 rounded-full bg-gradient-to-r from-[#FF9478] via-[#F5C94A] to-[#54C6A3] text-[#0a1628] font-bold text-lg sm:text-xl shadow-lg shadow-[#F5C94A]/25 cursor-pointer"
+            whileHover={{ scale: 1.08, boxShadow: '0 0 40px rgba(245,201,74,0.5)' }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <span className="flex items-center gap-2">
+              <Rocket className="w-6 h-6 group-hover:animate-bounce" />
+              Start Adventure
+              <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+            </span>
+          </motion.button>
+
+          <motion.button
+            onClick={() => { playClickSound(); navigate('/book'); }}
+            className="group px-8 py-4 rounded-full bg-white/10 hover:bg-white/15 text-white border-2 border-[#F5C94A]/60 font-bold text-lg sm:text-xl backdrop-blur-md shadow-lg cursor-pointer transition-colors"
+            whileHover={{ scale: 1.06, boxShadow: '0 0 30px rgba(245,201,74,0.28)' }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <span className="flex items-center gap-2">
+              <BookOpen className="w-6 h-6 text-[#F5C94A]" />
+              Read the Book
+            </span>
+          </motion.button>
+        </motion.div>
 
         {/* progress nudge */}
         {progress.totalStars > 0 && (
@@ -570,18 +586,32 @@ export default function Home() {
             Seven worlds and seven crystals are waiting for you. Help Sophia unlock the Final Door and
             return home!
           </p>
-          <motion.button
-            onClick={() => { playClickSound(); navigate('/map'); }}
-            className="px-10 py-4 rounded-full bg-gradient-to-r from-[#54C6A3] to-[#F5C94A] text-[#0a1628] font-bold text-lg shadow-lg shadow-[#54C6A3]/25 cursor-pointer"
-            whileHover={{ scale: 1.06, boxShadow: '0 0 40px rgba(84,198,163,0.45)' }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <span className="flex items-center gap-2">
-              <Map className="w-5 h-5" />
-              Open World Map
-              <ChevronRight className="w-5 h-5" />
-            </span>
-          </motion.button>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <motion.button
+              onClick={() => { playClickSound(); navigate('/map'); }}
+              className="px-9 py-4 rounded-full bg-gradient-to-r from-[#54C6A3] to-[#F5C94A] text-[#0a1628] font-bold text-lg shadow-lg shadow-[#54C6A3]/25 cursor-pointer"
+              whileHover={{ scale: 1.06, boxShadow: '0 0 40px rgba(84,198,163,0.45)' }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <span className="flex items-center gap-2">
+                <Map className="w-5 h-5" />
+                Open World Map
+                <ChevronRight className="w-5 h-5" />
+              </span>
+            </motion.button>
+
+            <motion.button
+              onClick={() => { playClickSound(); navigate('/book'); }}
+              className="px-8 py-4 rounded-full bg-white/10 hover:bg-white/15 border border-white/25 text-white font-bold text-lg cursor-pointer transition-colors"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <span className="flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-[#F5C94A]" />
+                Read the Storybook
+              </span>
+            </motion.button>
+          </div>
         </motion.div>
       </Section>
 
