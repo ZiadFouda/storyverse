@@ -4,7 +4,7 @@ export const STORYBOOK_URL =
 export const DEVELOPER_INFO = {
   name: 'Ziad Fouda',
   role: 'Web Developer & Interactive Experience Designer',
-  portfolioUrl: 'https://ziad-fouda-portfolio.vercel.app',
+  portfolioUrl: 'https://ziadfouda.github.io/Ziad-Fouda-portfolio/',
 };
 
 export const characters = [
